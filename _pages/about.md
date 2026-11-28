@@ -97,7 +97,7 @@ redirect_from:
     <span class="ep-agenda__status">Published · IEEE Access 2023–2025 · Ph.D. 2025</span>
     <h3>Proving how a model was trained, and who owns it</h3>
     <p>Models are bought, fine-tuned and shipped by people who did not train them. Proof-of-learning lets a trainer show the training was really done; a watermark lets an owner show a model is theirs. Each can be forged on its own.</p>
-    <p class="ep-agenda__done">My dissertation and SecurePoL study combine the two, so verification succeeds only when the training record and the watermark agree, and evaluate the result against specified spoofing attacks. <a href="/publications/">Publications</a></p>
+    <p class="ep-agenda__done">My dissertation and SecurePoL study combine the two, so verification succeeds only when the training record and the watermark agree, and evaluate the result against specified spoofing attacks. <a href="/publication/2024-ieee-access-watermarking">IEEE Access 2024</a> · <a href="/publication/2025-secureproofoflearning">IEEE Access 2025</a> · <a href="/publication/2025-dissertation">the dissertation</a> · <a href="/lab/training-fingerprint/">the film</a> · <a href="/talks/who-trained-this-model/">a talk, with slides</a></p>
   </li>
   <li>
     <span class="ep-agenda__status">Open research direction of the author, not yet published</span>
