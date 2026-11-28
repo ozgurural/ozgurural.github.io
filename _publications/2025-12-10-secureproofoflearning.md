@@ -8,6 +8,7 @@ excerpt: "Dual-layer framework coupling immutable Proof-of-Learning logs with th
 date: 2025-12-10
 venue: "IEEE Access"
 paperurl: "https://ieeexplore.ieee.org/document/11293969"
+slides: "/talks/who-trained-this-model/"
 authors:
   - "Dr. Ozgur Ural"
   - "Kenji Yoshigoe"

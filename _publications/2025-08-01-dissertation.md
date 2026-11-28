@@ -8,6 +8,7 @@ excerpt: "Doctoral research developing SecurePoL, a dual-layer framework couplin
 date: 2025-08-01
 venue: "Doctoral Dissertation"
 paperurl: "https://commons.erau.edu/edt/905/"
+slides: "/talks/who-trained-this-model/"
 citation: "Ural, O. (2025). Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking. Doctoral dissertation, Embry-Riddle Aeronautical University."
 bibkey: "ural2025dissertation"
 pub_type: "thesis"

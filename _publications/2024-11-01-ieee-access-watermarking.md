@@ -8,6 +8,7 @@ excerpt: "Feature-based model watermarking couples an ownership check to a Proof
 date: 2024-11-01
 venue: "IEEE Access"
 paperurl: "https://ieeexplore.ieee.org/abstract/document/10741282"
+slides: "/talks/who-trained-this-model/"
 authors:
   - "Dr. Ozgur Ural"
   - "Kenji Yoshigoe"

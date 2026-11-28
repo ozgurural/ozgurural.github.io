@@ -56,6 +56,7 @@
       {%- if post.paperurl -%}<a href="{{ post.paperurl }}">{% if post.paperurl contains '.pdf' %}PDF{% else %}Paper{% endif %}</a>{%- endif -%}
       {%- if post.code -%}<a href="{{ post.code }}">Code</a>{%- endif -%}
       {%- if post.film.url -%}<a href="{{ post.film.url | relative_url }}">Film</a>{%- endif -%}
+      {%- if post.slides -%}<a href="{{ post.slides | relative_url }}">Slides</a>{%- endif -%}
       {%- if post.citation -%}<a href="{{ post.url | relative_url }}#cite-this-work">Cite</a>{%- endif -%}
     </p>
   </div>
