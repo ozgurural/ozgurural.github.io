@@ -8828,6 +8828,165 @@ body.architecture-focus #architecture-view {
     }
 }
 
+#architecture-view .arch-diagram-hint { display: none; }
+
+#architecture-view .arch-flow-trail {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 7px var(--flow-color, #67e8f9));
+    transition: stroke 180ms ease;
+}
+
+#architecture-view .arch-flow-packet {
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 0 7px var(--flow-color, #67e8f9));
+}
+
+#architecture-view .arch-flow-packet__halo {
+    fill: var(--flow-color, #67e8f9);
+    opacity: 0.16;
+}
+
+#architecture-view .arch-flow-packet__ring {
+    fill: rgba(5, 7, 14, 0.9);
+    stroke: var(--flow-color, #67e8f9);
+    stroke-width: 1.6;
+}
+
+#architecture-view .arch-flow-packet__core {
+    fill: #ffffff;
+}
+
+#architecture-view .arch-node.boundary-node.flow-crossing {
+    box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.38), 0 0 30px rgba(168, 85, 247, 0.24), 0 12px 34px rgba(0, 0, 0, 0.44) !important;
+}
+
+#architecture-view .arch-node-caption {
+    margin-top: 4px;
+    color: rgba(203, 213, 225, 0.76);
+    font-size: 0.62em;
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: 0;
+}
+
+#architecture-view .arch-node.reference-node,
+#arch-nodes-layer .arch-node.reference-node {
+    opacity: 0.84 !important;
+    filter: saturate(0.82) !important;
+    transform: translate(-50%, -50%) scale(0.98) !important;
+    border-style: dashed !important;
+}
+
+#architecture-view .arch-node.reference-node:hover,
+#arch-nodes-layer .arch-node.reference-node:hover {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+#architecture-view .arch-node.boundary-node,
+#arch-nodes-layer .arch-node.boundary-node {
+    border: 1px solid rgba(192, 132, 252, 0.72) !important;
+    border-left: 3px solid #c084fc !important;
+    background: linear-gradient(145deg, rgba(63, 31, 92, 0.34), rgba(11, 16, 28, 0.97)) !important;
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.2), 0 12px 34px rgba(0, 0, 0, 0.44) !important;
+}
+
+#architecture-view .arch-node.agent-lane,
+#arch-nodes-layer .arch-node.agent-lane { opacity: 0.78 !important; }
+#architecture-view .arch-node.agent-lane.active,
+#arch-nodes-layer .arch-node.agent-lane.active { opacity: 1 !important; }
+#architecture-view .arch-node.agent-lane.dimmed,
+#arch-nodes-layer .arch-node.agent-lane.dimmed { opacity: 0.24 !important; }
+
+#architecture-view .arch-conn.reference-route {
+    opacity: 0.68 !important;
+    stroke-width: 1.5 !important;
+    stroke-dasharray: 4 5;
+}
+
+#architecture-view .arch-conn-label {
+    fill: rgba(226, 232, 240, 0.82) !important;
+    opacity: 0.76 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+#architecture-view .arch-conn-label.on-path { opacity: 0.86 !important; }
+#architecture-view .arch-conn-label.reference-label {
+    fill: rgba(226, 232, 240, 0.94) !important;
+    opacity: 0.9 !important;
+}
+#architecture-view .arch-conn-label.branch-label {
+    opacity: 0.96 !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.02em !important;
+    stroke: rgba(5, 7, 14, 0.92);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+}
+#architecture-view .arch-conn-label.active {
+    fill: #ffffff !important;
+    opacity: 1 !important;
+}
+#architecture-view .arch-conn-label.completed { opacity: 0.7 !important; }
+body.architecture-focus #architecture-view .arch-conn-label.dimmed { opacity: 0 !important; }
+
+@media (max-width: 720px) {
+    #architecture-view .arch-diagram-hint {
+        position: absolute;
+        left: 16px;
+        bottom: 10px;
+        z-index: 45;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 10px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 999px;
+        background: rgba(5, 7, 14, 0.9);
+        color: rgba(226, 232, 240, 0.78);
+        font-size: 11px;
+        line-height: 1;
+        pointer-events: none;
+        backdrop-filter: blur(10px);
+    }
+
+    #architecture-view .arch-node.reference-node,
+    #arch-nodes-layer .arch-node.reference-node {
+        opacity: 0.9 !important;
+    }
+
+    body.architecture-focus #architecture-view .arch-scenario-pill,
+    body.architecture-focus #architecture-view .arch-phase-bar--slim .arch-phase,
+    body.architecture-focus #architecture-view .arch-tour-btn,
+    body.architecture-focus #architecture-view .arch-step-btn {
+        min-height: 44px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #architecture-view .arch-node,
+    #arch-nodes-layer .arch-node {
+        animation: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+
+    #architecture-view .arch-node.dimmed,
+    #arch-nodes-layer .arch-node.dimmed { opacity: 0.28 !important; }
+
+    #architecture-view .arch-conn-trace,
+    #arch-nodes-layer .arch-conn-trace { animation: none !important; }
+
+    #architecture-view .arch-flow-trail,
+    #architecture-view .arch-flow-packet { display: none !important; }
+}
+
 /* ─── Stack & Budget page ─── */
 #stack-view {
     display: none;
@@ -9116,9 +9275,9 @@ body.architecture-focus { overflow-x: hidden; }
 <div class="arch-project-meta arch-project-meta--subtle" id="arch-project-meta"></div>
 </div>
 <div class="arch-toolbar__below-right">
-<button aria-pressed="false" class="arch-tour-btn arch-tour-btn--quiet" id="arch-tour-btn" onclick="toggleArchTour()" title="Auto-step through each workflow step with an explanation" type="button">
+<button aria-pressed="false" class="arch-tour-btn arch-tour-btn--quiet" id="arch-tour-btn" onclick="toggleArchTour()" title="Play the data flow" type="button">
 <i aria-hidden="true" class="fa-solid fa-play" id="arch-tour-btn-icon"></i>
-<span id="arch-tour-btn-label">Play guided tour</span>
+<span id="arch-tour-btn-label">Play flow</span>
 </button>
 
 </div>
@@ -9127,6 +9286,7 @@ body.architecture-focus { overflow-x: hidden; }
 <div class="arch-story-box arch-story-box--muted" hidden="" id="arch-scenario-story" style="display:none"></div>
 <div aria-live="polite" class="arch-flow-status arch-flow-status--hidden" id="arch-flow-status"></div>
 <div class="arch-diagram-wrap" id="arch-diagram-wrap-el">
+<div class="arch-diagram-hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> Swipe to follow the flow</div>
 <div class="arch-diagram-canvas" id="arch-canvas">
 <svg class="arch-diagram-svg" id="arch-svg" preserveAspectRatio="none" viewBox="0 0 1420 600">
 <defs></defs>
@@ -9213,7 +9373,13 @@ body.architecture-focus { overflow-x: hidden; }
     var reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     var prefersReducedMotion = reducedMotionQuery.matches;
     if (typeof reducedMotionQuery.addEventListener === 'function') {
-      reducedMotionQuery.addEventListener('change', function (e) { prefersReducedMotion = e.matches; });
+      reducedMotionQuery.addEventListener('change', function (e) {
+        prefersReducedMotion = e.matches;
+        if (e.matches && window.ArchitectureFlow) {
+          window.ArchitectureFlow.pause();
+          window.ArchitectureFlow.seek(0);
+        }
+      });
     }
 
         // Content rewritten 2026-11-22 from what is built (Avion Assistant,
@@ -9313,7 +9479,7 @@ body.architecture-focus { overflow-x: hidden; }
                 { from: 'sanitizer', to: 'api-llm', label: 'Public only', scenarios: ['ask-public'] },
                 { from: 'sanitizer', to: 'local-llm', label: 'Restricted stays in', scenarios: ['ask-restricted'] },
                 { from: 'api-llm', to: 'reviewer', label: 'Cited answer', scenarios: ['ask-public'] },
-                { from: 'local-llm', to: 'reviewer', label: 'Cited, marked local', scenarios: ['ask-restricted'] },
+                { from: 'local-llm', to: 'reviewer', label: 'Cited locally', scenarios: ['ask-restricted'] },
                 { from: 'reviewer', to: 'audit-log', scenarios: ALL_Q },
                 { from: 'source-system', to: 'policy-router', label: 'Proposed action', scenarios: ['agent-change'] },
                 { from: 'policy-router', to: 'approver', scenarios: ['agent-change'] },
@@ -9411,6 +9577,34 @@ body.architecture-focus { overflow-x: hidden; }
             'action-runner': 'The only writer checks the decision again at the moment of writing.',
             'audit-chain': 'Every step goes into a hash chain that shows tampering.'
         };
+        const ARCH_NODE_CAPTIONS = {
+            'task-agent': 'Ask in plain language',
+            'rag-db': 'Find five cited passages',
+            'sanitizer': 'Public may leave; restricted stays',
+            'api-llm': 'Public sources only',
+            'local-llm': 'Restricted stays inside',
+            'reviewer': 'Check the cited pages',
+            'audit-log': 'Keep the decision record',
+            'source-system': 'Propose one file change',
+            'policy-router': 'Proceed, review or refuse',
+            'approver': 'Approve the exact state',
+            'action-runner': 'Re-check, then write once',
+            'audit-chain': 'Keep a verifiable record'
+        };
+
+        const ARCH_FLOW_STEP_MS = 1700;
+        const architectureFlow = {
+            time: 0,
+            duration: 0,
+            playing: false,
+            frame: null,
+            startedAt: 0,
+            paths: [],
+            activeSegment: -1,
+            autoPlayed: false,
+            userPaused: false,
+            observer: null
+        };
 
         let architectureState = {
             scenario: 'ask-public',
@@ -9419,7 +9613,6 @@ body.architecture-focus { overflow-x: hidden; }
             viewMode: 'business'
         };
         let architectureUiBound = false;
-        let lastArchitectureWidth = 0;
 
         function getBusinessStageLabel(node) {
             if (!node) return 'Unknown stage';
@@ -9581,11 +9774,13 @@ body.architecture-focus { overflow-x: hidden; }
             const scenarioHost = document.getElementById('arch-scenario-toggle');
             const svg = document.getElementById('arch-svg');
             const nodesLayer = document.getElementById('arch-nodes-layer');
+            const wrap = document.getElementById('arch-diagram-wrap-el');
             const pathNodeIds = getArchitecturePathNodeIds();
             const pathSet = new Set(pathNodeIds);
             const primaryConnKeys = new Set(getRouteConnectionKeys(pathNodeIds));
             const scenario = ARCHITECTURE_SCENARIOS[architectureState.scenario];
             hideArchitectureTooltip();
+            if (wrap) wrap.scrollLeft = 0;
 
             if (scenarioHost) {
                 const SHORT = {
@@ -9655,28 +9850,26 @@ body.architecture-focus { overflow-x: hidden; }
                     const x1 = fromPos.x / 100 * CANVAS_WIDTH, y1 = fromPos.y / 100 * 600;
                     const x2 = toPos.x / 100 * CANVAS_WIDTH, y2 = toPos.y / 100 * 600;
                     const connOnPath = primaryConnKeys.has(key);
-                    // Dim off-path connections instead of hiding
-                    const isDimmed = !connOnPath;
+                    const isBoundaryBranch = conn.from === 'sanitizer' && ['api-llm', 'local-llm'].includes(conn.to);
+                    const isReferenceConnection = isBoundaryBranch && !connOnPath;
+                    const isDimmed = !connOnPath && !isReferenceConnection;
                     const pathD = buildBezier(x1, y1, x2, y2);
-                    const connTone = getConnectionTone(conn);
-                    const connColor = getConnectionColor(conn);
+                    const connTone = isBoundaryBranch ? (conn.to === 'api-llm' ? 'tier2' : 'tier1') : getConnectionTone(conn);
+                    const connColor = isBoundaryBranch ? ARCH_NODE_BY_ID[conn.to].color : getConnectionColor(conn);
                     const markerId = `arch-arrow-${connTone}`;
                     const routeStepIndex = connOnPath ? pathNodeIds.indexOf(conn.to) : -1;
 
                     const path = svgEl('path', {
                         d: pathD,
-                        class: `arch-conn ${isDimmed ? 'dimmed' : 'primary-route'}`,
+                        class: `arch-conn ${isDimmed ? 'dimmed' : ''} ${connOnPath ? 'primary-route' : ''} ${isReferenceConnection ? 'reference-route' : ''}`,
                         'data-conn-key': key,
                         'data-conn-from': conn.from,
                         'data-conn-to': conn.to,
-                        'data-conn-role': 'primary',
+                        'data-conn-role': isReferenceConnection ? 'reference' : 'primary',
                         'vector-effect': 'non-scaling-stroke',
                         id: `conn-${conn.from}-${conn.to}`
                     });
                     path.style.stroke = connColor;
-                    // Every connection gets an arrowhead, on-path uses the
-                    // scenario-colored marker, off-path uses a recessive grey
-                    // marker so the topology is always legible.
                     path.setAttribute('marker-end', isDimmed ? 'url(#arch-arrow-dim)' : `url(#${markerId})`);
                     if (isDimmed) { path.style.stroke = 'rgba(148, 163, 184, 0.26)'; }
                     svg.appendChild(path);
@@ -9696,15 +9889,16 @@ body.architecture-focus { overflow-x: hidden; }
                             svg.appendChild(hiddenPath);
                         }
 
+                        const labelState = connOnPath ? 'on-path' : (isReferenceConnection ? 'reference-label' : 'dimmed');
                         const text = svgEl('text', {
-                            class: `arch-conn-label ${isDimmed ? 'dimmed' : 'on-path'}`,
+                            class: `arch-conn-label ${labelState} ${isBoundaryBranch ? 'branch-label' : ''}`,
                             style: 'text-shadow: 0 2px 4px rgba(0,0,0,0.8); font-size: 0.65em;',
                             'data-conn-key': key,
                             'data-conn-to': conn.to,
                             'data-step-index': String(routeStepIndex),
-                            dy: '-6'
+                            dy: isBoundaryBranch ? '-16' : '-6'
                         });
-                        text.style.fill = isDimmed ? 'rgba(255,255,255,0.1)' : connColor;
+                        text.style.fill = isReferenceConnection || connOnPath ? connColor : 'rgba(255,255,255,0.1)';
                         text.style.fontWeight = '700';
 
                         // Attach the text strictly along the curvature using <textPath> so the line length correctly anchors it
@@ -9718,73 +9912,8 @@ body.architecture-focus { overflow-x: hidden; }
                         svg.appendChild(text);
                     }
 
-                    if (isDimmed) return;
-                    const trace = svgEl('path', {
-                        d: pathD,
-                        class: 'arch-conn-trace',
-                        'data-conn-key': key,
-                        'data-conn-to': conn.to,
-                        'data-step-index': String(routeStepIndex),
-                        'vector-effect': 'non-scaling-stroke'
-                    });
-                    trace.style.stroke = connColor;
-                    svg.appendChild(trace);
-                    if (!prefersReducedMotion) {
-                        window.requestAnimationFrame(() => {
-                            let length = 0;
-                            try {
-                                length = trace.getTotalLength ? trace.getTotalLength() : 0;
-                            } catch(e) {
-                                length = 0;
-                            }
-                            if (length > 0) {
-                                // For smooth continuous dash animation, use a fixed predictable dash pattern length
-                                // A dash pattern length of 40 (e.g. 20 20) divides evenly into 120 so the CSS animation loops perfectly
-                                const dashArrayLength = 120;
-                                trace.style.strokeDasharray = `15 25`; // Pattern repeats every 40px
-                            }
-                        });
-                    }
-
-                    if (prefersReducedMotion) return;
-                    
-                    const fromIdx = Math.max(0, pathNodeIds.indexOf(conn.from));
-
-                    const arrow = svgEl('polygon', {
-                        points: '-6,-4 6,0 -6,4',
-                        class: 'arch-particle',
-                        'data-conn-to': conn.to,
-                        'data-step-index': String(routeStepIndex),
-                        'data-conn-key': key,
-                        fill: connColor
-                    });
-                    arrow.style.filter = `drop-shadow(0 0 6px ${connColor})`;
-                    const arrowAnim = svgEl('animateMotion', {
-                        dur: (2 + fromIdx * 0.12).toFixed(2) + 's',
-                        repeatCount: 'indefinite',
-                        rotate: 'auto'
-                    });
-                    arrowAnim.appendChild(svgEl('mpath', { href: `#conn-${conn.from}-${conn.to}` }));
-                    arrow.appendChild(arrowAnim);
-                    svg.appendChild(arrow);
-
-                    const packet = svgEl('circle', {
-                        r: 3,
-                        class: 'arch-particle',
-                        'data-conn-to': conn.to,
-                        'data-step-index': String(routeStepIndex),
-                        'data-conn-key': key,
-                        fill: connColor
-                    });
-                    packet.style.filter = `drop-shadow(0 0 5px ${connColor})`;
-                    const packetAnim = svgEl('animateMotion', {
-                        dur: (2.8 + fromIdx * 0.15).toFixed(2) + 's',
-                        repeatCount: 'indefinite'
-                    });
-                    packetAnim.appendChild(svgEl('mpath', { href: `#conn-${conn.from}-${conn.to}` }));
-                    packet.appendChild(packetAnim);
-                    svg.appendChild(packet);
                 });
+                ensureArchitectureFlowLayer(svg, pathNodeIds);
             }
 
             // HTML nodes overlay
@@ -9793,29 +9922,32 @@ body.architecture-focus { overflow-x: hidden; }
                     const pos = ARCH_LAYOUT[node.id];
                     if (!pos) return;
                     const inPath = pathSet.has(node.id);
-                    const isDimmed = !inPath;
-                    const stepIndex = pathNodeIds.indexOf(node.id);
+                    const isModelBranch = ['api-llm', 'local-llm'].includes(node.id);
+                    const isReference = !inPath && node.zone === 'questions' && isModelBranch;
+                    const isDimmed = !inPath && !isReference;
+                    const stepIndex = isModelBranch ? 3 : pathNodeIds.indexOf(node.id);
                     const isActive = node.id === architectureState.selectedNodeId;
+                    const caption = ARCH_NODE_CAPTIONS[node.id];
 
                     const el = document.createElement('div');
-                    el.className = `arch-node ${inPath ? 'on-path' : ''} ${isActive ? 'active' : ''} ${isDimmed ? 'dimmed' : ''}`;
+                    el.className = `arch-node ${inPath ? 'on-path' : ''} ${isActive ? 'active' : ''} ${isDimmed ? 'dimmed' : ''} ${isReference ? 'reference-node' : ''} ${node.id === 'sanitizer' ? 'boundary-node' : ''} ${node.zone === 'agents' ? 'agent-lane' : ''}`;
                     el.style.cssText = `left:${pos.x}%; top:${pos.y}%; --node-color:${node.color}; animation-delay:${i * 0.06}s;`;
                     el.dataset.archNode = node.id;
                     el.setAttribute('role', 'button');
                     el.setAttribute('tabindex', '0');
-                    el.setAttribute('aria-label', `${getNodeDisplayLabel(node)}. ${node.desc}`);
+                    el.setAttribute('aria-label', `${getNodeDisplayLabel(node)}. ${caption} ${node.desc}`);
                     el.innerHTML = `
-                        ${stepIndex >= 0 ? `<span class="arch-node-step">S${String(stepIndex + 1).padStart(2, '0')}</span>` : ''}
+                        ${stepIndex >= 0 ? `<span class="arch-node-step">${String(stepIndex + 1).padStart(2, '0')}</span>` : ''}
                         <div class="arch-node-icon"><i class="fa-solid ${node.icon}" aria-hidden="true"></i></div>
                         <div class="arch-node-body">
                             <div class="arch-node-title">${escapeHtml(getNodeDisplayLabel(node))}</div>
+                            ${caption ? `<div class="arch-node-caption">${escapeHtml(caption)}</div>` : ''}
                             <span class="arch-node-tier ${node.tier}">${escapeHtml(ARCH_STATUS_LABELS[node.status] || '')}</span>
                         </div>
                     `;
                     const selectNode = () => {
                         hideArchitectureTooltip();
-                        architectureState.selectedNodeId = node.id;
-                        updateArchitectureState();
+                        seekArchitectureNode(node.id);
                         openDrawer();
                     };
                     el.addEventListener('click', selectNode);
@@ -9853,7 +9985,200 @@ body.architecture-focus { overflow-x: hidden; }
             }
 
             updateArchitectureState();
+            initializeArchitectureFlow();
         }
+
+        function ensureArchitectureFlowLayer(svg, pathNodeIds) {
+            if (!svg) return;
+            svg.querySelectorAll('.arch-flow-trail, .arch-flow-packet').forEach(el => el.remove());
+
+            const routeKeys = getRouteConnectionKeys(pathNodeIds);
+            architectureFlow.paths = routeKeys.map(key => {
+                const path = svg.querySelector(`.arch-conn[data-conn-key="${key}"]`);
+                if (!path) return null;
+                let length = 0;
+                try { length = path.getTotalLength(); } catch (error) { length = 0; }
+                return { path, length };
+            }).filter(Boolean);
+            architectureFlow.duration = Math.max(ARCH_FLOW_STEP_MS, pathNodeIds.length * ARCH_FLOW_STEP_MS);
+            architectureFlow.activeSegment = -1;
+
+            const trail = svgEl('path', {
+                class: 'arch-flow-trail',
+                fill: 'none',
+                'vector-effect': 'non-scaling-stroke',
+                'aria-hidden': 'true'
+            });
+            const packet = svgEl('g', {
+                class: 'arch-flow-packet',
+                'aria-hidden': 'true'
+            });
+            packet.innerHTML = `
+                <circle class="arch-flow-packet__halo" r="10"></circle>
+                <circle class="arch-flow-packet__ring" r="5.5"></circle>
+                <circle class="arch-flow-packet__core" r="2.4"></circle>
+            `;
+            svg.appendChild(trail);
+            svg.appendChild(packet);
+        }
+
+        function initializeArchitectureFlow() {
+            pauseArchitectureFlow(false);
+            architectureFlow.time = 0;
+            architectureFlow.autoPlayed = false;
+            architectureFlow.userPaused = false;
+            seekArchitectureFlow(0);
+            bindArchitectureFlowObserver();
+        }
+
+        function getArchitectureFlowFrame(time) {
+            const route = getArchitecturePathNodeIds();
+            const stepIndex = Math.min(route.length - 1, Math.floor(time / ARCH_FLOW_STEP_MS));
+            const stepTime = time - stepIndex * ARCH_FLOW_STEP_MS;
+            const hasNext = stepIndex < route.length - 1;
+            const progress = hasNext ? Math.max(0, Math.min(1, (stepTime / ARCH_FLOW_STEP_MS - 0.16) / 0.68)) : 1;
+            return {
+                stepIndex: Math.max(0, stepIndex),
+                segmentIndex: Math.min(Math.max(0, stepIndex), architectureFlow.paths.length - 1),
+                progress
+            };
+        }
+
+        function renderArchitectureFlowFrame(time) {
+            const svg = document.getElementById('arch-svg');
+            const trail = svg?.querySelector('.arch-flow-trail');
+            const packet = svg?.querySelector('.arch-flow-packet');
+            const route = getArchitecturePathNodeIds();
+            if (!svg || !trail || !packet || !route.length || !architectureFlow.paths.length) return;
+
+            const frame = getArchitectureFlowFrame(time);
+            const nodeId = route[frame.stepIndex];
+            if (architectureState.selectedNodeId !== nodeId) {
+                architectureState.selectedNodeId = nodeId;
+                updateArchitectureState();
+            }
+
+            const segment = architectureFlow.paths[frame.segmentIndex];
+            if (!segment || segment.length <= 0) {
+                trail.style.opacity = '0';
+                packet.style.opacity = '0';
+                return;
+            }
+
+            const scenario = ARCHITECTURE_SCENARIOS[architectureState.scenario];
+            const targetNode = ARCH_NODE_BY_ID[route[frame.stepIndex + 1]];
+            const flowColor = targetNode?.color || scenario.accent;
+            if (architectureFlow.activeSegment !== frame.segmentIndex) {
+                architectureFlow.activeSegment = frame.segmentIndex;
+                trail.setAttribute('d', segment.path.getAttribute('d'));
+                trail.style.stroke = flowColor;
+                packet.style.setProperty('--flow-color', flowColor);
+            }
+
+            const distance = segment.length * frame.progress;
+            const point = segment.path.getPointAtLength(distance);
+            const before = segment.path.getPointAtLength(Math.max(0, distance - 1));
+            const after = segment.path.getPointAtLength(Math.min(segment.length, distance + 1));
+            const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
+            packet.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle})`);
+            packet.style.opacity = prefersReducedMotion ? '0' : '1';
+            trail.style.strokeDasharray = `${segment.length} ${segment.length}`;
+            trail.style.strokeDashoffset = String(segment.length * (1 - frame.progress));
+            trail.style.opacity = frame.progress > 0 && !prefersReducedMotion ? '1' : '0';
+
+            const boundary = document.querySelector('.arch-node[data-arch-node="sanitizer"]');
+            if (boundary) boundary.classList.toggle('flow-crossing', frame.segmentIndex === 2 && frame.progress > 0 && frame.progress < 1);
+        }
+
+        function updateArchitectureFlowControl() {
+            const button = document.getElementById('arch-tour-btn');
+            const icon = document.getElementById('arch-tour-btn-icon');
+            const label = document.getElementById('arch-tour-btn-label');
+            if (!button || !icon || !label) return;
+            const atEnd = architectureFlow.duration > 0 && architectureFlow.time >= architectureFlow.duration;
+            button.setAttribute('aria-pressed', architectureFlow.playing ? 'true' : 'false');
+            icon.className = `fa-solid ${architectureFlow.playing ? 'fa-pause' : (atEnd ? 'fa-rotate-right' : 'fa-play')}`;
+            label.textContent = architectureFlow.playing ? 'Pause flow' : (atEnd ? 'Replay flow' : 'Play flow');
+            button.title = architectureFlow.playing ? 'Pause the data flow' : (atEnd ? 'Replay the data flow' : 'Play the data flow');
+        }
+
+        function pauseArchitectureFlow(userInitiated = false) {
+            architectureFlow.playing = false;
+            if (architectureFlow.frame !== null) {
+                cancelAnimationFrame(architectureFlow.frame);
+                architectureFlow.frame = null;
+            }
+            if (userInitiated) architectureFlow.userPaused = true;
+            updateArchitectureFlowControl();
+        }
+
+        function playArchitectureFlow() {
+            if (prefersReducedMotion || architectureFlow.playing || !architectureFlow.paths.length) return;
+            if (architectureFlow.time >= architectureFlow.duration) architectureFlow.time = 0;
+            architectureFlow.userPaused = false;
+            architectureFlow.playing = true;
+            architectureFlow.startedAt = performance.now() - architectureFlow.time;
+            updateArchitectureFlowControl();
+            architectureFlow.frame = requestAnimationFrame(tickArchitectureFlow);
+        }
+
+        function tickArchitectureFlow(now) {
+            if (!architectureFlow.playing) return;
+            const time = now - architectureFlow.startedAt;
+            architectureFlow.time = Math.max(0, Math.min(architectureFlow.duration, time));
+            renderArchitectureFlowFrame(architectureFlow.time);
+            if (architectureFlow.time >= architectureFlow.duration) {
+                pauseArchitectureFlow(false);
+                return;
+            }
+            architectureFlow.frame = requestAnimationFrame(tickArchitectureFlow);
+        }
+
+        function seekArchitectureFlow(time) {
+            const duration = architectureFlow.duration || ARCH_FLOW_STEP_MS;
+            architectureFlow.time = Math.max(0, Math.min(duration, Number(time) || 0));
+            if (architectureFlow.playing) architectureFlow.startedAt = performance.now() - architectureFlow.time;
+            renderArchitectureFlowFrame(architectureFlow.time);
+            updateArchitectureFlowControl();
+        }
+
+        function seekArchitectureNode(nodeId) {
+            pauseArchitectureFlow(true);
+            const route = getArchitecturePathNodeIds();
+            const index = route.indexOf(nodeId);
+            if (index >= 0) {
+                seekArchitectureFlow(index * ARCH_FLOW_STEP_MS);
+            } else {
+                architectureState.selectedNodeId = nodeId;
+                updateArchitectureState();
+            }
+        }
+
+        function bindArchitectureFlowObserver() {
+            const wrap = document.getElementById('arch-diagram-wrap-el');
+            if (!wrap || architectureFlow.observer) return;
+            architectureFlow.observer = new IntersectionObserver(entries => {
+                const visible = entries.some(entry => entry.isIntersecting);
+                if (!visible) {
+                    pauseArchitectureFlow(false);
+                } else if (!architectureFlow.autoPlayed && !architectureFlow.userPaused && !prefersReducedMotion) {
+                    architectureFlow.autoPlayed = true;
+                    playArchitectureFlow();
+                }
+            }, { threshold: 0.28 });
+            architectureFlow.observer.observe(wrap);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) pauseArchitectureFlow(false);
+            });
+        }
+
+        window.ArchitectureFlow = {
+            seek: seekArchitectureFlow,
+            play: playArchitectureFlow,
+            pause: () => pauseArchitectureFlow(true),
+            get duration() { return architectureFlow.duration; },
+            get playing() { return architectureFlow.playing; }
+        };
 
         function hideArchitectureTooltip() {
             const tt = document.getElementById('arch-tooltip');
@@ -9991,12 +10316,6 @@ body.architecture-focus { overflow-x: hidden; }
             window.addEventListener('resize', () => {
                 clearTimeout(archResizeTimer);
                 archResizeTimer = setTimeout(() => {
-                    const svg = document.getElementById('arch-svg');
-                    const currentWidth = svg ? (svg.offsetWidth || svg.getBoundingClientRect().width) : 0;
-                    if (currentWidth !== lastArchitectureWidth && currentWidth > 0) {
-                        lastArchitectureWidth = currentWidth;
-                        renderArchitecture();
-                    }
                     syncArchitectureTooltip();
                     scheduleArchitectureLayoutUpdate();
                 }, 150);
@@ -10243,8 +10562,7 @@ body.architecture-focus { overflow-x: hidden; }
             const currentIndex = path.indexOf(architectureState.selectedNodeId);
             const nextIndex = currentIndex + direction;
             if (nextIndex >= 0 && nextIndex < path.length) {
-                architectureState.selectedNodeId = path[nextIndex];
-                updateArchitectureState();
+                seekArchitectureNode(path[nextIndex]);
                 openDrawer();
             }
         }
@@ -10294,8 +10612,7 @@ body.architecture-focus { overflow-x: hidden; }
                     // Prefer the node of this step in the selected workflow, so
                     // "Check" means admissibility in the agent lane.
                     const inRoute = getArchitecturePathNodeIds().filter(id => NODE_TO_PHASE[id] === key);
-                    architectureState.selectedNodeId = inRoute.length ? inRoute[inRoute.length - 1] : anchor;
-                    updateArchitectureState();
+                    seekArchitectureNode(inRoute.length ? inRoute[inRoute.length - 1] : anchor);
                     openDrawer();
                     const wrap = document.getElementById('arch-diagram-wrap-el');
                     if (wrap) {
@@ -10330,100 +10647,24 @@ body.architecture-focus { overflow-x: hidden; }
         /** Audit ribbon removed, hero copy already states the audit guarantee. */
         function ensureArchAuditRibbon() { /* no-op */ }
 
-        // ─────────── Guided Tour
-        let _archTourTimer = null;
-        let _archTourStep = 0;
-
         function toggleArchTour() {
-            if (_archTourTimer) {
-                stopArchTour();
+            if (architectureFlow.playing) {
+                pauseArchitectureFlow(true);
             } else {
-                startArchTour();
+                if (architectureFlow.time >= architectureFlow.duration) seekArchitectureFlow(0);
+                playArchitectureFlow();
             }
         }
 
         function startArchTour() {
-            const bar = document.getElementById('arch-phase-bar');
-            const btn = document.getElementById('arch-tour-btn');
-            const icon = document.getElementById('arch-tour-btn-icon');
-            const label = document.getElementById('arch-tour-btn-label');
-            const phases = Array.from(document.querySelectorAll('#arch-phase-bar .arch-phase'));
-            const getTourRoute = () => {
-                const route = getArchitecturePathNodeIds();
-                return Array.isArray(route) ? route : [];
-            };
-            if (!phases.length && !getTourRoute().length) return;
-
-            _archTourStep = 0;
-            document.body.classList.add('arch-tour-running');
-            if (bar) bar.classList.add('tour-active');
-            if (btn) btn.setAttribute('aria-pressed', 'true');
-            if (icon) { icon.classList.remove('fa-play'); icon.classList.add('fa-stop'); }
-            if (label) label.textContent = 'Stop tour';
-
-            const tick = () => {
-                const route = getTourRoute();
-                const hasNodeRoute = route.length > 0;
-                const totalSteps = hasNodeRoute ? route.length : phases.length;
-                if (!totalSteps) return;
-                _archTourStep %= totalSteps;
-
-                // Clear previous phase highlight
-                phases.forEach(p => p.classList.remove('is-tour-active'));
-                document.querySelectorAll('.arch-node.exec-highlight')
-                    .forEach(n => n.classList.remove('exec-highlight'));
-
-                let anchor = null;
-                if (hasNodeRoute) {
-                    anchor = route[_archTourStep];
-                    const phaseKey = NODE_TO_PHASE[anchor];
-                    if (phaseKey) {
-                        const phaseEl = phases.find(p => p.dataset.phase === phaseKey);
-                        if (phaseEl) phaseEl.classList.add('is-tour-active');
-                    }
-                } else {
-                    const current = phases[_archTourStep];
-                    if (current) {
-                        current.classList.add('is-tour-active');
-                        anchor = current.dataset.anchorNode;
-                    }
-                }
-
-                if (anchor) {
-                    const t = document.querySelector(`.arch-node[data-arch-node="${anchor}"]`);
-                    if (t) t.classList.add('exec-highlight');
-                    // Drive the main architecture state so the drawer + badge sync.
-                    if (typeof architectureState !== 'undefined') {
-                        architectureState.selectedNodeId = anchor;
-                        if (typeof updateArchitectureState === 'function') updateArchitectureState();
-                    }
-                }
-                _archTourStep = (_archTourStep + 1) % totalSteps;
-            };
-
-            tick(); // fire immediately
-            _archTourTimer = setInterval(tick, 3200);
+            playArchitectureFlow();
         }
 
         function stopArchTour() {
-            if (_archTourTimer) {
-                clearInterval(_archTourTimer);
-                _archTourTimer = null;
-            }
-            const bar = document.getElementById('arch-phase-bar');
-            const btn = document.getElementById('arch-tour-btn');
-            const icon = document.getElementById('arch-tour-btn-icon');
-            const label = document.getElementById('arch-tour-btn-label');
-            if (bar) bar.classList.remove('tour-active');
-            if (btn) btn.setAttribute('aria-pressed', 'false');
-            if (icon) { icon.classList.remove('fa-stop'); icon.classList.add('fa-play'); }
-            if (label) label.textContent = 'Tour';
-            document.body.classList.remove('arch-tour-running');
-            document.querySelectorAll('#arch-phase-bar .arch-phase.is-tour-active')
-                .forEach(p => p.classList.remove('is-tour-active'));
-            document.querySelectorAll('.arch-node.exec-highlight')
-                .forEach(n => n.classList.remove('exec-highlight'));
+            pauseArchitectureFlow(false);
         }
+
+        window.toggleArchTour = toggleArchTour;
 
   document.addEventListener('DOMContentLoaded', function () {
     try { showArchitecture(); }
