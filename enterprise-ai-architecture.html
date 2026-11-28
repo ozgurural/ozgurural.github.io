@@ -9225,6 +9225,8 @@ body.architecture-focus { overflow-x: hidden; }
 #architecture-view .arch-story-title-row .arch-tour-btn { margin-left: auto !important; }
 #architecture-view .arch-story-copy--compact p { display: block !important; color: rgba(226, 232, 240, 0.86) !important; max-width: 92ch !important; }
 #architecture-view .zone-label-svg { text-anchor: start !important; }
+#architecture-view .arch-drawer-tier-value { text-transform: none !important; letter-spacing: 0 !important; font-family: 'Inter', system-ui, sans-serif !important; }
+#architecture-view .arch-drawer-meta span { font-family: 'Inter', system-ui, sans-serif !important; }
 @media (max-width: 720px) {
   body.architecture-focus #architecture-view .arch-scenario-pills--segmented { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   body.architecture-focus #architecture-view .arch-scenario-pills--segmented .arch-scenario-pill { justify-content: center !important; text-align: center !important; padding: 6px 4px !important; }
@@ -9237,8 +9239,16 @@ body.architecture-focus { overflow-x: hidden; }
   body.architecture-focus #architecture-view .arch-story-flow-inline .flow-step { width: auto !important; }
   #architecture-view .arch-story-title-row .arch-tour-btn { margin-left: 0 !important; width: auto !important; flex: 0 0 auto !important; }
   body.architecture-focus #architecture-view { padding-top: 20px !important; }
-  body.architecture-focus #architecture-view .arch-diagram-canvas { height: 430px !important; min-height: 0 !important; }
-  body.architecture-focus #architecture-view .arch-diagram-wrap { height: auto !important; min-height: 0 !important; }
+  body.architecture-focus #architecture-view .arch-diagram-wrap { height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 10px 16px 14px !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical { width: 100% !important; min-width: 0 !important; height: var(--arch-v-h, 640px) !important; min-height: 0 !important; }
+  body.architecture-focus #architecture-view .arch-diagram-wrap.is-vertical .arch-diagram-hint { display: none !important; }
+  #architecture-view .arch-drawer .arch-drawer-icon { display: none !important; }
+  #architecture-view .arch-drawer .arch-drawer-desc { font-family: 'Inter', system-ui, sans-serif !important; font-style: normal !important; font-size: 0.95rem !important; line-height: 1.5 !important; }
+  #architecture-view .arch-drawer .arch-drawer-header { padding-left: 18px !important; padding-right: 52px !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .zone-label-svg { font-size: 10px !important; letter-spacing: 0.8px !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .arch-node { width: 230px !important; max-width: 74% !important; min-width: 0 !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .arch-node[data-arch-node="local-llm"],
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .arch-node[data-arch-node="api-llm"] { width: 48% !important; max-width: 48% !important; }
 }
 </style>
 </head>
@@ -9418,6 +9428,44 @@ body.architecture-focus { overflow-x: hidden; }
             'questions': { x: 0, y: 2,  w: 100, h: 60, label: 'Questions · Avion Assistant, in daily use' },
             'agents':    { x: 0, y: 64, w: 100, h: 34, label: 'Agent changes · governance service, built on synthetic data' }
         };
+
+        // Phones draw the diagram top to bottom, one lane at a time (the lane of
+        // the selected scenario), in canvas pixels so nothing is stretched.
+        // [column as a share of the width, row]
+        const ARCH_VERTICAL_QUERY = window.matchMedia('(max-width: 720px)');
+        const ARCH_LAYOUT_V = {
+            'task-agent':    [0.5, 0], 'rag-db': [0.5, 1], 'sanitizer': [0.5, 2],
+            'local-llm':     [0.26, 3], 'api-llm': [0.74, 3],
+            'reviewer':      [0.5, 4], 'audit-log': [0.5, 5],
+            'source-system': [0.5, 0], 'policy-router': [0.5, 1], 'approver': [0.5, 2],
+            'action-runner': [0.5, 3], 'audit-chain': [0.5, 4],
+        };
+        const ARCH_V_TOP = 68, ARCH_V_ROW = 100, ARCH_V_PAD = 14;
+        let archLayoutMode = null;
+        let archLastCanvasW = 0;
+        function isArchVertical() { return ARCH_VERTICAL_QUERY.matches; }
+        function getArchGeometry(activeZone, canvasWidth) {
+            if (!isArchVertical()) {
+                const W = 1420, H = 600;
+                const pos = {};
+                Object.entries(ARCH_LAYOUT).forEach(([id, p]) => { pos[id] = { x: p.x / 100 * W, y: p.y / 100 * H, left: p.x, top: p.y }; });
+                const zones = Object.entries(ARCH_ZONE_REGIONS).map(([key, r]) => ({ key, x: r.x / 100 * W, y: r.y / 100 * H, w: r.w / 100 * W, h: r.h / 100 * H, label: r.label, labelX: r.x / 100 * W + 0.03 * W }));
+                return { vertical: false, W, H, pos, zones, visible: () => true };
+            }
+            const W = Math.max(280, Math.round(canvasWidth || 326));
+            const ids = ARCHITECTURE_TOPOLOGY.nodes.filter(n => n.zone === activeZone).map(n => n.id);
+            const rows = Math.max(...ids.map(id => ARCH_LAYOUT_V[id][1])) + 1;
+            const H = ARCH_V_TOP + rows * ARCH_V_ROW - ARCH_V_ROW / 2 + ARCH_V_PAD + 8;
+            const pos = {};
+            ids.forEach(id => {
+                const [fx, row] = ARCH_LAYOUT_V[id];
+                const x = fx * W, y = ARCH_V_TOP + 32 + row * ARCH_V_ROW;
+                pos[id] = { x, y, left: x / W * 100, top: y / H * 100 };
+            });
+            const r = ARCH_ZONE_REGIONS[activeZone];
+            const zones = [{ key: activeZone, x: 0, y: 0, w: W, h: H, label: r.label, labelX: 14 }];
+            return { vertical: true, W, H, pos, zones, visible: id => !!pos[id] };
+        }
 
         const ALL_Q = ['ask-public', 'ask-restricted'];
         const ARCHITECTURE_TOPOLOGY = {
@@ -9675,6 +9723,11 @@ body.architecture-focus { overflow-x: hidden; }
 
         // Build a smooth cubic bezier connector between two points.
         // It uses control points stretched horizontally to curve around obstacles naturally.
+        function buildBezierVertical(x1, y1, x2, y2) {
+            const c = Math.abs(y2 - y1) * 0.45;
+            return `M ${x1} ${y1} C ${x1} ${y1 + c}, ${x2} ${y2 - c}, ${x2} ${y2}`;
+        }
+
         function buildBezier(x1, y1, x2, y2) {
             // Calculate a horizontal control distance based on horizontal separation
             const dx = Math.abs(x2 - x1);
@@ -9792,6 +9845,15 @@ body.architecture-focus { overflow-x: hidden; }
             const scenario = ARCHITECTURE_SCENARIOS[architectureState.scenario];
             hideArchitectureTooltip();
             if (wrap) wrap.scrollLeft = 0;
+            const canvasEl = document.getElementById('arch-canvas');
+            const activeZone = (ARCH_NODE_BY_ID[pathNodeIds[0]] || {}).zone || 'questions';
+            if (canvasEl) canvasEl.classList.toggle('is-vertical', isArchVertical());
+            if (wrap) wrap.classList.toggle('is-vertical', isArchVertical());
+            const geo = getArchGeometry(activeZone, canvasEl ? canvasEl.clientWidth : 0);
+            archLayoutMode = geo.vertical ? 'v' : 'h';
+            archLastCanvasW = canvasEl ? canvasEl.clientWidth : 0;
+            if (canvasEl) canvasEl.style.setProperty('--arch-v-h', `${geo.H}px`);
+            if (svg) svg.setAttribute('viewBox', `0 0 ${geo.W} ${geo.H}`);
 
             if (scenarioHost) {
                 const SHORT = {
@@ -9833,38 +9895,41 @@ body.architecture-focus { overflow-x: hidden; }
 
             // Zone backgrounds - use SVG viewBox coordinates (stable, not pixel-based)
             if (svg) {
-                const CANVAS_WIDTH = 1420; // matches SVG viewBox width
-                Object.entries(ARCH_ZONE_REGIONS).forEach(([zoneKey, r]) => {
-                    const rx = r.x / 100 * CANVAS_WIDTH;
-                    const ry = r.y / 100 * 600;
-                    const rw = r.w / 100 * CANVAS_WIDTH;
-                    const rh = r.h / 100 * 600;
+                geo.zones.forEach(z => {
                     svg.appendChild(svgEl('rect', {
-                        x: rx + 3, y: ry, width: rw - 6, height: rh,
-                        rx: 16, class: `zone-bg ${activeZones.has(zoneKey) ? 'has-path' : ''}`,
+                        x: z.x + 3, y: z.y, width: z.w - 6, height: z.h,
+                        rx: 16, class: `zone-bg ${activeZones.has(z.key) ? 'has-path' : ''}`,
                         style: 'stroke: none !important;'
                     }));
-                    const label = svgEl('text', { x: rx + 0.03 * CANVAS_WIDTH, y: ry + 24, class: 'zone-label-svg', 'text-anchor': 'start' });
-                    label.textContent = r.label;
+                    const label = svgEl('text', { x: z.labelX, y: z.y + 24, class: 'zone-label-svg', 'text-anchor': 'start' });
+                    if (geo.vertical) {
+                        // Two lines on a phone: the lane, then its status.
+                        z.label.split(' · ').forEach((part, i) => {
+                            const t = svgEl('tspan', { x: z.labelX, dy: i ? '15' : '0' });
+                            t.textContent = part;
+                            label.appendChild(t);
+                        });
+                    } else {
+                        label.textContent = z.label;
+                    }
                     svg.appendChild(label);
                 });
             }
 
             // Connections
             if (svg) {
-                const CANVAS_WIDTH = 1420; // matches SVG viewBox width (non-preserving aspect)
                 ARCHITECTURE_TOPOLOGY.connections.forEach(conn => {
                     const key = `${conn.from}-${conn.to}`;
-                    const fromPos = ARCH_LAYOUT[conn.from];
-                    const toPos = ARCH_LAYOUT[conn.to];
+                    const fromPos = geo.pos[conn.from];
+                    const toPos = geo.pos[conn.to];
                     if (!fromPos || !toPos) return;
-                    const x1 = fromPos.x / 100 * CANVAS_WIDTH, y1 = fromPos.y / 100 * 600;
-                    const x2 = toPos.x / 100 * CANVAS_WIDTH, y2 = toPos.y / 100 * 600;
+                    const x1 = fromPos.x, y1 = fromPos.y;
+                    const x2 = toPos.x, y2 = toPos.y;
                     const connOnPath = primaryConnKeys.has(key);
                     const isBoundaryBranch = conn.from === 'sanitizer' && ['api-llm', 'local-llm'].includes(conn.to);
                     const isReferenceConnection = isBoundaryBranch && !connOnPath;
                     const isDimmed = !connOnPath && !isReferenceConnection;
-                    const pathD = buildBezier(x1, y1, x2, y2);
+                    const pathD = geo.vertical ? buildBezierVertical(x1, y1, x2, y2) : buildBezier(x1, y1, x2, y2);
                     const connTone = isBoundaryBranch ? (conn.to === 'api-llm' ? 'tier2' : 'tier1') : getConnectionTone(conn);
                     const connColor = isBoundaryBranch ? ARCH_NODE_BY_ID[conn.to].color : getConnectionColor(conn);
                     const markerId = `arch-arrow-${connTone}`;
@@ -9885,7 +9950,7 @@ body.architecture-focus { overflow-x: hidden; }
                     if (isDimmed) { path.style.stroke = 'rgba(148, 163, 184, 0.26)'; }
                     svg.appendChild(path);
 
-                    if (conn.label) {
+                    if (conn.label && !geo.vertical) {
                         let textPathId = path.id;
                         if (x1 > x2) {
                             textPathId = `textpath-${conn.from}-${conn.to}`;
@@ -9930,7 +9995,7 @@ body.architecture-focus { overflow-x: hidden; }
             // HTML nodes overlay
             if (nodesLayer) {
                 ARCHITECTURE_TOPOLOGY.nodes.forEach((node, i) => {
-                    const pos = ARCH_LAYOUT[node.id];
+                    const pos = geo.pos[node.id];
                     if (!pos) return;
                     const inPath = pathSet.has(node.id);
                     const isModelBranch = ['api-llm', 'local-llm'].includes(node.id);
@@ -9942,7 +10007,7 @@ body.architecture-focus { overflow-x: hidden; }
 
                     const el = document.createElement('div');
                     el.className = `arch-node ${inPath ? 'on-path' : ''} ${isActive ? 'active' : ''} ${isDimmed ? 'dimmed' : ''} ${isReference ? 'reference-node' : ''} ${node.id === 'sanitizer' ? 'boundary-node' : ''} ${node.zone === 'agents' ? 'agent-lane' : ''}`;
-                    el.style.cssText = `left:${pos.x}%; top:${pos.y}%; --node-color:${node.color}; animation-delay:${i * 0.06}s;`;
+                    el.style.cssText = `left:${pos.left}%; top:${pos.top}%; --node-color:${node.color}; animation-delay:${i * 0.06}s;`;
                     el.dataset.archNode = node.id;
                     el.setAttribute('role', 'button');
                     el.setAttribute('tabindex', '0');
@@ -10327,6 +10392,11 @@ body.architecture-focus { overflow-x: hidden; }
             window.addEventListener('resize', () => {
                 clearTimeout(archResizeTimer);
                 archResizeTimer = setTimeout(() => {
+                    const mode = isArchVertical() ? 'v' : 'h';
+                    const cv = document.getElementById('arch-canvas');
+                    if (mode !== archLayoutMode || (mode === 'v' && cv && Math.abs(cv.clientWidth - (archLastCanvasW || 0)) > 4)) {
+                        renderArchitecture();
+                    }
                     syncArchitectureTooltip();
                     scheduleArchitectureLayoutUpdate();
                 }, 150);
@@ -10553,8 +10623,7 @@ body.architecture-focus { overflow-x: hidden; }
                 const path = getArchitecturePathNodeIds();
                 const stepIdx = path.indexOf(selected.id);
                 meta.innerHTML = `
-                    <span>${stepIdx >= 0 ? `Step ${stepIdx + 1} of ${path.length}` : 'Reference node'}</span>
-                    <span>${architectureState.viewMode === 'technical' ? 'Technical view' : 'Business view'}</span>
+                    <span>${stepIdx >= 0 ? `Step ${stepIdx + 1} of ${path.length}` : 'The other branch of this step'}</span>
                 `;
                 meta.style.display = 'flex';
             }
