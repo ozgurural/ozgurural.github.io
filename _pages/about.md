@@ -37,10 +37,9 @@ redirect_from:
      record lives on /publications/. -->
 
 <section class="ep-hero">
-  <span class="ep-eyebrow">Trustworthy AI · ML security · Real-time &amp; safety-critical systems</span>
   <h1 class="ep-hero__title"><span class="accent">Trustworthy AI</span><br>for mission-critical systems.</h1>
   <p class="ep-hero__lede">
-    I'm <strong>Dr. Ozgur Ural</strong>, an AI research scientist and senior software engineer at <a href="https://www.aviongroup.aero/">Avion</a>, where I build real-time software for Level D flight simulators and lead the company's AI research and development, its AI strategy and reference architecture. My research asks what it takes to trust a model: evidence of how it was trained and who owns it, robustness against attackers, and predictable timing when it runs inside a real-time loop.
+    I'm <strong>Dr. Ozgur Ural</strong>, an AI research scientist and senior software engineer at <a href="https://www.aviongroup.aero/">Avion</a>, where I lead the company's AI research and development and build real-time software for Level D flight simulators. My research asks what it takes to trust a model: evidence of how it was trained and who owns it, robustness against attackers, and predictable timing when it runs inside a real-time loop. U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.
   </p>
   <p class="ep-hero__status">
     <span class="ep-status-dot" aria-hidden="true"></span>
@@ -60,7 +59,7 @@ redirect_from:
     <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="/assets/video/securepol-preview.mp4" type="video/mp4"><source src="/assets/video/securepol-preview.webm" type="video/webm"></video><span class="media__badge media__badge--play">Film · 2:02</span></a>
     <div class="meta">2025 · IEEE Access</div>
     <h3 class="title"><a href="/publication/2025-secureproofoflearning">SecurePoL: Watermarking + Proof-of-Learning</a></h3>
-    <p class="desc">Defends proof-of-learning against spoofing by making verification depend on a feature-based model watermark as well. <a href="/lab/training-fingerprint/">Watch SecurePoL</a>.</p>
+    <p class="desc">Couples proof-of-learning with model watermarking, so verification succeeds only when the training record and the watermark agree. On CIFAR-10 with ResNet-20, accuracy moves by at most 0.58 points and runtime by 0.6 to 17.3%. <a href="/lab/training-fingerprint/">Watch SecurePoL</a>.</p>
   </li>
   <li>
     <a class="media" href="/projects/avion-assistant/" tabindex="-1" aria-hidden="true"><img src="/images/cards/avion-assistant.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Case study · Slides</span></a>
@@ -75,16 +74,16 @@ redirect_from:
     <p class="desc">How a certified simulator earns a pilot's trust, and what a learned model would have to keep to run inside its real-time loop. Every rule is cited from the regulation text.</p>
   </li>
   <li>
-    <a class="media" href="/lab/blockchain-ml/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/blockchain-ml.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="/assets/video/blockchain-ml-preview.mp4" type="video/mp4"><source src="/assets/video/blockchain-ml-preview.webm" type="video/webm"></video><span class="media__badge media__badge--play">Film · 1:50</span></a>
-    <div class="meta">2023 · IEEE Access · Survey</div>
-    <h3 class="title"><a href="/publication/2023-ieee-access-survey">Survey on Blockchain-Enhanced Machine Learning</a></h3>
-    <p class="desc">Reviews the design space where distributed ledgers meet learning systems. <a href="/lab/blockchain-ml/">Watch collaborative AI</a>.</p>
-  </li>
-  <li>
     <a class="media" href="/enterprise-ai-architecture.html" tabindex="-1" aria-hidden="true"><img src="/images/cards/enterprise-ai.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Interactive</span></a>
     <div class="meta">2026 · Avion · Architecture</div>
     <h3 class="title"><a href="/enterprise-ai-architecture.html">Enterprise AI strategy and reference architecture</a></h3>
     <p class="desc">The adoption roadmap and reference architecture I wrote for Avion, spanning on-premises inference, governed cloud APIs and edge workloads. The interactive view shows what runs: the assistant's question path and the governed agent path, each step marked in use, lab or synthetic.</p>
+  </li>
+  <li>
+    <a class="media" href="/lab/blockchain-ml/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/blockchain-ml.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="/assets/video/blockchain-ml-preview.mp4" type="video/mp4"><source src="/assets/video/blockchain-ml-preview.webm" type="video/webm"></video><span class="media__badge media__badge--play">Film · 1:50</span></a>
+    <div class="meta">2023 · IEEE Access · Survey</div>
+    <h3 class="title"><a href="/publication/2023-ieee-access-survey">Survey on Blockchain-Enhanced Machine Learning</a></h3>
+    <p class="desc">Reviews the design space where distributed ledgers meet learning systems. <a href="/lab/blockchain-ml/">Watch collaborative AI</a>.</p>
   </li>
 </ul>
 
