@@ -9214,6 +9214,32 @@ body.architecture-focus { overflow-x: hidden; }
 .arch-note { max-width: 62rem; margin: 1.1rem auto 0; padding: 0 1.4rem; color: #93a4b8;
   font: 400 .9rem/1.55 'Inter', system-ui, sans-serif; }
 .arch-note a, .arch-hero__lead a { color: #67e8f9; }
+
+/* --- Final layer, 2026-11-28. One scenario control, the explanation shown,
+   and phone controls laid out in rows rather than stacked. Placed last so it
+   wins over the earlier layers without editing them. --- */
+#architecture-view #arch-scenario-story { width: 100% !important; max-width: none !important; }
+#architecture-view .arch-story-title-row { justify-content: flex-start !important; flex-wrap: wrap !important; }
+#architecture-view .arch-story-badge { text-transform: none !important; letter-spacing: 0 !important;
+  font-family: 'Inter', system-ui, sans-serif !important; font-size: 0.78rem !important; font-weight: 600 !important; }
+#architecture-view .arch-story-title-row .arch-tour-btn { margin-left: auto !important; }
+#architecture-view .arch-story-copy--compact p { display: block !important; color: rgba(226, 232, 240, 0.86) !important; max-width: 92ch !important; }
+#architecture-view .zone-label-svg { text-anchor: start !important; }
+@media (max-width: 720px) {
+  body.architecture-focus #architecture-view .arch-scenario-pills--segmented { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  body.architecture-focus #architecture-view .arch-scenario-pills--segmented .arch-scenario-pill { justify-content: center !important; text-align: center !important; padding: 6px 4px !important; }
+  body.architecture-focus #architecture-view .arch-scenario-pills--segmented .arch-scenario-pill > i { display: none !important; }
+  body.architecture-focus #architecture-view .arch-phase-bar--slim { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  body.architecture-focus #architecture-view .arch-phase-bar--slim .arch-phase { justify-content: center !important; padding: 6px 2px !important; }
+  body.architecture-focus #architecture-view .arch-phase-bar--slim .arch-phase__num { display: none !important; }
+  body.architecture-focus #architecture-view .arch-story-flow-inline { display: flex !important; flex-wrap: wrap !important; }
+  body.architecture-focus #architecture-view .arch-story-flow-inline .flow-arrow { display: inline-block !important; }
+  body.architecture-focus #architecture-view .arch-story-flow-inline .flow-step { width: auto !important; }
+  #architecture-view .arch-story-title-row .arch-tour-btn { margin-left: 0 !important; width: auto !important; flex: 0 0 auto !important; }
+  body.architecture-focus #architecture-view { padding-top: 20px !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas { height: 430px !important; min-height: 0 !important; }
+  body.architecture-focus #architecture-view .arch-diagram-wrap { height: auto !important; min-height: 0 !important; }
+}
 </style>
 </head>
 <body>
@@ -9233,7 +9259,7 @@ body.architecture-focus { overflow-x: hidden; }
         AI that an engineering company <span class="arch-hero__title-accent">can check</span>
     </h1>
     <p class="arch-hero__lead arch-hero__lead--wide">
-        The architecture from the AI strategy I wrote for Avion, shown as what now runs. <a href="/projects/avion-assistant/">Avion Assistant</a>, which I built alone, answers engineers from the company's documents with every source cited, and is in daily use as a proof of concept. Its outbound boundary decides what may leave the company. The agent lane is the governance service for engineering agents, built on synthetic data. Pick a workflow or click a step. No document, model, hardware or customer specifics of the company are shown.
+        The architecture from the AI strategy I wrote for Avion, shown as what now runs. The top lane is <a href="/projects/avion-assistant/">Avion Assistant</a>, which I built alone and colleagues use daily as a proof of concept: it answers from the company's documents with every source cited, and its outbound boundary decides what may leave the company. The bottom lane is the governance service for engineering agents, built on synthetic data. No document, model, hardware or customer specifics are shown.
     </p>
 </div>
 <!-- Combined Phase Bar and Scenarios into single row to save vertical space -->
@@ -9267,23 +9293,8 @@ body.architecture-focus { overflow-x: hidden; }
         </li>
     </ol>
 </div>
-<!-- Workflow picker sits with the controls so the selected policy profile is visible before the diagram. -->
-<div class="arch-toolbar arch-toolbar--below arch-toolbar--compact">
-<div class="arch-toolbar__below-left">
-<label class="arch-toolbar__label" for="arch-project-id">Try a workflow</label>
-<select aria-label="Project id selector" class="arch-toolbar__select" id="arch-project-id"></select>
-<div class="arch-project-meta arch-project-meta--subtle" id="arch-project-meta"></div>
-</div>
-<div class="arch-toolbar__below-right">
-<button aria-pressed="false" class="arch-tour-btn arch-tour-btn--quiet" id="arch-tour-btn" onclick="toggleArchTour()" title="Play the data flow" type="button">
-<i aria-hidden="true" class="fa-solid fa-play" id="arch-tour-btn-icon"></i>
-<span id="arch-tour-btn-label">Play flow</span>
-</button>
-
-</div>
-</div>
 <!-- Story box: hidden by default; opens via a subtle "Why" link below the diagram. -->
-<div class="arch-story-box arch-story-box--muted" hidden="" id="arch-scenario-story" style="display:none"></div>
+<div class="arch-story-box" hidden="" id="arch-scenario-story" style="display:none"></div>
 <div aria-live="polite" class="arch-flow-status arch-flow-status--hidden" id="arch-flow-status"></div>
 <div class="arch-diagram-wrap" id="arch-diagram-wrap-el">
 <div class="arch-diagram-hint" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i> Swipe to follow the flow</div>
@@ -9476,10 +9487,10 @@ body.architecture-focus { overflow-x: hidden; }
             connections: [
                 { from: 'task-agent', to: 'rag-db', scenarios: ALL_Q },
                 { from: 'rag-db', to: 'sanitizer', scenarios: ALL_Q },
-                { from: 'sanitizer', to: 'api-llm', label: 'Public only', scenarios: ['ask-public'] },
-                { from: 'sanitizer', to: 'local-llm', label: 'Restricted stays in', scenarios: ['ask-restricted'] },
-                { from: 'api-llm', to: 'reviewer', label: 'Cited answer', scenarios: ['ask-public'] },
-                { from: 'local-llm', to: 'reviewer', label: 'Cited locally', scenarios: ['ask-restricted'] },
+                { from: 'sanitizer', to: 'api-llm', scenarios: ['ask-public'] },
+                { from: 'sanitizer', to: 'local-llm', scenarios: ['ask-restricted'] },
+                { from: 'api-llm', to: 'reviewer', scenarios: ['ask-public'] },
+                { from: 'local-llm', to: 'reviewer', scenarios: ['ask-restricted'] },
                 { from: 'reviewer', to: 'audit-log', scenarios: ALL_Q },
                 { from: 'source-system', to: 'policy-router', label: 'Proposed action', scenarios: ['agent-change'] },
                 { from: 'policy-router', to: 'approver', scenarios: ['agent-change'] },
@@ -9833,7 +9844,7 @@ body.architecture-focus { overflow-x: hidden; }
                         rx: 16, class: `zone-bg ${activeZones.has(zoneKey) ? 'has-path' : ''}`,
                         style: 'stroke: none !important;'
                     }));
-                    const label = svgEl('text', { x: rx + rw / 2, y: ry + 24, class: 'zone-label-svg' });
+                    const label = svgEl('text', { x: rx + 0.03 * CANVAS_WIDTH, y: ry + 24, class: 'zone-label-svg', 'text-anchor': 'start' });
                     label.textContent = r.label;
                     svg.appendChild(label);
                 });
@@ -10398,6 +10409,7 @@ body.architecture-focus { overflow-x: hidden; }
                         <div class="arch-story-title-row">
                             <strong>${escapeHtml(scenario.title)}</strong>
                             <span class="arch-story-badge" style="--story-accent:${scenario.accent}">${escapeHtml(scenario.modeLabel)}</span>
+                            <button aria-pressed="false" class="arch-tour-btn arch-tour-btn--quiet" id="arch-tour-btn" onclick="toggleArchTour()" title="Play the data flow" type="button"><i aria-hidden="true" class="fa-solid fa-play" id="arch-tour-btn-icon"></i> <span id="arch-tour-btn-label">Play flow</span></button>
                         </div>
                         <p>${escapeHtml(scenarioNarrative)}</p>
                         <div class="arch-story-flow-inline" aria-label="Selected workflow route">
@@ -10419,6 +10431,7 @@ body.architecture-focus { overflow-x: hidden; }
             }
             setArchitectureViewMode(architectureState.viewMode);
             updateFlowStatus();
+            updateArchitectureFlowControl();
         }
 
         function updateArchitectureState() {
