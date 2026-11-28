@@ -17,42 +17,23 @@ async function openPage(browser, viewport, reducedMotion = 'no-preference') {
     return page;
 }
 
-test('both model branches and their labels remain visible', async browser => {
+test('both model branches and their plain-language captions remain visible', async browser => {
     const page = await openPage(browser, { width: 1440, height: 900 });
     try {
         const result = await page.evaluate(() => {
             const local = document.querySelector('.arch-node[data-arch-node="local-llm"]');
             const hosted = document.querySelector('.arch-node[data-arch-node="api-llm"]');
-            const localLabel = document.querySelector('.arch-conn-label[data-conn-key="sanitizer-local-llm"]');
-            const hostedLabel = document.querySelector('.arch-conn-label[data-conn-key="sanitizer-api-llm"]');
             return {
                 localDimmed: local.classList.contains('dimmed'),
                 hostedDimmed: hosted.classList.contains('dimmed'),
-                localLabelOpacity: Number(getComputedStyle(localLabel).opacity),
-                hostedLabelOpacity: Number(getComputedStyle(hostedLabel).opacity),
-                localLabel: localLabel.textContent.trim(),
-                hostedLabel: hostedLabel.textContent.trim()
+                localCaption: local.querySelector('.arch-node-caption')?.textContent.trim(),
+                hostedCaption: hosted.querySelector('.arch-node-caption')?.textContent.trim()
             };
         });
         assert.equal(result.localDimmed, false, 'the restricted branch must stay visible');
         assert.equal(result.hostedDimmed, false, 'the public branch must stay visible');
-        assert.ok(result.localLabelOpacity > 0.5, 'the restricted branch label must be readable');
-        assert.ok(result.hostedLabelOpacity > 0.5, 'the public branch label must be readable');
-        assert.match(result.localLabel, /restricted/i);
-        assert.match(result.hostedLabel, /public/i);
-    } finally {
-        await page.close();
-    }
-});
-
-test('branch labels stay clear of the data packet path', async browser => {
-    const page = await openPage(browser, { width: 1440, height: 900 });
-    try {
-        const offsets = await page.evaluate(() => [
-            'sanitizer-local-llm',
-            'sanitizer-api-llm'
-        ].map(key => Number(document.querySelector(`.arch-conn-label[data-conn-key="${key}"]`).getAttribute('dy'))));
-        assert.ok(offsets.every(offset => offset <= -12), `branch labels must sit above the packet path: ${JSON.stringify(offsets)}`);
+        assert.match(result.localCaption, /restricted/i);
+        assert.match(result.hostedCaption, /public/i);
     } finally {
         await page.close();
     }
@@ -93,29 +74,34 @@ test('scenario changes keep the alternate branch as a visible reference', async 
     }
 });
 
-test('the inactive model exit label stays quiet without hiding the branch', async browser => {
+test('the inactive model branch stays visible without competing with the active route', async browser => {
     const page = await openPage(browser, { width: 1440, height: 900 });
     try {
         const result = await page.evaluate(() => ({
-            labelOpacity: Number(getComputedStyle(document.querySelector('.arch-conn-label[data-conn-key="local-llm-reviewer"]')).opacity),
-            branchOpacity: Number(getComputedStyle(document.querySelector('.arch-conn[data-conn-key="sanitizer-local-llm"]')).opacity),
+            branchReference: document.querySelector('.arch-conn[data-conn-key="sanitizer-local-llm"]').classList.contains('reference-route'),
+            exitDimmed: document.querySelector('.arch-conn[data-conn-key="local-llm-reviewer"]').classList.contains('dimmed'),
             nodeOpacity: Number(getComputedStyle(document.querySelector('.arch-node[data-arch-node="local-llm"]')).opacity)
         }));
-        assert.ok(result.labelOpacity <= 0.05, 'the inactive exit label must not compete with the active route');
-        assert.ok(result.branchOpacity > 0.5, 'the alternate branch must remain visible');
+        assert.equal(result.branchReference, true, 'the alternate branch must remain a visible reference');
+        assert.equal(result.exitDimmed, true, 'the inactive exit must not compete with the active route');
         assert.ok(result.nodeOpacity > 0.7, 'the alternate destination must remain readable');
     } finally {
         await page.close();
     }
 });
 
-test('mobile scenario changes reset the horizontal diagram position', async browser => {
+test('mobile scenario changes render the selected lane from its first node', async browser => {
     const page = await openPage(browser, { width: 390, height: 844 });
     try {
-        await page.evaluate(() => { document.querySelector('#arch-diagram-wrap-el').scrollLeft = 500; });
         await page.click('.arch-scenario-pill[data-scenario-key="ask-restricted"]');
-        const scrollLeft = await page.$eval('#arch-diagram-wrap-el', wrap => wrap.scrollLeft);
-        assert.equal(scrollLeft, 0, 'a new scenario must begin at the first visible node');
+        const result = await page.evaluate(() => ({
+            activeNode: document.querySelector('.arch-node.active')?.dataset.archNode,
+            localOnPath: document.querySelector('.arch-node[data-arch-node="local-llm"]').classList.contains('on-path'),
+            hiddenAgentNodes: [...document.querySelectorAll('.arch-node.agent-lane')].filter(node => getComputedStyle(node).display !== 'none').length
+        }));
+        assert.equal(result.activeNode, 'task-agent', 'a new scenario must begin at the first visible node');
+        assert.equal(result.localOnPath, true, 'the restricted scenario must show the local model');
+        assert.equal(result.hiddenAgentNodes, 0, 'phones show one scenario lane at a time');
     } finally {
         await page.close();
     }
@@ -175,7 +161,7 @@ test('play, pause and replay control one shared clock', async browser => {
     }
 });
 
-test('mobile contains page overflow and explains the horizontal diagram', async browser => {
+test('mobile contains page overflow and draws one vertical scenario lane', async browser => {
     const page = await openPage(browser, { width: 390, height: 844 });
     try {
         const result = await page.evaluate(() => {
@@ -189,13 +175,15 @@ test('mobile contains page overflow and explains the horizontal diagram', async 
                 pageWidth: document.documentElement.scrollWidth,
                 viewportWidth: window.innerWidth,
                 canvasScrollable: canvas.scrollWidth > wrap.clientWidth,
+                vertical: canvas.classList.contains('is-vertical'),
                 hintVisible: hint && getComputedStyle(hint).display !== 'none',
                 firstVisible: firstRect.left >= wrapRect.left - 1 && firstRect.right <= wrapRect.right + 1
             };
         });
         assert.ok(result.pageWidth <= result.viewportWidth + 1, 'the page must not scroll sideways');
-        assert.equal(result.canvasScrollable, true, 'the readable diagram may scroll inside its frame');
-        assert.equal(result.hintVisible, true, 'mobile readers need a swipe hint');
+        assert.equal(result.canvasScrollable, false, 'the vertical diagram must fit inside its frame');
+        assert.equal(result.vertical, true, 'phones must use the vertical lane layout');
+        assert.equal(result.hintVisible, false, 'a vertical diagram needs no swipe hint');
         assert.equal(result.firstVisible, true, 'the flow must begin inside the visible frame');
     } finally {
         await page.close();
@@ -217,6 +205,66 @@ test('mobile diagram controls meet the 44 pixel touch target', async browser => 
         }).filter(target => target.width > 0 && target.height > 0));
         const tooSmall = targets.filter(target => target.width < 44 || target.height < 44);
         assert.deepEqual(tooSmall, [], `touch targets below 44px: ${JSON.stringify(tooSmall)}`);
+    } finally {
+        await page.close();
+    }
+});
+
+test('proposed workflow agents are shown outside the built execution path', async browser => {
+    const page = await openPage(browser, { width: 1440, height: 900 });
+    try {
+        const result = await page.evaluate(() => {
+            const strip = document.querySelector('#arch-proposed-agents');
+            const cards = [...document.querySelectorAll('.arch-proposal-card')];
+            return {
+                heading: strip?.querySelector('h2')?.textContent.trim(),
+                note: strip?.textContent,
+                agents: cards.map(card => ({
+                    name: card.dataset.proposalAgent,
+                    title: card.querySelector('h3')?.textContent.trim(),
+                    status: card.querySelector('.arch-proposal-card__status')?.textContent.trim(),
+                    accountability: card.querySelector('.arch-proposal-card__owner')?.textContent.trim(),
+                    inExecutionPath: Boolean(card.closest('#arch-nodes-layer'))
+                })),
+                hasNotShownNote: document.body.textContent.includes('Not shown: the further agents')
+            };
+        });
+        assert.deepEqual(result.agents.map(agent => agent.name), ['drafting', 'debriefing', 'repository-maintenance']);
+        assert.ok(result.heading && /proposed|proposals/i.test(result.heading), 'the proposal section needs an explicit heading');
+        assert.ok(result.agents.every(agent => /proposal/i.test(agent.status)), 'every agent must be marked as a proposal');
+        assert.ok(result.agents.every(agent => agent.accountability), 'every proposal must name human accountability');
+        assert.ok(result.agents.every(agent => !agent.inExecutionPath), 'proposals must not become animated execution nodes');
+        assert.match(result.note, /not built|awaiting a decision/i);
+        assert.equal(result.hasNotShownNote, false, 'the obsolete omission note must be removed');
+    } finally {
+        await page.close();
+    }
+});
+
+test('proposed workflow agents remain readable without mobile page overflow', async browser => {
+    const page = await openPage(browser, { width: 390, height: 844 });
+    try {
+        const result = await page.evaluate(() => {
+            const cards = [...document.querySelectorAll('.arch-proposal-card')];
+            return {
+                pageWidth: document.documentElement.scrollWidth,
+                viewportWidth: window.innerWidth,
+                cards: cards.map(card => {
+                    const rect = card.getBoundingClientRect();
+                    return {
+                        name: card.dataset.proposalAgent,
+                        left: rect.left,
+                        right: rect.right,
+                        width: rect.width,
+                        height: rect.height
+                    };
+                })
+            };
+        });
+        assert.equal(result.cards.length, 3, 'all proposed agents must remain visible on phones');
+        assert.ok(result.pageWidth <= result.viewportWidth + 1, 'proposal cards must not cause horizontal page overflow');
+        assert.ok(result.cards.every(card => card.left >= 0 && card.right <= result.viewportWidth + 1), 'each card must fit inside the phone viewport');
+        assert.ok(result.cards.every(card => card.width > 0 && card.height >= 44), 'each card needs readable content and touch-sized space');
     } finally {
         await page.close();
     }

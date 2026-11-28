@@ -9215,6 +9215,94 @@ body.architecture-focus { overflow-x: hidden; }
   font: 400 .9rem/1.55 'Inter', system-ui, sans-serif; }
 .arch-note a, .arch-hero__lead a { color: #67e8f9; }
 
+.arch-proposed-agents {
+    box-sizing: border-box;
+    width: min(1240px, calc(100% - 2rem));
+    margin: 1.8rem auto 0;
+    padding: 1.35rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.035), rgba(8, 12, 20, 0.76));
+}
+.arch-proposed-agents__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+.arch-proposed-agents__eyebrow {
+    margin: 0 0 .35rem;
+    color: var(--amber-light);
+    font: 600 .68rem/1.4 'Inter', system-ui, sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.arch-proposed-agents h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font: 600 clamp(1.05rem, 2vw, 1.28rem)/1.35 'Inter', system-ui, sans-serif;
+}
+.arch-proposed-agents__intro {
+    max-width: 34rem;
+    margin: 0;
+    color: #93a4b8;
+    font: 400 .82rem/1.5 'Inter', system-ui, sans-serif;
+}
+.arch-proposal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .8rem;
+    margin-top: 1.1rem;
+}
+.arch-proposal-card {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px dashed color-mix(in srgb, var(--amber-light) 38%, var(--border-strong));
+    border-radius: var(--radius-sm);
+    background: rgba(8, 12, 20, 0.55);
+}
+.arch-proposal-card__status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: .18rem .5rem;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 999px;
+    color: var(--amber-light);
+    background: rgba(245, 158, 11, 0.06);
+    font: 600 .66rem/1.2 'Inter', system-ui, sans-serif;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.arch-proposal-card h3 {
+    margin: .7rem 0 .4rem;
+    color: var(--text-primary);
+    font: 600 .98rem/1.35 'Inter', system-ui, sans-serif;
+}
+.arch-proposal-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font: 400 .82rem/1.5 'Inter', system-ui, sans-serif;
+}
+.arch-proposal-card__owner {
+    display: block;
+    margin-top: .75rem;
+    padding-top: .65rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: .78rem !important;
+}
+@media (max-width: 720px) {
+    .arch-proposed-agents {
+        width: calc(100% - 2rem);
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+    .arch-proposed-agents__header { display: block; }
+    .arch-proposed-agents__intro { margin-top: .6rem; }
+    .arch-proposal-grid { grid-template-columns: 1fr; }
+}
+
 /* --- Final layer, 2026-11-28. One scenario control, the explanation shown,
    and phone controls laid out in rows rather than stacked. Placed last so it
    wins over the earlier layers without editing them. --- */
@@ -9322,7 +9410,36 @@ body.architecture-focus { overflow-x: hidden; }
 
 
 
-<p class="arch-note">Not shown: the further agents in the strategy, such as drafting, debriefing and repository maintenance. They are proposals awaiting a decision, not built, and each keeps a person accountable. <a href="/projects/">Projects</a> separates what is built from what is proposed.</p>
+<section aria-labelledby="arch-proposed-title" class="arch-proposed-agents" id="arch-proposed-agents">
+    <div class="arch-proposed-agents__header">
+        <div>
+            <p class="arch-proposed-agents__eyebrow">Strategy beyond the built path</p>
+            <h2 id="arch-proposed-title">Proposed workflows awaiting a decision</h2>
+        </div>
+        <p class="arch-proposed-agents__intro">Not built or deployed. Each would need evaluation before use, and each keeps a person accountable.</p>
+    </div>
+    <div class="arch-proposal-grid">
+        <article class="arch-proposal-card" data-proposal-agent="drafting">
+            <span class="arch-proposal-card__status">Proposal</span>
+            <h3>RFP accelerator</h3>
+            <p>Drafts cited answers from approved past responses and product documentation.</p>
+            <p class="arch-proposal-card__owner"><strong>Human check:</strong> an expert verifies the answer.</p>
+        </article>
+        <article class="arch-proposal-card" data-proposal-agent="debriefing">
+            <span class="arch-proposal-card__status">Proposal</span>
+            <h3>Instructor debrief writer</h3>
+            <p>Drafts training debriefs from telemetry and instructor notes, with student identifiers removed.</p>
+            <p class="arch-proposal-card__owner"><strong>Accountable:</strong> the instructor owns the assessment.</p>
+        </article>
+        <article class="arch-proposal-card" data-proposal-agent="repository-maintenance">
+            <span class="arch-proposal-card__status">Proposal</span>
+            <h3>Repository agent</h3>
+            <p>Proposes review findings and maps changes to requirements in self-hosted pipelines.</p>
+            <p class="arch-proposal-card__owner"><strong>Approval:</strong> the team keeps release approval.</p>
+        </article>
+    </div>
+</section>
+<p class="arch-note">The diagram above shows only what is built. <a href="/projects/#proposed-applied-ai-workflows">Projects</a> documents the evidence and the proposed workflows.</p>
 <div class="arch-step-nav" id="arch-step-nav" style="display:none">
 <button aria-label="Previous step" class="arch-step-btn" id="arch-prev-btn" onclick="archStepNav(-1)" title="Previous step" type="button">
 <i aria-hidden="true" class="fa-solid fa-chevron-left"></i>
