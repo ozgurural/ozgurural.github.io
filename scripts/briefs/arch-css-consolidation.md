@@ -77,3 +77,29 @@ Do not "fix" anything you notice; list it in the report instead.
   gzip), `!important` count before and after, and anything that looked like a
   bug but was left alone.
 - `scripts/arch-visual-baseline.js` committed, so the next person can rerun it.
+
+## Status: closed on 2026-11-30, nothing merged
+
+Qoder worked on this from 28 to 30 November and made no commit; the page is
+unchanged. Its findings are worth keeping for anyone who reopens it:
+
+- Pixels cannot be the test on this page. Two captures of the unchanged page,
+  made one after the other with the same command, differed by 22,309 pixels at
+  1440px with the flow seeked to the middle. Chromium dithers the blur of
+  `backdrop-filter` differently from one fresh browser to the next, and most of
+  Qoder's time went into trying to make captures repeatable (GPU off, CPU
+  raster, warm-up frames, a fresh browser per state).
+- Computed styles can be. Qoder's candidates showed no computed-style
+  difference in the states it compared, but its last runs covered only part of
+  the widths and states listed above.
+- The candidates take the page from 379 KB and 1,190 `!important` to 252 KB
+  and 7 (selectors rewritten for specificity) or 204 KB and 141 (unneeded
+  `!important` pruned). They are kept outside git, on the owner's machine, in
+  `dist/reviews/arch-css-candidates/`, with Qoder's scripts and its
+  `arch-visual-baseline.js`. The branch and 9.2 GB of screenshots were deleted.
+
+Closed because the change shows a visitor nothing and could only be partly
+verified. To reopen it, make computed styles in every width and state the test
+(pseudo-elements and hover included), check pixels by eye, and keep the page's
+13 tests passing. Or consolidate one region at a time, when an edit has to
+touch it anyway.

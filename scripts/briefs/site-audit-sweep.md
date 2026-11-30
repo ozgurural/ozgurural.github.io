@@ -62,3 +62,13 @@ Do not fix, only list in the report:
 Every audit rerun after the fixes, its before/after counts in the final
 commit message, and a `dist/reviews/audit-sweep/REPORT.md` listing what was
 left alone and why.
+
+## Status: done on 2026-11-30
+
+Three of Qoder's five commits are on master: width and height on the deck's
+inlined images, one h1 on the deck, and a larger tap area on its closing link.
+Two were not taken. Removing the `redirect_from` aliases from four posts
+cleared a loop that exists only on the local WEBrick server, and would have
+made their slash URLs 404 on the live site again (see CLAUDE.md). The report
+had been force-added under the ignored `dist/`; it is kept locally in
+`dist/reviews/audit-sweep/`.
