@@ -2,7 +2,8 @@
 
 % Academic CV for faculty applications in Turkey (Bilkent, IYTE).
 % Reorganises resume.tex and the _publications/ records. Publication metrics
-% come from the Google Scholar figures the owner supplied on 2026-11-01; the
+% come from the Google Scholar figures the owner supplied on 2026-11-01
+% (unchanged on the profile on 2026-12-03); the
 % professional-service venues come from the owner's peer-review correspondence and confirmations
 % supplied on 2026-11-08 (venue names and years only, no manuscript details).
 % CI builds it beside resume.tex into Ozgur_Ural_Academic_CV.pdf at the site
@@ -10,7 +11,7 @@
 % the site serves industry readers). Check a change locally with
 %   latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=<dir> academic_cv.tex
 
-\usepackage[a4paper,margin=0.6in]{geometry}
+\usepackage[a4paper,margin=0.6in,top=0.55in,bottom=0.55in]{geometry}
 \usepackage{enumitem}
 \usepackage{parskip}
 \usepackage{mathpazo}
@@ -31,7 +32,7 @@
 \setlist[enumerate]{itemsep=4pt, parsep=0pt, topsep=3pt, leftmargin=*, before=\raggedright}
 \definecolor{light}{gray}{0.55}
 \newcommand{\spacedhrule}[2]{\vspace{#1}\hrule\vspace{#2}}
-\newcommand{\cvsection}[1]{\par\needspace{4\baselineskip}\vspace{0.5em}{\large\textbf{#1}}\par\vspace{0.1em}\hrule\vspace{0.35em}}
+\newcommand{\cvsection}[1]{\par\needspace{7\baselineskip}\vspace{0.45em}{\large\textbf{#1}}\par\vspace{0.1em}\hrule\vspace{0.35em}}
 \newcommand{\cvsub}[1]{\par\needspace{3\baselineskip}\vspace{0.2em}\textit{#1}\par}
 \long\def\entry#1#2#3#4{\par\needspace{4\baselineskip}\noindent\textbf{#1}\hfill{#2}\par\nopagebreak\noindent{#3}\par\nopagebreak#4\par\vspace{0.25em}}
 
@@ -43,7 +44,6 @@
 \vspace{0.3em}
 \noindent Leiden, Netherlands \quad\textbullet\quad \href{mailto:drozgurural@gmail.com}{drozgurural@gmail.com} \quad\textbullet\quad +31 6 2903 0434\par
 \noindent \href{https://ozgurural.github.io/}{ozgurural.github.io} \quad\textbullet\quad \href{https://scholar.google.com/citations?user=lYx8fqsAAAAJ&hl=en&sortby=pubdate}{Google Scholar} \quad\textbullet\quad ORCID \href{https://orcid.org/0000-0003-1329-4303}{0000-0003-1329-4303} \quad\textbullet\quad \href{https://linkedin.com/in/uralozgur}{linkedin.com/in/uralozgur}\par
-\noindent{\small\textbf{Authorized to work in the Netherlands.}}\par
 
 \spacedhrule{0.4em}{0.4em}
 
@@ -80,21 +80,36 @@ AI researcher working on \textbf{trustworthy AI for mission-critical systems}: e
 
 \entry{Bachelor of Business Administration}{2012 -- 2017}{Anadolu University, Distance Education (Remote)}{}
 
+\cvsection{RESEARCH EXPERIENCE}
+
+\entry{Graduate Research Assistant}{Sep 2021 -- Dec 2024, May 2025 -- Oct 2025}{Embry-Riddle Aeronautical University, Daytona Beach, Florida, USA. Advisor: Dr. Kenji Yoshigoe}{%
+\begin{itemize}
+  \item Research on verifiable, trustworthy machine learning across Proof-of-Learning, model watermarking and adversarial robustness, published as three first-author IEEE Access articles (two research articles [J2, J3] and a survey [J1]) and the doctoral dissertation [T2].
+\end{itemize}}
+
+\entry{M.Sc. Thesis Research}{2015 -- 2019}{Middle East Technical University, Ankara, Turkey. Advisor: Prof. Cengiz Acart\"urk}{%
+\begin{itemize}
+  \item Automatic detection of cyber security events from Turkish Twitter and newspaper data [T1], published at ICISSP 2021 [C2].
+\end{itemize}}
+
+% Keep the heading, the metrics and all three journal articles on one page.
+\needspace{18\baselineskip}
 \cvsection{PUBLICATIONS}
 
-\noindent \href{https://scholar.google.com/citations?user=lYx8fqsAAAAJ&hl=en&sortby=pubdate}{Google Scholar} (November 2026): 53 citations, h-index 4. \quad \textbullet \quad \textbf{First author on all journal articles and the ICISSP 2021 conference paper.}
+\noindent \href{https://scholar.google.com/citations?user=lYx8fqsAAAAJ&hl=en&sortby=pubdate}{Google Scholar} (December 2026): 53 citations, h-index 4.\\
+\noindent \textbf{First author on all journal articles and the ICISSP 2021 conference paper.}
 
 \cvsub{Journal Articles}
 \begin{enumerate}
-  \item[{[J3]}] \textbf{Ural, O.} and Yoshigoe, K. (2025). \href{https://doi.org/10.1109/ACCESS.2025.3642198}{SecurePoL: Integration of Watermarking With Proof-of-Learning to Enhance Security Against Spoofing Attacks}. \textit{IEEE Access}, vol. 13, pp. 213067--213091. DOI: 10.1109/ACCESS.2025.3642198. \textit{Research article.} \quad [\href{https://doi.org/10.1109/ACCESS.2025.3642198}{Paper}] \enspace [\href{https://github.com/ozgurural/SecurePoL-with-Watermarking}{Code}] \enspace [\href{https://ozgurural.github.io/lab/training-fingerprint/}{Lab Film}]
-  \item[{[J2]}] \textbf{Ural, O.} and Yoshigoe, K. (2024). \href{https://doi.org/10.1109/ACCESS.2024.3489776}{Enhancing Security of Proof-of-Learning Against Spoofing Attacks Using Feature-Based Model Watermarking}. \textit{IEEE Access}, vol. 12, pp. 169567--169591. DOI: 10.1109/ACCESS.2024.3489776. \textit{Research article.} \quad [\href{https://doi.org/10.1109/ACCESS.2024.3489776}{Paper}]
-  \item[{[J1]}] \textbf{Ural, O.} and Yoshigoe, K. (2023). \href{https://doi.org/10.1109/ACCESS.2023.3344669}{Survey on Blockchain-Enhanced Machine Learning}. \textit{IEEE Access}, vol. 11, pp. 145331--145362. DOI: 10.1109/ACCESS.2023.3344669. \textit{Survey article.} \quad [\href{https://doi.org/10.1109/ACCESS.2023.3344669}{Paper}] \enspace [\href{https://ozgurural.github.io/lab/blockchain-ml/}{Lab Film}]
+  \item[{[J3]}] \textbf{Ural, O.} and Yoshigoe, K. (2025). \href{https://doi.org/10.1109/ACCESS.2025.3642198}{SecurePoL: Integration of Watermarking With Proof-of-Learning to Enhance Security Against Spoofing Attacks}. \textit{IEEE Access}, vol.~13, pp.~213067--213091. DOI:~10.1109/ACCESS.2025.3642198. \textit{Research article.} \quad [\href{https://doi.org/10.1109/ACCESS.2025.3642198}{Paper}] \enspace [\href{https://github.com/ozgurural/SecurePoL-with-Watermarking}{Code}] \enspace [\href{https://ozgurural.github.io/lab/training-fingerprint/}{Lab Film}]
+  \item[{[J2]}] \textbf{Ural, O.} and Yoshigoe, K. (2024). \href{https://doi.org/10.1109/ACCESS.2024.3489776}{Enhancing Security of Proof-of-Learning Against Spoofing Attacks Using Feature-Based Model Watermarking}. \textit{IEEE Access}, vol.~12, pp.~169567--169591. DOI:~10.1109/ACCESS.2024.3489776. \textit{Research article.} \quad [\href{https://doi.org/10.1109/ACCESS.2024.3489776}{Paper}]
+  \item[{[J1]}] \textbf{Ural, O.} and Yoshigoe, K. (2023). \href{https://doi.org/10.1109/ACCESS.2023.3344669}{Survey on Blockchain-Enhanced Machine Learning}. \textit{IEEE Access}, vol.~11, pp.~145331--145362. DOI:~10.1109/ACCESS.2023.3344669. \textit{Survey article.} \quad [\href{https://doi.org/10.1109/ACCESS.2023.3344669}{Paper}] \enspace [\href{https://ozgurural.github.io/lab/blockchain-ml/}{Lab Film}]
 \end{enumerate}
 \noindent{\small IEEE Access: 2025 Journal Impact Factor 4.2 (JCR 2026).}
 
 \cvsub{Conference Papers}
 \begin{enumerate}
-  \item[{[C2]}] \textbf{Ural, O.} and Acart\"urk, C. (2021). \href{https://doi.org/10.5220/0010201600660076}{Automatic Detection of Cyber Security Events from Turkish Twitter Stream and Newspaper Data}. In \textit{Proceedings of the 7th International Conference on Information Systems Security and Privacy (ICISSP 2021)}, pp. 66--76. DOI: 10.5220/0010201600660076. \quad [\href{https://doi.org/10.5220/0010201600660076}{Paper}] \enspace [\href{https://ozgurural.github.io/lab/cyber-events/}{Lab Film}]
+  \item[{[C2]}] \textbf{Ural, O.} and Acart\"urk, C. (2021). \href{https://doi.org/10.5220/0010201600660076}{Automatic Detection of Cyber Security Events from Turkish Twitter Stream and Newspaper Data}. In \textit{Proceedings of the 7th International Conference on Information Systems Security and Privacy (ICISSP 2021)}, pp.~66--76. DOI:~10.5220/0010201600660076. \quad [\href{https://doi.org/10.5220/0010201600660076}{Paper}] \enspace [\href{https://ozgurural.github.io/lab/cyber-events/}{Lab Film}]
   \item[{[C1]}] Yama\c{c}, A. \"O., Do\c{c}i, J., \textbf{Ural, O.}, \"Ozarslan, \"O. F. and Temizer, S. (2014). \href{https://senior.ceng.metu.edu.tr/2014/clover/}{Clover: Autonomous Cargo and Mail Delivery}. \textit{Turkish Autonomous Robots Conference (TORK 2014)}, Ankara, Turkey. \quad [\href{https://senior.ceng.metu.edu.tr/2014/clover/}{Project}]
 \end{enumerate}
 
@@ -106,22 +121,10 @@ AI researcher working on \textbf{trustworthy AI for mission-critical systems}: e
 
 \cvsub{Technical Reports (not peer reviewed)}
 \begin{enumerate}
-  \item[{[R1]}] \textbf{Ural, O.} and Erdur, E. (2016). \href{https://doi.org/10.13140/RG.2.2.24058.08649}{Secure Proxy on Cloud}. Technical report. DOI: 10.13140/RG.2.2.24058.08649. \quad [\href{https://doi.org/10.13140/RG.2.2.24058.08649}{Report}]
+  \item[{[R1]}] \textbf{Ural, O.} and Erdur, E. (2016). \href{https://doi.org/10.13140/RG.2.2.24058.08649}{Secure Proxy on Cloud}. Technical report. DOI:~10.13140/RG.2.2.24058.08649. \quad [\href{https://doi.org/10.13140/RG.2.2.24058.08649}{Report}]
 \end{enumerate}
 
 \noindent Narrated explainers of this research: \href{https://ozgurural.github.io/lab/}{ozgurural.github.io/lab}.
-
-\cvsection{RESEARCH EXPERIENCE}
-
-\entry{Graduate Research Assistant}{Sep 2021 -- Dec 2024, May 2025 -- Oct 2025}{Embry-Riddle Aeronautical University, Daytona Beach, Florida, USA. Advisor: Dr. Kenji Yoshigoe}{%
-\begin{itemize}
-  \item Original research on verifiable, trustworthy machine learning across Proof-of-Learning, model watermarking and adversarial robustness, published as three first-author IEEE Access articles [J1--J3] and the doctoral dissertation [T2].
-\end{itemize}}
-
-\entry{M.Sc. Thesis Research}{2015 -- 2019}{Middle East Technical University, Ankara, Turkey. Advisor: Prof. Cengiz Acart\"urk}{%
-\begin{itemize}
-  \item Automatic detection of cyber security events from Turkish Twitter and newspaper data [T1], published at ICISSP 2021 [C2].
-\end{itemize}}
 
 \cvsection{PROFESSIONAL SERVICE}
 \begin{itemize}
