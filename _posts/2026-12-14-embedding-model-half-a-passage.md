@@ -62,4 +62,4 @@ Neither fault raised an error. The first came out of a measurement I made on pur
 
 There is now a fixed set of questions, each with the document that must come first. After the release that added reranking, the right document came first for 12 of 12, against 9 of 12 before. Twelve questions is a small set, and I would not call it a benchmark. It is enough to notice when something breaks.
 
-The [Avion Assistant page](/projects/avion-assistant/) describes the rest of the system: how it answers, how a release rolls itself back, and what is allowed to leave the building. This article discloses no document, customer, model or hardware specifics of the company.
+The [Avion Assistant page](/projects/avion-assistant/) describes the rest of the system, which runs only inside the company: how it answers, how a release rolls itself back, and what is allowed to leave the building. This article discloses no document, customer, model or hardware specifics of the company.
