@@ -39,7 +39,10 @@ redirect_from:
 <section class="ep-hero">
   <h1 class="ep-hero__title"><span class="accent">Trustworthy AI</span><br>for mission-critical systems.</h1>
   <p class="ep-hero__lede">
-    I'm <strong>Dr. Ozgur Ural</strong>, an AI research scientist and senior software engineer at <a href="https://www.aviongroup.aero/">Avion</a>, where I lead the company's AI research and development and build real-time software for Level D flight simulators. My research asks what it takes to trust a model: evidence of how it was trained and who owns it, robustness against attackers, and predictable timing when it runs inside a real-time loop. U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.
+    I'm <strong>Dr. Ozgur Ural</strong>, an AI research scientist and senior software engineer at <a href="https://www.aviongroup.aero/">Avion</a>, where I lead the company's AI research and development and build real-time software for Level D flight simulators.
+  </p>
+  <p class="ep-hero__lede">
+    My research asks what it takes to trust a model: evidence of how it was trained and who owns it, robustness against attackers, and predictable timing inside a real-time loop. U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.
   </p>
   <p class="ep-hero__status">
     <span class="ep-status-dot" aria-hidden="true"></span>
@@ -55,8 +58,8 @@ redirect_from:
 ## Selected research &amp; architecture
 
 <ul class="ep-cards ep-cards--two">
-  <li>
-    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="/assets/video/securepol-preview.mp4" type="video/mp4"><source src="/assets/video/securepol-preview.webm" type="video/webm"></video><span class="media__badge media__badge--play">Film · 2:02</span></a>
+  <li class="ep-cards__lead">
+    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" srcset="/images/cards/securepol.webp 640w, /images/cards/securepol-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async"><video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="/assets/video/securepol-preview.mp4" type="video/mp4"><source src="/assets/video/securepol-preview.webm" type="video/webm"></video><span class="media__badge media__badge--play">Film · 2:02</span></a>
     <div class="meta">2025 · IEEE Access</div>
     <h3 class="title"><a href="/publication/2025-secureproofoflearning">SecurePoL: Watermarking + Proof-of-Learning</a></h3>
     <p class="desc">Couples proof-of-learning with model watermarking, so verification succeeds only when the training record and the watermark agree. On CIFAR-10 with ResNet-20, accuracy moves by at most 0.58 points and runtime by 0.6 to 17.3%. <a href="/lab/training-fingerprint/">Watch SecurePoL</a>.</p>
@@ -165,3 +168,13 @@ redirect_from:
     <span class="what"><strong>B.Sc. in Computer Engineering, <a href="https://www.metu.edu.tr/">Middle East Technical University (METU)</a>.</strong> Turkey's most selective computer engineering program (English-medium), entered among roughly the top 1,000 of more than 2 million national candidates. Graduated with <strong>1st prize</strong> at <a href="https://www.tubitak.gov.tr">TÜBİTAK</a>'s national project competition and <strong>2nd prize</strong> at the METU CENG graduation Demo Day for <a href="https://senior.ceng.metu.edu.tr/2014/clover/">Clover</a>, an autonomous delivery quadrotor built by a team of four and sponsored by Baykar.</span>
   </li>
 </ol>
+
+<section class="ep-close" aria-labelledby="get-in-touch">
+  <h2 id="get-in-touch">Get in touch</h2>
+  <p>About a research scientist role in ML and AI, a research collaboration, advisory work or a talk. Email reaches me directly.</p>
+  <div class="ep-hero__cta">
+    <a href="mailto:drozgurural@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+    <a href="/publications/">Publications</a>
+  </div>
+</section>

@@ -39,6 +39,13 @@ layout: default
         {% elsif page.date %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}    
+        {% assign narration = site.data.post_audio[page.slug] %}
+        {% if page.collection == "posts" and narration %}
+          <div class="post-audio">
+            <span class="post-audio__label">Listen &middot; {{ narration.length }} <small>read by a synthetic voice</small></span>
+            <audio controls preload="none" aria-label="Listen to this article" src="{{ base_path }}/assets/audio/posts/{{ page.slug }}.mp3?v={{ narration.sha }}"></audio>
+          </div>
+        {% endif %}
         </header>
       {% endunless %}
 

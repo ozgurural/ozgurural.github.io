@@ -278,6 +278,15 @@ SCSS in `_sass/` is organized around a design-system token layer (CSS custom pro
 
 **What was considered and not done.** A switch to a light, typographic theme of the kind many individual researchers use: rejected without the owner asking for it, since the films, the cards and the share images all share the dark look and a theme change is a taste call, not a defect. Al-folio-style academic furniture (news feed, citation counts per paper): it reads academic, which is not the target reader.
 
+**Lessons taken from a personal blog the owner liked (suhescorner.com, 2026-12-14).** He asked whether the site should go light like it. It stays dark: that site is warm paper and serif because it sells photographs and letters, this one shows films and diagrams drawn on black. What carried over is the order of things, not the look:
+- One piece of work leads the home page at poster size (`.ep-cards__lead`, SecurePoL) and the other four follow in pairs. Five equal cards had no first thing to look at, and the odd last one cropped the title in its still.
+- The introduction is two short paragraphs, sections are further apart, and the page ends on a "Get in touch" panel instead of the oldest degree.
+- The constellation is masked to a trace behind the 1120px page and keeps full strength in the margins. It is the owner's identity element (he has had it repaired several times), so do not remove it; its lines ran through the words.
+- `_main.js` no longer sets a body margin the height of the footer: the footer has been in normal flow for months, so every page ended in 115px of nothing.
+- Writing: each of her posts starts from one real question, says what was rejected and why, and admits what is unfinished. Field notes here should do the same from a measured event; general surveys of a topic are the weak ones. `2026-12-14-embedding-model-half-a-passage.md` is the first in that form, facts only from /projects/avion-assistant/ and the internal DECISIONS.md sections 17 and 18, no model names. It is `published: false` until the owner has read it.
+
+**Listen to a post.** `npm run narrate:post -- <word in the file name>` reads a post into `assets/audio/posts/<slug>.mp3` (edge-tts, the films' voice, free) and records it in `_data/post_audio.yml`; the layout shows the player for any post with an entry, labelled as a synthetic voice, and requests nothing until it is played. After editing a narrated post run `npm run check:narration`, which compares the text with what was read. When an unpublished post goes live, set `published: true` and narrate it.
+
 ### The resume (`cv/resume.tex`)
 
 `.github/workflows/build-cv.yml` rebuilds `Ozgur_Ural_PhD_Resume.pdf` with pdfLaTeX on every push that touches it and commits the PDF itself (`[skip ci]`), so edit only the `.tex`. Check a change locally without touching the tracked PDF: `cd cv && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=<temp dir> resume.tex` (MiKTeX is installed), then read the PDF.

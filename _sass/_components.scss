@@ -44,7 +44,7 @@
 }
 .page__content .ep-hero__title {
   font-family: var(--ds-font-display);
-  font-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  font-size: clamp(1.85rem, 3.6vw, 3.1rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -2515,6 +2515,11 @@ details.ep-concept[open] .desc {
   // Dimmed so it does not draw through the reading layer; 0.42 made it read as
   // switched off, 0.65 keeps it alive behind the text.
   opacity: 0.65;
+  // The field belongs to the margins: its moving lines ran through the words of
+  // every page. It keeps its full strength beside the 1120px page and fades to
+  // a trace behind it; a phone has no margins, so there it is a trace all over.
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 640px), rgba(0, 0, 0, 0.22) calc(50% - 540px), rgba(0, 0, 0, 0.22) calc(50% + 540px), #000 calc(50% + 640px), #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 640px), rgba(0, 0, 0, 0.22) calc(50% - 540px), rgba(0, 0, 0, 0.22) calc(50% + 540px), #000 calc(50% + 640px), #000 100%);
   // Hover is detected on `window`, so the box never needs to catch pointer
   // events; leaving it clickable let this fixed layer swallow footer clicks.
   pointer-events: none;
@@ -2903,19 +2908,49 @@ body.labf-embed .labf__chrome { display: none; }
   .post-diagram img { width: 860px; max-width: none; }
 }
 
+/* One piece of work leads the home page at poster size and the rest follow in
+   pairs, so the first thing seen is a frame of the work and not a wall of
+   equal cards. Five cards then fill the grid exactly: the odd one out used to
+   go to the last row, where a tall box cropped the title drawn in its film
+   still. */
+.ep-cards--two > .ep-cards__lead { grid-column: 1 / -1; }
+@media (min-width: 600px) {
+  .ep-cards > .ep-cards__lead { padding: 1.3rem 1.5rem 1.4rem; }
+  .ep-cards .ep-cards__lead .media { margin: -1.3rem -1.5rem 1.2rem; }
+  .ep-cards .ep-cards__lead .title { font-size: 1.45rem; line-height: 1.2; margin-bottom: 0.45rem; }
+  .ep-cards .ep-cards__lead .desc { font-size: 1.02rem; }
+}
+
+/* More air between the home page's sections than inside them. */
+.ep-home .page__content > h2 { margin-top: 4rem; }
+@media (max-width: 600px) { .ep-home .page__content > h2 { margin-top: 3rem; } }
+
+/* The page ends on a way to reply rather than on the oldest degree. */
+.ep-close {
+  margin: 4.5rem 0 2rem;
+  padding: 2.25rem 2rem;
+  border: 1px solid var(--ds-line);
+  border-left: 3px solid var(--ds-accent);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+}
+.page__content .ep-close h2 { margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1.75rem; }
+.ep-close p { max-width: var(--ds-measure); margin: 0 0 1.2rem; }
+@media (max-width: 600px) { .ep-close { margin-top: 3rem; padding: 1.5rem 1.25rem; } }
+
 /* An odd card out at the end of a two-column grid takes the whole row,
    picture beside text, instead of leaving half a row empty. Measured on the
    list itself, since whether it has two columns depends on the sidebar. */
 .ep-cards--two { container-type: inline-size; }
 @container (min-width: 39rem) {
-  .ep-cards--two > li:last-child:nth-child(odd):has(> .media) {
+  .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: auto auto auto 1fr;
     column-gap: 1.25rem;
   }
-  .ep-cards--two > li:last-child:nth-child(odd):has(> .media) > .media {
+  .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) > .media {
     grid-column: 1;
     grid-row: 1 / span 4;
     align-self: stretch;
@@ -2925,5 +2960,22 @@ body.labf-embed .labf__chrome { display: none; }
     border-bottom: 0;
     border-right: 1px solid var(--ds-line);
   }
-  .ep-cards--two > li:last-child:nth-child(odd):has(> .media) > :not(.media) { grid-column: 2; }
+  .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) > :not(.media) { grid-column: 2; }
 }
+
+// Listen to a post: a static track from scripts/narrate-post.py, fetched only
+// when it is played.
+.post-audio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.75rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+}
+.post-audio__label { font-size: 0.95rem; font-weight: 600; color: var(--ds-ink); }
+.post-audio__label small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ds-muted); }
+.post-audio audio { flex: 1 1 16rem; min-width: 0; height: 40px; color-scheme: dark; }

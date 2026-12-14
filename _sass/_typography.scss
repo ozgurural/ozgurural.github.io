@@ -242,7 +242,7 @@ body { background-color: transparent; }
 
 /* ---- Archive list (publications, blog, life) ---- */
 .archive .archive__item {
-  padding: 0.85rem 0 0.6rem;
+  padding: 0.85rem 0.5rem 0.6rem; // the -0.5rem side margins in _components pull the hover box out; this puts the text back under the heading
   border-bottom: 1px solid var(--ds-line-soft);
 }
 .archive__item-title {
