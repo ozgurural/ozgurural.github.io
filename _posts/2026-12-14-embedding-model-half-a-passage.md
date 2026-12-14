@@ -2,7 +2,6 @@
 title: "The embedding model was reading less than half of every passage"
 seo_title: "When an embedding model truncates silently"
 date: 2026-12-14
-published: false
 permalink: /posts/2026/12/embedding-model-half-a-passage/
 categories: technical
 tags:
