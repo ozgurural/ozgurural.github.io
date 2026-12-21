@@ -25,7 +25,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
       - name: Resolve Gemfile.lock
-        run: bundle lock --add-platforms ruby x86_64-linux x86_64-darwin arm64-darwin x64-mingw-ucrt
+        run: |
+          if out=$( (bundle --version; bundle lock --add-platforms ruby --add-platforms x86_64-linux --add-platforms x86_64-darwin --add-platforms arm64-darwin --add-platforms x64-mingw-ucrt) 2>&1 ); then
+            printf '%s\n' "$out"
+          else
+            printf '%s\n' "$out"
+            echo "::error title=bundle lock failed::$(printf '%s' "$out" | tail -c 1500 | tr '\r\n' '  ' | sed 's/%/%25/g')"
+            exit 1
+          fi
       - name: Commit Gemfile.lock back to the branch
         run: |
           git config user.name "github-actions[bot]"
