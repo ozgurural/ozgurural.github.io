@@ -9,7 +9,8 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
 const ROOT = path.resolve(__dirname, '..');
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true,
+    args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [] });
   let checked = 0;
   try {
     const page = await browser.newPage();
@@ -22,10 +23,18 @@ const ROOT = path.resolve(__dirname, '..');
       }
       request.continue();
     });
+    const seen = [];
+    page.on('response', r => { seen.push(r.status() + ' ' + r.url()); if (seen.length > 14) seen.shift(); });
+    page.on('requestfailed', r => { seen.push('FAILED ' + r.url() + ' ' + (r.failure()?.errorText || '')); if (seen.length > 14) seen.shift(); });
     const go = async (route) => {
-      const response = await page.goto(BASE + route, { waitUntil: 'networkidle0' });
-      assert.equal(response.status(), 200, route);
-      await page.evaluate(() => document.fonts.ready);
+      try {
+        const response = await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 60000 });
+        assert.equal(response.status(), 200, route);
+        await page.evaluate(() => document.fonts.ready);
+      } catch (e) {
+        console.log('NAVDIAG ' + route + ' :: ' + seen.join(' | '));
+        throw e;
+      }
     };
     const check = async (label, probe) => {
       assert.ok(await page.evaluate(probe), label);
@@ -83,7 +92,12 @@ const ROOT = path.resolve(__dirname, '..');
       });
       if (!insertFixture()) observer.observe(document, { childList: true, subtree: true });
     });
-    await go('/blog/pyqt5_image_measurer?interaction-fixture');
+    // The .html form matters: the extensionless permalink and the trailing-slash
+    // redirect_from directory collide under `jekyll serve`, which serves the
+    // redirect page that meta-refreshes back to the extensionless URL, so the
+    // navigation never settles (observed in CI as a goto timeout). The .html
+    // URL serves the same page and keeps the fixture query.
+    await go('/blog/pyqt5_image_measurer.html?interaction-fixture');
     await page.waitForSelector('#review-image[role="button"]');
     await page.focus('#review-image');
     await page.keyboard.press('Enter');

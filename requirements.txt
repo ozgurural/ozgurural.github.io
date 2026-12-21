@@ -1,0 +1,11 @@
+# Python dependencies for the scripts/ tooling (narration and cinema voice
+# tracks, post audio, and the fontTools subsetting behind the vendored icon
+# fonts). Install with: pip install -r requirements.txt
+# Floors, not exact pins: pip resolves the newest release compatible with
+# the active interpreter (for example numpy 2.5.x needs Python >= 3.12 and
+# falls back to 2.4.x on 3.11), so the file installs everywhere while
+# staying current.
+edge-tts>=7.4.2
+PyYAML>=6.0.5
+numpy>=2.4.6
+fonttools>=4.69.1
