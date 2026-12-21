@@ -47,7 +47,7 @@ jobs:
           for attempt in {1..30}; do
             if curl --fail --silent --output /dev/null "$FILM_BASE/films/level-d/?autoplay=0"; then
               failed=0
-              for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist site-interactions; do
+              for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist interactions; do
                 if out=$(npm run "test:$t" 2>&1); then
                   printf '%s\n' "$out"
                 else
