@@ -45,6 +45,62 @@ const ROOT = path.resolve(__dirname, '..');
     await page.setViewport({ width: 390, height: 844 });
     await go('/');
     await check('local assets are being tested', () => [...document.scripts].some(s => s.src.startsWith(location.origin + '/assets/js/main.min.js')));
+    // The ambient constellation must actually paint, not merely initialise: a
+    // library that loads without drawing (wrong API, 0x0 canvas) is invisible
+    // to every other check here. Full alpha scan with early exit; the field
+    // redraws every frame, so polling inside the timeout cannot miss it.
+    // Readiness probe via a 48x48 thumbnail: a full-canvas getImageData per
+    // poll is a GPU readback stall under SwiftShader and can starve the very
+    // rendering it waits for. The downscaled alpha sum detects the same
+    // thing (particles plus their links cover enough area at this scale).
+    const painted = () => {
+      const canvas = document.querySelector('#tsparticles canvas');
+      if (!canvas || canvas.width < 1 || canvas.height < 1) return false;
+      const thumb = document.createElement('canvas');
+      thumb.width = 48; thumb.height = 48;
+      const tctx = thumb.getContext('2d');
+      tctx.drawImage(canvas, 0, 0, 48, 48);
+      const data = tctx.getImageData(0, 0, 48, 48).data;
+      for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
+      return false;
+    };
+    try {
+      await page.waitForFunction(painted, { timeout: 15000 });
+    } catch (probeError) {
+      const diag = await page.evaluate(() => {
+        const out = {};
+        const attempt = (key, fn) => { try { out[key] = fn(); } catch (e) { out[key] = 'ERR ' + (e && e.message ? e.message : String(e)); } };
+        attempt('boot', () => window.__particlesBoot || null);
+        attempt('globals', () => ({ tsParticles: typeof window.tsParticles, loadFull: typeof window.loadFull }));
+        attempt('host', () => {
+          const host = document.querySelector('#tsparticles');
+          return host ? { children: host.childElementCount, tags: [...host.children].map(c => c.tagName) } : null;
+        });
+        attempt('canvas', () => {
+          const canvas = document.querySelector('#tsparticles canvas');
+          return canvas ? [canvas.width, canvas.height] : null;
+        });
+        attempt('paintedThumbAlpha', () => {
+          const canvas = document.querySelector('#tsparticles canvas');
+          if (!canvas || canvas.width < 1 || canvas.height < 1) return -1;
+          const thumb = document.createElement('canvas');
+          thumb.width = 48; thumb.height = 48;
+          const tctx = thumb.getContext('2d');
+          tctx.drawImage(canvas, 0, 0, 48, 48);
+          const data = tctx.getImageData(0, 0, 48, 48).data;
+          let sum = 0;
+          for (let i = 3; i < data.length; i += 4) sum += data[i];
+          return sum;
+        });
+        attempt('resources', () => performance.getEntriesByType('resource')
+          .filter(r => r.name.includes('tsparticles'))
+          .map(r => r.name.split('/').pop() + ':' + (r.responseStatus ?? '?')));
+        return out;
+      }).catch(evalError => ({ diagEvaluateFailed: String(evalError && evalError.message ? evalError.message : evalError) }));
+      throw new Error('particle field did not paint; diag=' + JSON.stringify(diag));
+    }
+    checked++;
+    console.log('PASS: ambient particle field paints on the home page');
     await page.click('#site-nav > button');
     await check('mobile menu announces open state', () => document.querySelector('#site-nav > button').getAttribute('aria-expanded') === 'true');
     await page.keyboard.press('Escape');
