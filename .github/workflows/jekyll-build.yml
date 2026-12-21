@@ -25,6 +25,18 @@ jobs:
         run: node --test scripts/test-organize-dist.js
       - name: Test film render selection
         run: node --test scripts/test-film-render-targets.js
+      - name: Check Liquid syntax compiles
+        run: node scripts/check-liquid.js
+      - name: Test deadline model and search excerpts (offline units)
+        run: |
+          npm run test:deadline-model
+          npm run test:search-excerpts
+      - name: Guard the no-em-dash house rule
+        run: |
+          if grep -rn '—' _pages _posts _publications; then
+            echo "::error title=Em-dash in visitor copy::CLAUDE.md bans em-dashes in anything a visitor can read; replace each with the punctuation the sentence needs."
+            exit 1
+          fi
       # package-lock.json is tracked, so install exactly what it pins.
       # --omit=dev still provides puppeteer, which is a production
       # dependency here because the browser tests below import it.
@@ -35,6 +47,8 @@ jobs:
           JEKYLL_ENV: production
       - name: Build local preview for keyboard checks
         run: bundle exec jekyll build --safe --config _config.yml,_config.dev4001.yml --destination dist/builds/ci-site
+      - name: Build the Docker image (Dockerfile smoke check)
+        run: docker build -t ozgurural-site .
       - name: Test cinema playback and keyboard controls
         env:
           CI: 'true'
@@ -48,7 +62,7 @@ jobs:
           for attempt in {1..30}; do
             if curl --fail --silent --output /dev/null "$FILM_BASE/films/level-d/?autoplay=0"; then
               failed=0
-              for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist interactions; do
+              for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist cinema-deadline deadline-page architecture-flow films search-excerpts-browser interactions; do
                 if out=$(npm run "test:$t" 2>&1); then
                   printf '%s\n' "$out"
                 else

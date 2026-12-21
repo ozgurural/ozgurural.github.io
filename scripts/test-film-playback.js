@@ -17,7 +17,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 (async () => {
   const browser = await puppeteer.launch({
-    headless: true, args: ['--autoplay-policy=no-user-gesture-required']
+    headless: true, args: ['--autoplay-policy=no-user-gesture-required', ...(process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [])]
   });
   try {
     const page = await browser.newPage();
