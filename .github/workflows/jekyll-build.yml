@@ -48,8 +48,12 @@ jobs:
             if curl --fail --silent --output /dev/null "$FILM_BASE/films/level-d/?autoplay=0"; then
               failed=0
               for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist site-interactions; do
-                if ! npm run "test:$t"; then
-                  echo "::error title=test:$t failed::npm run test:$t exited non-zero; see the job log for the matching suite output."
+                if out=$(npm run "test:$t" 2>&1); then
+                  printf '%s\n' "$out"
+                else
+                  printf '%s\n' "$out"
+                  tail=$(printf '%s' "$out" | tail -c 1200 | tr '\r\n' '  ' | sed 's/%/%25/g')
+                  echo "::error title=test:$t failed::$tail"
                   failed=1
                 fi
               done
