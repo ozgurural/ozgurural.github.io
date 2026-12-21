@@ -9,14 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # No ruby-version input: setup-ruby reads .ruby-version (the 3.3
       # series) itself. An exact patch pin breaks when runner images
       # prune old patch builds, which is what happened to 3.3.6.
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: 'npm'
@@ -52,6 +52,7 @@ jobs:
               npm run test:cinema-cyber-events
               npm run test:cinema-blockchain-ml
               npm run test:cinema-model-heist
+              npm run test:site-interactions
               exit 0
             fi
             if ! kill -0 "$server_pid" 2>/dev/null; then

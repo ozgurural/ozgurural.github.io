@@ -1,7 +1,7 @@
 // Extract narration texts from each lab film in lower() call order.
 // Output: scripts/narration.json  { "<film-prefix>": ["text0", ...], ... }
 // Run `npm run build:narration` after editing any film's lower() text to
-// regenerate the neural-TTS voice tracks (requires: pip install edge-tts).
+// regenerate the neural-TTS voice tracks (requires: pip install -r requirements.txt).
 const fs = require("fs");
 const path = require("path");
 

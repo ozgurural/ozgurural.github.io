@@ -20,7 +20,7 @@ import{Color as o}from"three";var e={name:"LuminosityHighPassShader",uniforms:{t
 
 		void main() {
 
-			vec4 texel = texture2D( tDiffuse, vUv );
+			vec4 texel = clamp( texture2D( tDiffuse, vUv ), 0.0, 65504.0 ); // clamp to the half float range to prevent NaN, negative and infinite values from propagating
 
 			float v = luminance( texel.xyz );
 

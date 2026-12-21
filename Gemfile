@@ -12,7 +12,7 @@ group :jekyll_plugins do
 end
 
 gem 'github-pages'
-gem 'connection_pool', '2.5.0'
+gem 'connection_pool' # unpinned: bundler takes the newest release the faraday chain (via jekyll-gist) allows
 
 # Windows-only: provide timezone data so Jekyll can resolve timezones locally
 gem 'tzinfo-data', platforms: [:mingw, :x64_mingw, :mswin]

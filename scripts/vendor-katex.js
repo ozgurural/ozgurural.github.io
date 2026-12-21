@@ -4,9 +4,9 @@
  * this site like every other asset here rather than announcing each visitor to
  * a CDN (the same reasoning as vendor-three.js and the self-hosted webfonts).
  *
- * The version is pinned in package.json (0.16.11, the one the pages used from
- * jsDelivr; its katex.min.js and katex.min.css match the SRI hashes the pages
- * carried). Only the woff2 fonts are copied: katex.min.css lists woff2 first
+ * The version is pinned in package.json (0.19.1) and this script is rerun
+ * after every bump, so the vendored copy never lags the manifest. Only the
+ * woff2 fonts are copied: katex.min.css lists woff2 first
  * and every browser that runs the films reads it, so the woff and ttf
  * fallbacks would never be requested.
  *
