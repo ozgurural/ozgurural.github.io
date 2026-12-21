@@ -5,12 +5,14 @@ _site/
 # Ignore the directory for local files during development
 local/
 
-# Ignore the Gemfile that is generated
-Gemfile.lock
+# Lockfiles are tracked on purpose: CI installs from package-lock.json
+# (npm ci) and setup-ruby's bundler cache keys on Gemfile.lock, so a
+# dependency change must commit the regenerated lockfile with it
+# instead of letting the next build float to whatever is newest.
+# Regenerate with `npm install` / `bundle install`, then commit.
 
 # Ignore files created by npm
 node_modules/
-package-lock.json
 
 # Ignore the vendor file at root level and bundle for alternative installation
 /vendor/

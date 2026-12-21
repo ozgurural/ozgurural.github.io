@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal academic portfolio site for Dr. Ozgur Ural, built on a custom Jekyll template and hosted on GitHub Pages at `ozgurural.github.io`. The site targets industry research scientist roles in ML and AI (principal level in intent, never as a claimed title). The headline is "Trustworthy AI for mission-critical systems", the same as his LinkedIn headline; he is introduced as a machine learning research scientist and senior software engineer at Avion. The home page is ordered as hero (with one line saying he is interested in research scientist roles in ML and AI, which he asked for on 2026-10-13), selected research and architecture, a research agenda of three distinct threads (provenance, AI in real-time loops, governed enterprise AI), technical leadership, and experience as roles only. No headline metric cards, no Resume button outside the masthead, and peer review lives on /services/. On 2026-10-17 another session recast the site as "Senior Software Engineer" with a "Machine learning research. Software architecture." hero and a second agenda thread repeating the first; the owner judged it worse and that positioning was restored on 2026-10-19, keeping that session's factual tightenings, collapsible citations and style fixes. On /projects/, distinguish research, delivered industry work and proposals. Nine generic filler posts remain unpublished with `published: false`, and a tenth, `ml-enhanced-blockchain`, for references that do not exist and first-person stories with no evidence (2026-10-25; posts citing the owner's papers were checked against the papers then, and three were corrected); personal posts live at /life/ ("Personal"), linked from Field Notes rather than the main bar.
+Personal academic portfolio site for Dr. Ozgur Ural, built on a custom Jekyll template and hosted on GitHub Pages at `ozgurural.github.io`. The site targets industry research scientist roles in ML and AI (principal level in intent, never as a claimed title). The headline is "Trustworthy AI for mission-critical systems", the same as his LinkedIn headline; he is introduced as a machine learning research scientist and senior software engineer at Avion. The home page is ordered as hero (with one line saying he is interested in research scientist roles in ML and AI, which he asked for on 2026-10-13), selected research and architecture, a research agenda of three distinct threads (provenance, AI in real-time loops, governed enterprise AI), technical leadership, and experience as roles only. No headline metric cards, no Resume button outside the masthead, and peer review lives on /services/. On 2026-10-17 another session recast the site as "Senior Software Engineer" with a "Machine learning research. Software architecture." hero and a second agenda thread repeating the first; the owner judged it worse and that positioning was restored on 2026-10-19, keeping that session's factual tightenings, collapsible citations and style fixes. On /projects/, distinguish research, delivered industry work and proposals. Eight generic filler posts remain unpublished with `published: false`, plus two more: `ml-enhanced-blockchain`, for references that do not exist and first-person stories with no evidence (2026-10-25; posts citing the owner's papers were checked against the papers then, and three were corrected), and an unedited AI music generation sample, unpublished 2026-10-13 as off the site's subject; personal posts live at /life/ ("Personal"), linked from Field Notes rather than the main bar.
 
 ## Development Commands
 
-### Native Ruby (primary — Docker config is present but Ruby 3.3 is installed locally)
+### Native Ruby (primary, Ruby 3.3 installed locally; `.ruby-version` pins the version CI and Docker use)
 
 ```bash
 bundle exec jekyll serve --port 4000 --force_polling --config _config.yml,_config.dev.yml
@@ -16,6 +16,8 @@ bundle exec jekyll build                                # build to _site/
 ```
 
 First build ~35 s, incremental rebuilds ~15–25 s. **Browse at `http://localhost:4000`, not `127.0.0.1`.**
+
+**Lockfiles are tracked.** `Gemfile.lock` and `package-lock.json` are committed: CI installs Node dependencies with `npm ci`, and setup-ruby's bundler cache keys on `Gemfile.lock`, so regenerate both (`bundle install`, `npm install`) and commit them whenever `Gemfile` or `package.json` changes. `.ruby-version` pins Ruby for CI and Docker; keep the Dockerfile base image on the same version.
 
 **Always serve with `_config.dev.yml` layered on.** `_config.yml` sets `url` to the deployed site and the templates emit absolute URLs from it, so without the override a page served from localhost links the *production* CSS and JS: local edits appear to do nothing, and `document.styleSheets` reports the sheet as cross-origin (`cssRules` throws) which is the quickest way to detect it. The dev config only sets `url: http://localhost:4000`.
 
@@ -73,7 +75,7 @@ Keep `_main.js` free of ES `import`/`export` — the bundle is loaded as a class
 
 Keep shareable exports in `dist/video/`, isolated Jekyll builds in `dist/builds/`,
 review images and reports in `dist/reviews/`, and render work in `dist/cache/`.
-Licensed music stays in `dist/music/`. See `scripts/dist-layout.md` for details.
+Licensed music stays in `dist/music/`. See `scripts/docs/dist-layout.md` for details.
 `npm run organize:dist` previews legacy moves; add `-- --apply` to move files
 with hash verification and a migration record. Do not place new one-off scripts
 directly under `dist/`; retain historical ones in `dist/archive/helpers/`.
@@ -258,11 +260,12 @@ Defined in `_config.yml`; each collection maps to a source directory and output 
 - `_publications/` → `/publications/` — academic papers, theses, reports
 - `_posts/` → date-based URLs — blog posts
 - `_pages/` → per `permalink` front matter — static pages (about, CV, projects, essays, lab, …)
-- `_teaching/` → `/teaching/` — teaching materials
 
 ### Layouts & templating
 
 `_layouts/` holds Liquid page templates; `_includes/` holds reusable partials. The `compress.html` layout is a whitespace-stripping wrapper. Navigation order is controlled entirely by `_data/navigation.yml`.
+
+`enterprise-ai-architecture.html` at the repo root is a standalone static file, not a Jekyll page: no front matter, so no Liquid processing, and the vendor scripts (`vendor-page-icons.js`, `vendor-webfonts.js`, `subset-icon-fonts.py`) read it from that path. It is served at `/enterprise-ai-architecture.html` and the root location is load-bearing for both the URL and those scripts; do not "tidy" it under `_pages/`.
 
 ### Styling
 
@@ -345,7 +348,7 @@ When sweeping `ctx.fillText` for collisions or out-of-stage labels, map each ori
 
 ### Cinema films (`/films/<slug>/`)
 
-**Read the [cinema storytelling runbook](scripts/cinema-storytelling-runbook.md) before developing a film's argument or storyboard.** Scientific correctness takes priority over drama and engagement. The owner's Matrix reference is about the first trilogy's layered reasoning, competing purposes, control and uncertainty, not a green skin. The inspiration must remain implicit: no film or character names, recognisable dialogue, reference labels or announced inspiration in narration, captions, covers, visitor pages or share copy. Viewers make any connection themselves. His named characters were examples for internal research, not a cast to insert into the films. Preserve conceptual depth and earn explanations through events. Decorative glitches and distortion effects are explicitly rejected, including brief ones. Aim for the judgement of a principal research scientist without claiming that job title. The runbook separates scene evidence, interpretation, research connections and storytelling proposals; [music research](scripts/cinema-music-research.md) records candidates and unresolved audition/licensing work. Researching or documenting a direction does not authorize applying it to the films.
+**Read the [cinema storytelling runbook](scripts/docs/cinema-storytelling-runbook.md) before developing a film's argument or storyboard.** Scientific correctness takes priority over drama and engagement. The owner's Matrix reference is about the first trilogy's layered reasoning, competing purposes, control and uncertainty, not a green skin. The inspiration must remain implicit: no film or character names, recognisable dialogue, reference labels or announced inspiration in narration, captions, covers, visitor pages or share copy. Viewers make any connection themselves. His named characters were examples for internal research, not a cast to insert into the films. Preserve conceptual depth and earn explanations through events. Decorative glitches and distortion effects are explicitly rejected, including brief ones. Aim for the judgement of a principal research scientist without claiming that job title. The runbook separates scene evidence, interpretation, research connections and storytelling proposals; [music research](scripts/docs/cinema-music-research.md) records candidates and unresolved audition/licensing work. Researching or documenting a direction does not authorize applying it to the films.
 
 The narrated WebGL films, started 2026-09-30 with SecurePoL. One film per paper: the cinema film leads that paper's lab page (the page embeds `/films/<slug>/` in an iframe and keeps its prose and maths), and the old lab film stays one link below it ("Prefer the technical version?", to `/lab/<slug>/embed/`). The owner compared the two on 2026-10-18 and kept both: the cinema film is the better first watch and the one to share, the old film shows the mechanism more directly (step sizes side by side, formulas). Do not delete an old lab film or its embed page because a cinema film exists. The exception is `wm-compare`, whose old film has a scene on watermarking generated text: it gets no technical-version link and is not rendered for upload. About two minutes, 16:9, one visual metaphor per paper, and it must still read with the sound off, since a feed autoplays muted: the sentence being spoken is on screen. The close is where the work applies, from the paper's own application scenarios, labelled as scenarios.
 
