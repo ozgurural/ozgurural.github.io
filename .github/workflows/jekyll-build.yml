@@ -52,8 +52,9 @@ jobs:
                   printf '%s\n' "$out"
                 else
                   printf '%s\n' "$out"
-                  tail=$(printf '%s' "$out" | tail -c 1200 | tr '\r\n' '  ' | sed 's/%/%25/g')
-                  echo "::error title=test:$t failed::$tail"
+                  diag=$(printf '%s' "$out" | grep '^NAVDIAG' | tail -1 | tail -c 1400 | tr '\r\n' '  ' | sed 's/%/%25/g')
+                  tail=$(printf '%s' "$out" | tail -c 300 | tr '\r\n' '  ' | sed 's/%/%25/g')
+                  echo "::error title=test:$t failed::${diag} || ${tail}"
                   failed=1
                 fi
               done
