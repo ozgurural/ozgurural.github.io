@@ -26,7 +26,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
       - name: Resolve Gemfile.lock
         run: |
-          if out=$( (bundle --version; bundle lock --add-platforms ruby --add-platforms x86_64-linux --add-platforms x86_64-darwin --add-platforms arm64-darwin --add-platforms x64-mingw-ucrt) 2>&1 ); then
+          if out=$( (bundle --version; bundle lock --add-platform ruby --add-platform x86_64-linux --add-platform x86_64-darwin --add-platform arm64-darwin --add-platform x64-mingw-ucrt) 2>&1 ); then
             printf '%s\n' "$out"
           else
             printf '%s\n' "$out"
