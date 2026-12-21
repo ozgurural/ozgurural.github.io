@@ -45,6 +45,21 @@ const ROOT = path.resolve(__dirname, '..');
     await page.setViewport({ width: 390, height: 844 });
     await go('/');
     await check('local assets are being tested', () => [...document.scripts].some(s => s.src.startsWith(location.origin + '/assets/js/main.min.js')));
+    // The ambient constellation must actually paint, not merely initialise: a
+    // library that loads without drawing (wrong API, 0x0 canvas) is invisible
+    // to every other check here. Full alpha scan with early exit; the field
+    // redraws every frame, so polling inside the timeout cannot miss it.
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#tsparticles canvas');
+      if (!canvas || canvas.width < 1 || canvas.height < 1) return false;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return false;
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
+      return false;
+    }, { timeout: 15000 });
+    checked++;
+    console.log('PASS: ambient particle field paints on the home page');
     await page.click('#site-nav > button');
     await check('mobile menu announces open state', () => document.querySelector('#site-nav > button').getAttribute('aria-expanded') === 'true');
     await page.keyboard.press('Escape');
