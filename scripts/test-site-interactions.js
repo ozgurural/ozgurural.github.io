@@ -23,10 +23,18 @@ const ROOT = path.resolve(__dirname, '..');
       }
       request.continue();
     });
+    const seen = [];
+    page.on('response', r => { seen.push(r.status() + ' ' + r.url()); if (seen.length > 14) seen.shift(); });
+    page.on('requestfailed', r => { seen.push('FAILED ' + r.url() + ' ' + (r.failure()?.errorText || '')); if (seen.length > 14) seen.shift(); });
     const go = async (route) => {
-      const response = await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 60000 });
-      assert.equal(response.status(), 200, route);
-      await page.evaluate(() => document.fonts.ready);
+      try {
+        const response = await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 60000 });
+        assert.equal(response.status(), 200, route);
+        await page.evaluate(() => document.fonts.ready);
+      } catch (e) {
+        console.log('NAVDIAG ' + route + ' :: ' + seen.join(' | '));
+        throw e;
+      }
     };
     const check = async (label, probe) => {
       assert.ok(await page.evaluate(probe), label);
