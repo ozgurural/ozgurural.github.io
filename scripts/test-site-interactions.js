@@ -49,7 +49,7 @@ const ROOT = path.resolve(__dirname, '..');
     // library that loads without drawing (wrong API, 0x0 canvas) is invisible
     // to every other check here. Full alpha scan with early exit; the field
     // redraws every frame, so polling inside the timeout cannot miss it.
-    await page.waitForFunction(() => {
+    const painted = () => {
       const canvas = document.querySelector('#tsparticles canvas');
       if (!canvas || canvas.width < 1 || canvas.height < 1) return false;
       const ctx = canvas.getContext('2d');
@@ -57,7 +57,34 @@ const ROOT = path.resolve(__dirname, '..');
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
       return false;
-    }, { timeout: 15000 });
+    };
+    try {
+      await page.waitForFunction(painted, { timeout: 15000 });
+    } catch (probeError) {
+      const diag = await page.evaluate(() => {
+        const canvas = document.querySelector('#tsparticles canvas');
+        let paintedPixels = -1;
+        if (canvas && canvas.width > 0 && canvas.height > 0) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            paintedPixels = 0;
+            for (let i = 3; i < data.length; i += 4) if (data[i] > 0) paintedPixels++;
+          }
+        }
+        return {
+          boot: window.__particlesBoot || null,
+          tsParticles: typeof window.tsParticles,
+          loadFull: typeof window.loadFull,
+          canvas: canvas ? [canvas.width, canvas.height] : null,
+          paintedPixels,
+          resources: performance.getEntriesByType('resource')
+            .filter(r => r.name.includes('tsparticles'))
+            .map(r => r.name.split('/').pop() + ':' + (r.responseStatus ?? '?')),
+        };
+      }).catch(() => ({}));
+      throw new Error('particle field did not paint; diag=' + JSON.stringify(diag));
+    }
     checked++;
     console.log('PASS: ambient particle field paints on the home page');
     await page.click('#site-nav > button');

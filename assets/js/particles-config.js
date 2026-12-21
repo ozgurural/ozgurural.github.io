@@ -11,9 +11,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // tsParticles 4.x API: register the full preset with the loader, then load
   // from a single params object. The loader global is resolved defensively
   // (window.loadFull in the bundle build) and skipped when absent.
+  var boot = function (stage) { window.__particlesBoot = stage; };
+  boot("requested");
   var start = async function () {
     var loader = typeof loadFull === "function" ? loadFull
       : (window.tsParticles && tsParticles.loadFull);
+    boot(typeof loader === "function" ? "loader-found" : "loader-missing");
     if (typeof loader === "function") await loader(tsParticles);
     return tsParticles.load({
       id: "tsparticles",
@@ -24,11 +27,13 @@ document.addEventListener("DOMContentLoaded", function () {
   try {
     loaded = start();
   } catch (e) {
+    boot("failed: " + (e && e.message ? e.message : String(e)));
     return;
   }
-  if (!loaded || typeof loaded.then !== "function") return;
+  if (!loaded || typeof loaded.then !== "function") { boot("failed: load() returned no promise"); return; }
 
   loaded.then(function (container) {
+    boot(container ? "ready" : "failed: load() resolved without a container");
     // If #tsparticles has no size when the engine initialises, tsParticles
     // builds a 0x0 canvas holding zero particles and never recovers by itself:
     // the box growing does not bring it back and neither does a window resize,
@@ -85,8 +90,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     window.addEventListener("pageshow", repairIfCollapsed);
     window.addEventListener("resize", repairIfCollapsed);
-  }, function () {
+  }, function (error) {
     // A rejected load (bundle present but engine refused) degrades to no
     // background, the same end state as a failed bundle download.
+    boot("failed: " + (error && error.message ? error.message : String(error)));
   });
 });
