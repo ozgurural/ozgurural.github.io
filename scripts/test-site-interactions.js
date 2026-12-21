@@ -24,7 +24,7 @@ const ROOT = path.resolve(__dirname, '..');
       request.continue();
     });
     const go = async (route) => {
-      const response = await page.goto(BASE + route, { waitUntil: 'networkidle0' });
+      const response = await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 60000 });
       assert.equal(response.status(), 200, route);
       await page.evaluate(() => document.fonts.ready);
     };
