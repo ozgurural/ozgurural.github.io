@@ -2,7 +2,8 @@ const assert = require('node:assert/strict');
 const puppeteer = require('puppeteer');
 const BASE = process.env.FILM_BASE || 'http://localhost:4001';
 (async () => {
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true,
+    args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [] });
   try {
     const page = await browser.newPage(), errors = [];
     page.on('pageerror', e => errors.push(e.message));

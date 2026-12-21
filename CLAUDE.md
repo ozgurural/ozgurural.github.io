@@ -69,7 +69,7 @@ npm run diff:film -- <slug> [t]                   # is the render still the film
 
 For the web, each film also serves `/lab/<slug>/embed/` (chromeless, iframe-able) and `/lab/<slug>/oembed.json`, which makes a pasted link expand into the player on anything that speaks oEmbed.
 
-Keep `_main.js` free of ES `import`/`export` — the bundle is loaded as a classic deferred script. Plotly ships separately via `assets/js/plotly-blocks.js` and is only included when a page contains a plotly fenced block.
+Keep `_main.js` free of ES `import`/`export` — the bundle is loaded as a classic deferred script. There is no Plotly block renderer: no page uses a plotly fenced block, so that dead path was removed.
 
 ## Local artifact folders
 

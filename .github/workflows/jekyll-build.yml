@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       # No ruby-version input: setup-ruby reads .ruby-version (the 3.3
@@ -25,6 +25,18 @@ jobs:
         run: node --test scripts/test-organize-dist.js
       - name: Test film render selection
         run: node --test scripts/test-film-render-targets.js
+      - name: Check Liquid syntax compiles
+        run: node scripts/check-liquid.js
+      - name: Test deadline model and search excerpts (offline units)
+        run: |
+          npm run test:deadline-model
+          npm run test:search-excerpts
+      - name: Guard the no-em-dash house rule
+        run: |
+          if grep -rn '—' _pages _posts _publications; then
+            echo "::error title=Em-dash in visitor copy::CLAUDE.md bans em-dashes in anything a visitor can read; replace each with the punctuation the sentence needs."
+            exit 1
+          fi
       # package-lock.json is tracked, so install exactly what it pins.
       # --omit=dev still provides puppeteer, which is a production
       # dependency here because the browser tests below import it.
@@ -35,6 +47,15 @@ jobs:
           JEKYLL_ENV: production
       - name: Build local preview for keyboard checks
         run: bundle exec jekyll build --safe --config _config.yml,_config.dev4001.yml --destination dist/builds/ci-site
+      - name: Build the Docker image (Dockerfile smoke check)
+        run: |
+          if out=$(docker build -t ozgurural-site . 2>&1); then
+            printf '%s\n' "$out"
+          else
+            printf '%s\n' "$out"
+            echo "::error title=docker build failed::$(printf '%s' "$out" | tail -c 1500 | tr '\r\n' '  ' | sed 's/%/%25/g')"
+            exit 1
+          fi
       - name: Test cinema playback and keyboard controls
         env:
           CI: 'true'
@@ -48,7 +69,7 @@ jobs:
           for attempt in {1..30}; do
             if curl --fail --silent --output /dev/null "$FILM_BASE/films/level-d/?autoplay=0"; then
               failed=0
-              for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist interactions; do
+              for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist cinema-deadline deadline-page architecture films search-excerpts-browser interactions; do
                 if out=$(npm run "test:$t" 2>&1); then
                   printf '%s\n' "$out"
                 else

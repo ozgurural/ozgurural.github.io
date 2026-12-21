@@ -10,7 +10,7 @@ const timeline = require('../assets/audio/cinema/deadline/timeline.json');
   assert.deepEqual(timeline.lines.map(l => [l.id, l.at, l.text]),
     voice.lines.map(l => [l.id, l.at, l.text]), 'voice and generated timeline agree');
   const browser = await puppeteer.launch({ headless: true,
-    args: ['--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+    args: ['--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', ...(process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [])] });
   try {
     const page = await browser.newPage();
     const errors = [];

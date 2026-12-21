@@ -287,7 +287,8 @@ test('reduced motion removes autonomous animation and SMIL', async browser => {
 });
 
 (async () => {
-    const browser = await puppeteer.launch({ headless: true });
+    const browser = await puppeteer.launch({ headless: true,
+      args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [] });
     let failures = 0;
     try {
         for (const { name, run } of tests) {

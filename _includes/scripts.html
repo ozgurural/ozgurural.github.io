@@ -4,11 +4,6 @@
 <script defer src="{{ base_path }}/assets/js/search.js?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 
-{% if content contains 'language-plotly' %}
-<!-- Plotly is heavy (~4.5 MB) — load it only on pages that use ```plotly blocks -->
-<script type="module" src="{{ base_path }}/assets/js/plotly-blocks.js?v={{ site.time | date: '%s' }}"></script>
-{% endif %}
-
 {% include analytics.html %}
 
 {% include comments-providers/scripts.html %}

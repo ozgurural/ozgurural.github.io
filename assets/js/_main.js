@@ -22,11 +22,9 @@ let setTheme = () => {
   $("html").attr("data-theme", "dark");
 };
 
-/* Plotly rendering for ```plotly markdown blocks lives in
-   /assets/js/plotly-blocks.js, included by scripts.html ONLY on pages that
-   actually contain such a block. Bundling Plotly here cost 4.5 MB on every
-   page — and the ES `import` it used broke this entire bundle as a classic
-   script. Keep this file import/export-free. */
+/* There is deliberately no Plotly block renderer: no page uses a plotly
+   fenced block, so the old plotly-blocks.js path was removed rather than
+   kept alive for hypothetical content. Keep this file import/export-free. */
 
 /* ==========================================================================
    Actions that should occur when the page has been fully loaded

@@ -8,9 +8,10 @@ const puppeteer = require('puppeteer');
 (async () => {
   const built = path.resolve(process.argv[2] || '_site');
   const docs = JSON.parse(fs.readFileSync(path.join(built, 'search.json'), 'utf8'));
-  const project = docs.find(doc => /\/projects\//.test(doc.url));
+  const project = docs.find(doc => doc.url === '/projects/');
   assert.ok(project && /comodo/i.test(project.content), 'built index contains deep project text');
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true,
+    args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [] });
   try {
     const page = await browser.newPage();
     const errors = [];
