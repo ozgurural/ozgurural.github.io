@@ -1,0 +1,39 @@
+name: Generate Gemfile.lock
+
+# Keeps Gemfile.lock in sync without anyone running bundle install by hand:
+# on a Gemfile change reaching master (or a manual dispatch), resolve the
+# lockfile on the runner and commit it back. The commit only touches
+# Gemfile.lock, which the paths filter below does not match, and carries
+# [skip ci], so it cannot retrigger this workflow. The push uses the
+# workflow token under a detached checkout, hence the explicit
+# HEAD:<branch> refspec (same pattern build-cv.yml relies on).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['Gemfile']
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+      - name: Resolve Gemfile.lock
+        run: bundle lock --add-platforms ruby x86_64-linux x86_64-darwin arm64-darwin x64-mingw-ucrt
+      - name: Commit Gemfile.lock back to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898280+github-actions[bot]@users.noreply.github.com"
+          git add Gemfile.lock
+          if git diff --cached --quiet; then
+            echo "Gemfile.lock unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(gems): generate Gemfile.lock [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
