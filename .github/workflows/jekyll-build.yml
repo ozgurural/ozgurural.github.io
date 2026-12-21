@@ -46,14 +46,14 @@ jobs:
 
           for attempt in {1..30}; do
             if curl --fail --silent --output /dev/null "$FILM_BASE/films/level-d/?autoplay=0"; then
-              npm run test:home-film-links
-              npm run test:cinema-controls
-              npm run test:cinema-playback
-              npm run test:cinema-cyber-events
-              npm run test:cinema-blockchain-ml
-              npm run test:cinema-model-heist
-              npm run test:site-interactions
-              exit 0
+              failed=0
+              for t in home-film-links cinema-controls cinema-playback cinema-cyber-events cinema-blockchain-ml cinema-model-heist site-interactions; do
+                if ! npm run "test:$t"; then
+                  echo "::error title=test:$t failed::npm run test:$t exited non-zero; see the job log for the matching suite output."
+                  failed=1
+                fi
+              done
+              exit $failed
             fi
             if ! kill -0 "$server_pid" 2>/dev/null; then
               cat dist/reviews/logs/ci-jekyll.log
