@@ -60,8 +60,12 @@ const ROOT = path.resolve(__dirname, '..');
     await page.keyboard.down('Shift');
     await page.keyboard.press('Tab');
     await page.keyboard.up('Shift');
+    // As with the dialog cleanup below, give the focus move a short wait on
+    // slower runners; the assertion still owns the verdict.
+    await page.waitForFunction(() => document.querySelector('#search-results').contains(document.activeElement), { timeout: 3000 }).catch(() => {});
     await check('search traps backwards focus', () => document.querySelector('#search-results').contains(document.activeElement));
     await page.keyboard.press('Tab');
+    await page.waitForFunction(() => document.activeElement.id === 'search-input', { timeout: 3000 }).catch(() => {});
     await check('search traps forward focus', () => document.activeElement.id === 'search-input');
     await page.keyboard.press('Escape');
     await check('search returns focus to its trigger', () => document.activeElement === document.querySelector('#search-toggle a'));
