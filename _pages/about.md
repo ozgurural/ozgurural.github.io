@@ -131,7 +131,7 @@ redirect_from:
   <li class="ep-pillar">
     <span class="ep-pillar__tag">Security, then ML Security</span>
     <h3>Thinking like the attacker</h3>
-    <p>Seven years building security products (Comodo's secure web gateway and patch manager, Havelsan's DLP) before turning to ML security. A model earns trust by surviving contact with an adversary, not by scoring well on a clean test set.</p>
+    <p>Seven years of industry software, most of it security products (Comodo's secure web gateway and patch manager, Havelsan's DLP) and the rest safety-critical UAV control at STM, before turning to ML security. A model earns trust by surviving contact with an adversary, not by scoring well on a clean test set.</p>
   </li>
   <li class="ep-pillar">
     <span class="ep-pillar__tag">Research into Practice</span>
