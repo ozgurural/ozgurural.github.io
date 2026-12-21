@@ -48,7 +48,14 @@ jobs:
       - name: Build local preview for keyboard checks
         run: bundle exec jekyll build --safe --config _config.yml,_config.dev4001.yml --destination dist/builds/ci-site
       - name: Build the Docker image (Dockerfile smoke check)
-        run: docker build -t ozgurural-site .
+        run: |
+          if out=$(docker build -t ozgurural-site . 2>&1); then
+            printf '%s\n' "$out"
+          else
+            printf '%s\n' "$out"
+            echo "::error title=docker build failed::$(printf '%s' "$out" | tail -c 1500 | tr '\r\n' '  ' | sed 's/%/%25/g')"
+            exit 1
+          fi
       - name: Test cinema playback and keyboard controls
         env:
           CI: 'true'
