@@ -1,29 +1,11 @@
 <!-- start custom footer snippets -->
 
-
-{% if page.mathjax or content contains '$$' or content contains '\(' %}
-<!-- MathJax — loaded only on pages that contain TeX math (or set mathjax: true).
-     The Lab film pages use KaTeX instead and must not double-load a math stack. -->
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    }
-  };
-</script>
-<!-- MathJax 3's combined tex-mml-chtml bundle is self-contained; no polyfill
-     is needed on any browser from the last several years. Pinned + SRI. -->
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-{% endif %}
-
-{% if content contains 'language-mermaid' %}
-<!-- Mermaid — loaded only on pages that contain a ```mermaid block -->
-<script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({startOnLoad:true, theme:'default'});
-    await mermaid.run({querySelector:'code.language-mermaid'});
-</script>
-{% endif %}
+<!-- No runtime MathJax or Mermaid here, deliberately: no page currently
+     triggers either. Lab and embed math is KaTeX from assets/vendor/katex,
+     rendered by lab-anim.js, and the one post diagram is a build-time SVG
+     from scripts/render-mermaid.js shown as an ordinary image (see
+     CLAUDE.md). If a future post needs prose math, load the vendored KaTeX
+     auto-renderer under a content condition here instead of re-adding a
+     CDN math stack. -->
 
 <!-- end custom footer snippets -->
