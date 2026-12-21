@@ -10,21 +10,25 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      # No ruby-version input: setup-ruby reads .ruby-version (the 3.3
+      # series) itself. An exact patch pin breaks when runner images
+      # prune old patch builds, which is what happened to 3.3.6.
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2'
           bundler-cache: true
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: 'npm'
       - name: Test artifact organiser
         run: node --test scripts/test-organize-dist.js
       - name: Test film render selection
         run: node --test scripts/test-film-render-targets.js
-      # Lockfiles are not tracked in this repository, so npm ci is unavailable.
-      # The test uses committed assets and needs only production dependencies.
+      # package-lock.json is tracked, so install exactly what it pins.
+      # --omit=dev still provides puppeteer, which is a production
+      # dependency here because the browser tests below import it.
       - name: Install browser test dependencies
-        run: npm install --omit=dev --no-package-lock
+        run: npm ci --omit=dev
       - run: bundle exec jekyll build --safe
         env:
           JEKYLL_ENV: production

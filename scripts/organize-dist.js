@@ -137,7 +137,7 @@ if (require.main === module) {
   const result = organize(DIST, apply);
   if (apply) {
     fs.mkdirSync(DIST, { recursive: true });
-    fs.copyFileSync(path.join(__dirname, 'dist-layout.md'), path.join(DIST, 'README.md'));
+    fs.copyFileSync(path.join(__dirname, 'docs', 'dist-layout.md'), path.join(DIST, 'README.md'));
   }
   console.log(`${result.moves.length} moves${apply ? ' applied' : ' planned (use --apply to move files)'}. Unknown artifacts are left in place.`);
 }

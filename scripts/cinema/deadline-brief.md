@@ -3,7 +3,7 @@
 Handoff brief, 2026-10-31. Written for an agent (Codex, Qoder or another)
 taking over this film. Claude will review the result before it is merged.
 Read `CLAUDE.md` first (house rules, cinema section) and
-`scripts/cinema-storytelling-runbook.md`. Work on a branch (for example
+`scripts/docs/cinema-storytelling-runbook.md`. Work on a branch (for example
 `codex/deadline-film`), not on master.
 
 ## The goal, above everything else

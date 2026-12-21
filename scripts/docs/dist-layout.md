@@ -41,4 +41,4 @@ New script defaults put review images in `reviews/`, render work in `cache/`
 and preview builds in `builds/`. Keep custom `--out` and Jekyll `--destination`
 paths under those folders too. Everything under `dist/` remains local,
 gitignored and excluded from the published Jekyll site. This layout is maintained
-in `scripts/dist-layout.md`; the organiser copies it to `dist/README.md`.
+in `scripts/docs/dist-layout.md`; the organiser copies it to `dist/README.md`.

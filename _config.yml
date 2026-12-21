@@ -304,7 +304,9 @@ plugins:
   - jekyll-sitemap
   - jekyll-redirect-from
 
-# Mimic GitHub Pages with --safe
+# Mimic GitHub Pages with --safe. Keep this list identical to plugins
+# above: in safe mode (which GitHub Pages uses) only whitelisted plugins
+# load, so an entry dropped here is a plugin dropped in production.
 whitelist:
   - jekyll-feed
   - jekyll-gist
