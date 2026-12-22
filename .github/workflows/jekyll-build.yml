@@ -27,6 +27,11 @@ jobs:
         run: node --test scripts/test-film-render-targets.js
       - name: Check Liquid syntax compiles
         run: node scripts/check-liquid.js
+      - name: Check narration sources are current
+        run: |
+          npm run check:lab-narration
+          python3 -m pip install --quiet edge-tts pyyaml
+          npm run check:narration
       - name: Test deadline model and search excerpts (offline units)
         run: |
           npm run test:deadline-model
@@ -80,6 +85,13 @@ jobs:
                   failed=1
                 fi
               done
+              if out=$(npm run verify:icons 2>&1); then
+                printf '%s\n' "$out"
+              else
+                printf '%s\n' "$out"
+                echo "::error title=verify:icons failed::$(printf '%s' "$out" | tail -c 1500 | tr '\r\n' '  ' | sed 's/%/%25/g')"
+                failed=1
+              fi
               exit $failed
             fi
             if ! kill -0 "$server_pid" 2>/dev/null; then
