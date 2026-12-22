@@ -89,6 +89,7 @@ change to a layout, an include, the theme, or the content.
 npm run audit:site        # a11y, metadata, mobile, contrast, light panels, broken links
 npm run check:links       # every outbound URL, once
 npm run verify:icons      # do the icons the pages draw survive the font subset
+npm run test:accessibility # axe over key pages; critical/serious violations fail CI
 npm run build:icon-fonts  # re-cut the icon fonts after adding an icon
 npm run build:webfonts    # re-cut the type after a font, weight or text change (site + arch)
 npm run build:page-icons  # re-cut enterprise-ai-architecture.html's own icon subset

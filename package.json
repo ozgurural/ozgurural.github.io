@@ -23,6 +23,7 @@
     "node": ">= 18.0.0"
   },
   "dependencies": {
+    "axe-core": "^4.14.1",
     "fitvids": "^2.1.1",
     "jquery": "^4.1.0",
     "jquery-smooth-scroll": "^2.2.0",
@@ -58,6 +59,7 @@
     "audit:overlap": "node scripts/audit-overlap.js",
     "audit:site": "node scripts/audit-site.js",
     "test:interactions": "node scripts/test-site-interactions.js",
+    "test:accessibility": "node scripts/test-accessibility.js",
     "test:architecture": "node scripts/test-architecture-flow.js",
     "test:home-film-links": "node scripts/test-home-film-links.js",
     "test:cinema-controls": "node scripts/test-cinema-controls.js",
