@@ -37,17 +37,19 @@ jobs:
         run: |
           test -f _site/feed.xml
           test -f _site/sitemap.xml
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # v4 publishes fire-and-forget (measured 9s); cap the job so a hung poll
+    # can never hold the pages concurrency group hostage for long.
+    timeout-minutes: 5
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
