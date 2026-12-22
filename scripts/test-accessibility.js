@@ -81,10 +81,12 @@ const FAILING = new Set(['critical', 'serious', 'moderate']);
     if (errors.length) console.log(`page errors: ${errors.join(' | ')}`);
     console.log(`AXE SUMMARY critical=${totals.critical} serious=${totals.serious} ` +
       `moderate=${totals.moderate} minor=${totals.minor} pageErrors=${errors.length} | ${ruleList}`);
-    // Same summary as a workflow notice, so the counts are readable from the
-    // run's annotations without opening the raw log.
-    console.log(`::notice title=axe summary::critical=${totals.critical} serious=${totals.serious} ` +
-      `moderate=${totals.moderate} minor=${totals.minor} pageErrors=${errors.length} | ${ruleList.slice(0, 1200)}`);
+    // Same summary as a workflow notice (with the failing targets), so the
+    // counts are readable from the run's annotations without the raw log.
+    const noticeText = `critical=${totals.critical} serious=${totals.serious} ` +
+      `moderate=${totals.moderate} minor=${totals.minor} pageErrors=${errors.length} | ${ruleList}` +
+      (detailLines.length ? `\n${detailLines.join('\n')}` : '');
+    console.log(`::notice title=axe summary::${noticeText.slice(0, 4000)}`);
 
     const failed = [...FAILING].some(impact => totals[impact] > 0) || errors.length > 0;
     if (failed) process.exitCode = 1;
