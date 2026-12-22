@@ -25,7 +25,7 @@ SecurePoL then trained one design from each of three watermark families (feature
 
 ## Emerging applications and challenges
 
-Watermarking is moving from academic prototypes to industry as open model sharing proliferates. Decentralized training raises the same question, which our 2023 IEEE Access survey on blockchain-enhanced machine learning examines through mechanisms such as Proof-of-Learning [2]. Provenance controls help product leads sleep at night when releasing APIs, and they give compliance teams concrete evidence that the models feeding real-time dashboards are the ones they vetted.
+Watermarking is moving from academic prototypes to industry as open model sharing proliferates. Decentralized training raises the same question, which our 2023 IEEE Access survey on blockchain-enhanced machine learning examines through mechanisms such as Proof of Learning [2]. Provenance controls help product leads sleep at night when releasing APIs, and they give compliance teams concrete evidence that the models feeding real-time dashboards are the ones they vetted.
 
 Meanwhile, attackers explore watermark removal and collusion strategies, prompting defenses that combine robust statistics with cryptographic attestations [4,5]. The push and pull is healthy: every defensive iteration, such as mixing watermark keys with telemetry-derived sanity checks, sharpens practical guidance for product and policy teams.
 
