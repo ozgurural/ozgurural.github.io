@@ -51,7 +51,8 @@ async function head(url) {
 }
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: 'new', args: ['--hide-scrollbars'] });
+  const browser = await puppeteer.launch({ headless: 'new',
+    args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader', '--hide-scrollbars'] : ['--hide-scrollbars'] });
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
 
