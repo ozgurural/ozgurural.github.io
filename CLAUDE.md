@@ -17,7 +17,7 @@ bundle exec jekyll build                                # build to _site/
 
 First build ~35 s, incremental rebuilds ~15–25 s. **Browse at `http://localhost:4000`, not `127.0.0.1`.**
 
-**Lockfiles are tracked.** `Gemfile.lock` and `package-lock.json` are committed: CI installs Node dependencies with `npm ci`, and setup-ruby's bundler cache keys on `Gemfile.lock`, so regenerate both (`bundle install`, `npm install`) and commit them whenever `Gemfile` or `package.json` changes. `.ruby-version` pins Ruby for CI and Docker; keep the Dockerfile base image on the same version.
+**Lockfiles are tracked.** `Gemfile.lock` and `package-lock.json` are committed: CI installs Node dependencies with `npm ci`, and setup-ruby's bundler cache keys on `Gemfile.lock`, so regenerate both (`bundle install`, `npm install`) and commit them whenever `Gemfile` or `package.json` changes. `.ruby-version` pins Ruby for CI and Docker; keep the Dockerfile base image on the same version. The Gemfile carries Jekyll `~> 4.0` directly (no `github-pages` meta-gem), and production deploys through `.github/workflows/deploy-pages.yml` on the Actions Pages builder with the same `jekyll build --safe` CI gates on; the classic branch builder would keep installing Jekyll 3.10 regardless of the Gemfile.
 
 **Always serve with `_config.dev.yml` layered on.** `_config.yml` sets `url` to the deployed site and the templates emit absolute URLs from it, so without the override a page served from localhost links the *production* CSS and JS: local edits appear to do nothing, and `document.styleSheets` reports the sheet as cross-origin (`cssRules` throws) which is the quickest way to detect it. The dev config only sets `url: http://localhost:4000`.
 
