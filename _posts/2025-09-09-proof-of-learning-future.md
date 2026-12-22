@@ -1,6 +1,6 @@
 ---
 title: "Proof of Learning: Building Trust in Future Machine Learning"
-seo_title: "Proof of Learning: Building Trust"
+seo_title: "Proof-of-Learning: Building Trust"
 date: 2025-09-09
 permalink: /posts/2025/09/proof-of-learning-future/
 categories: technical
@@ -8,7 +8,7 @@ tags:
   - proof-of-learning
   - security
   - machine-learning
-description: "Proof of Learning (PoL) proposes a record of training that others can re-check. Its robustness is contested, which is why my work adds a second, independent check."
+description: "Proof-of-Learning (PoL) proposes a record of training that others can re-check. Its robustness is contested, which is why my work adds a second, independent check."
 
 header:
   og_image: "lab-og/og-pol.png"
