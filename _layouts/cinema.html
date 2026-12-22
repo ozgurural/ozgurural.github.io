@@ -90,8 +90,8 @@
   </script>
 </head>
 <body>
-  <h1 class="cin-sr">{{ page.title }}</h1>
-  <div class="cin-wrap is-paused" id="cin-wrap">
+  <main class="cin-wrap is-paused" id="cin-wrap">
+    <h1 class="cin-sr">{{ page.title }}</h1>
     <div id="cin-stage" role="img" aria-label="{{ page.description | escape }}"></div>
     <nav class="cin-links" aria-label="Sources">
       {% for l in page.links %}<a href="{{ l.url }}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% else %} target="_top"{% endif %}>{{ l.label }}</a>{% endfor %}
@@ -107,7 +107,7 @@
       <button class="cin-btn" type="button" data-act="fullscreen" aria-label="Full screen">&#9974;</button>
       <button class="cin-btn" type="button" data-act="replay" aria-label="Replay">&#8634;</button>
     </div>
-  </div>
+  </main>
   <script>
     // embedded in the very page a link points to, that link goes nowhere
     try {
