@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Accessibility audit (axe-core) over representative pages, rendered.
-// The policy is the exit code: critical and serious violations fail the
-// suite; moderate and minor findings are printed for triage but do not fail
-// it yet. Fixing a rule everywhere is what earns it a place in the failing
-// set, so tightening the policy is a deliberate edit to FAILING below.
+// The policy is the exit code: critical, serious and moderate violations
+// fail the suite; minor findings are printed for triage but do not fail it.
+// Fixing a rule everywhere is what earns it a place in the failing set, so
+// tightening the policy is a deliberate edit to FAILING below.
 //
 //   node scripts/test-accessibility.js   (against the dev server on FILM_BASE)
 const fs = require('node:fs');
@@ -20,7 +20,7 @@ const PAGES = [
   '/posts/2026/12/embedding-model-half-a-passage/',
   '/404.html',
 ];
-const FAILING = new Set(['critical', 'serious']);
+const FAILING = new Set(['critical', 'serious', 'moderate']);
 
 (async () => {
   const axeSource = fs.readFileSync(
@@ -34,6 +34,7 @@ const FAILING = new Set(['critical', 'serious']);
     await page.setViewport({ width: 1280, height: 900 });
 
     const byRule = new Map();
+    const detailLines = [];
     for (const route of PAGES) {
       await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 60000 });
       await page.evaluate(() => document.fonts.ready);
@@ -57,12 +58,16 @@ const FAILING = new Set(['critical', 'serious']);
         agg.nodes += v.nodes;
         byRule.set(key, agg);
         if (FAILING.has(v.impact)) {
-          console.log(`  FAILING ${route} ${v.id} [${v.impact}] x${v.nodes}: ${v.help} (first: ${v.target})`);
+          detailLines.push(`  FAILING ${route} ${v.id} [${v.impact}] x${v.nodes}: ${v.help} (first: ${v.target})`);
         }
       }
       console.log(`AXE ${route}: ${violations.length} rule(s) violated` +
         Object.entries(counts).map(([k, n]) => ` ${k}=${n}`).join(''));
     }
+
+    // Details print as one block right before the summary, so a failing
+    // run's tail (what the CI annotation carries) always includes them.
+    for (const line of detailLines) console.log(line);
 
     const totals = { critical: 0, serious: 0, moderate: 0, minor: 0 };
     for (const [key, agg] of byRule) {
@@ -81,10 +86,9 @@ const FAILING = new Set(['critical', 'serious']);
     console.log(`::notice title=axe summary::critical=${totals.critical} serious=${totals.serious} ` +
       `moderate=${totals.moderate} minor=${totals.minor} pageErrors=${errors.length} | ${ruleList.slice(0, 1200)}`);
 
-    const failed = FAILING.has('critical') && totals.critical > 0 ||
-      FAILING.has('serious') && totals.serious > 0 || errors.length > 0;
+    const failed = [...FAILING].some(impact => totals[impact] > 0) || errors.length > 0;
     if (failed) process.exitCode = 1;
-    else console.log('PASS: no critical or serious accessibility violations');
+    else console.log('PASS: no critical, serious or moderate accessibility violations');
   } finally {
     await browser.close();
   }
