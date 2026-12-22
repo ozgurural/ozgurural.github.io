@@ -50,6 +50,12 @@ jobs:
       - run: bundle exec jekyll build --safe
         env:
           JEKYLL_ENV: production
+      # Plugins only load under --safe through the _config.yml whitelist, so
+      # their output files are the proof the production build really ran them.
+      - name: Assert plugin output exists (feed, sitemap)
+        run: |
+          test -f _site/feed.xml
+          test -f _site/sitemap.xml
       - name: Build local preview for keyboard checks
         run: bundle exec jekyll build --safe --config _config.yml,_config.dev4001.yml --destination dist/builds/ci-site
       - name: Build the Docker image (Dockerfile smoke check)
