@@ -26,8 +26,11 @@
 \usepackage{enumitem}
 \usepackage{parskip}
 \usepackage{mathpazo}
+\usepackage{tgpagella} % Palatino with real Turkish letters: accents stay searchable and can be copied
 \usepackage{textcomp}
 \usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage[hidelinks,pdftitle={Academic CV - Ozgur Ural},pdfauthor={Ozgur Ural}]{hyperref}
@@ -58,7 +61,7 @@
 
 \spacedhrule{0.4em}{0.4em}
 
-Researcher in AI and cyber security, working on \textbf{trustworthy AI for mission-critical systems}: evidence of how a model was trained and who owns it, robustness against attackers, and predictable timing when a model runs inside a real-time loop. Ph.D. in Electrical Engineering and Computer Science, Embry-Riddle Aeronautical University (2025), with a dissertation on the security of machine learning (Proof-of-Learning and model watermarking) and three first-author articles in IEEE Access. More than twelve years of professional experience in industry and research, including production systems in cybersecurity, defense and flight simulation; currently at Avion Full Flight Simulators, leading the company's AI research and development and its enterprise AI strategy.
+Researcher in AI and cyber security, working on \textbf{trustworthy AI for mission-critical systems}: evidence of how a model was trained and who owns it, robustness against attackers, and predictable timing when a model runs inside a real-time loop. Ph.D. in Electrical Engineering and Computer Science, Embry-Riddle Aeronautical University (2025), with a dissertation on the security of machine learning (Proof-of-Learning and model watermarking) and three first-author articles in IEEE Access. More than twelve years of professional experience in industry and research, including production systems in cyber security, defence and flight simulation; currently at Avion Full Flight Simulators, developing flight simulator software and leading the company's AI research and development.
 
 \cvsection{RESEARCH INTERESTS}
 \begin{itemize}
@@ -89,13 +92,13 @@ Researcher in AI and cyber security, working on \textbf{trustworthy AI for missi
   \item English-medium programme; entered among roughly the top 1,000 of more than 1.5 million national candidates.
 \end{itemize}}
 
-\entry{Bachelor of Business Administration}{2012 -- 2018}{Anadolu University, Distance Education (Remote)}{}
+\entry{Bachelor of Business Administration}{2012 -- 2018}{Anadolu University, Eskişehir, Türkiye (distance education)}{}
 
 \cvsection{RESEARCH EXPERIENCE}
 
 \entry{Graduate Research Assistant}{Sep 2021 -- Dec 2024, May 2025 -- Oct 2025}{Embry-Riddle Aeronautical University, Daytona Beach, Florida, USA. Advisor: Dr. Kenji Yoshigoe}{%
 \begin{itemize}
-  \item Research on verifiable, trustworthy machine learning across Proof-of-Learning, model watermarking and adversarial robustness, published as three first-author IEEE Access articles [J1, J2, J3] and the doctoral dissertation [T2].
+  \item Research on verifiable, trustworthy machine learning: Proof-of-Learning, model watermarking, adversarial robustness and blockchain-enhanced machine learning. Three first-author IEEE Access articles [J1, J2, J3] and the doctoral dissertation [T2].
 \end{itemize}}
 
 \entry{M.Sc. Research}{2015 -- 2019}{Middle East Technical University, Ankara, Türkiye. Advisor: Prof. Cengiz Acart\"urk}{%
@@ -112,21 +115,21 @@ Researcher in AI and cyber security, working on \textbf{trustworthy AI for missi
 
 \cvsub{Journal Articles}
 \begin{enumerate}
-  \item[{[J3]}] \textbf{Ural, O.} and Yoshigoe, K. (2025). \href{https://doi.org/10.1109/ACCESS.2025.3642198}{SecurePoL: Integration of Watermarking With Proof-of-Learning to Enhance Security Against Spoofing Attacks}. \textit{IEEE Access}, vol.~13, pp.~213067--213091. DOI:~10.1109/ACCESS.2025.3642198. \quad [\href{https://doi.org/10.1109/ACCESS.2025.3642198}{Paper}] \enspace [\href{https://github.com/ozgurural/SecurePoL-with-Watermarking}{Code}] \enspace [\href{https://ozgurural.github.io/lab/training-fingerprint/}{Lab Film}]
+  \item[{[J3]}] \textbf{Ural, O.} and Yoshigoe, K. (2025). \href{https://doi.org/10.1109/ACCESS.2025.3642198}{SecurePoL: Integration of Watermarking With Proof-of-Learning to Enhance Security Against Spoofing Attacks}. \textit{IEEE Access}, vol.~13, pp.~213067--213091. DOI:~10.1109/ACCESS.2025.3642198. \quad [\href{https://doi.org/10.1109/ACCESS.2025.3642198}{Paper}] \enspace [\href{https://github.com/ozgurural/SecurePoL-with-Watermarking}{Code}]
   \item[{[J2]}] \textbf{Ural, O.} and Yoshigoe, K. (2024). \href{https://doi.org/10.1109/ACCESS.2024.3489776}{Enhancing Security of Proof-of-Learning Against Spoofing Attacks Using Feature-Based Model Watermarking}. \textit{IEEE Access}, vol.~12, pp.~169567--169591. DOI:~10.1109/ACCESS.2024.3489776. \quad [\href{https://doi.org/10.1109/ACCESS.2024.3489776}{Paper}]
-  \item[{[J1]}] \textbf{Ural, O.} and Yoshigoe, K. (2023). \href{https://doi.org/10.1109/ACCESS.2023.3344669}{Survey on Blockchain-Enhanced Machine Learning}. \textit{IEEE Access}, vol.~11, pp.~145331--145362. DOI:~10.1109/ACCESS.2023.3344669. \quad [\href{https://doi.org/10.1109/ACCESS.2023.3344669}{Paper}] \enspace [\href{https://ozgurural.github.io/lab/blockchain-ml/}{Lab Film}]
+  \item[{[J1]}] \textbf{Ural, O.} and Yoshigoe, K. (2023). \href{https://doi.org/10.1109/ACCESS.2023.3344669}{Survey on Blockchain-Enhanced Machine Learning}. \textit{IEEE Access}, vol.~11, pp.~145331--145362. DOI:~10.1109/ACCESS.2023.3344669. \quad [\href{https://doi.org/10.1109/ACCESS.2023.3344669}{Paper}]
 \end{enumerate}
 \noindent{\small Web of Science document type of all three: Article. IEEE Access: 2025 Journal Impact Factor 4.2 (JCR 2026).}
 
 \cvsub{Conference Papers}
 \begin{enumerate}
-  \item[{[C2]}] \textbf{Ural, O.} and Acart\"urk, C. (2021). \href{https://doi.org/10.5220/0010201600660076}{Automatic Detection of Cyber Security Events from Turkish Twitter Stream and Newspaper Data}. In \textit{Proceedings of the 7th International Conference on Information Systems Security and Privacy (ICISSP 2021)}, pp.~66--76. DOI:~10.5220/0010201600660076. \quad [\href{https://doi.org/10.5220/0010201600660076}{Paper}] \enspace [\href{https://ozgurural.github.io/lab/cyber-events/}{Lab Film}]
+  \item[{[C2]}] \textbf{Ural, O.} and Acart\"urk, C. (2021). \href{https://doi.org/10.5220/0010201600660076}{Automatic Detection of Cyber Security Events from Turkish Twitter Stream and Newspaper Data}. In \textit{Proceedings of the 7th International Conference on Information Systems Security and Privacy (ICISSP 2021)}, pp.~66--76. DOI:~10.5220/0010201600660076. \quad [\href{https://doi.org/10.5220/0010201600660076}{Paper}]
   \item[{[C1]}] Yama\c{c}, A. \"O., Do\c{c}i, J., \textbf{Ural, O.}, \"Ozarslan, \"O. F. and Temizer, S. (2014). \href{https://www.researchgate.net/publication/316102288_Clover_Otonom_Kargo_ve_Posta_Dagitimi}{Clover: Otonom Kargo ve Posta Da\u{g}\i{}t\i{}m\i{}} [Clover: Autonomous Cargo and Mail Delivery; in Turkish]. \textit{T\"urkiye Otonom Robotlar Konferans\i{} (TORK 2014)}, METU, Ankara, Türkiye, paper 57. \quad [\href{https://www.researchgate.net/publication/316102288_Clover_Otonom_Kargo_ve_Posta_Dagitimi}{Paper}] \enspace [\href{https://senior.ceng.metu.edu.tr/2014/clover/}{Project}]
 \end{enumerate}
 
 \cvsub{Theses}
 \begin{enumerate}
-  \item[{[T2]}] \textbf{Ural, O.} (2025). \href{https://commons.erau.edu/edt/905/}{Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking}. Doctoral dissertation, Embry-Riddle Aeronautical University. \quad [\href{https://commons.erau.edu/edt/905/}{Dissertation}] \enspace [\href{https://ozgurural.github.io/lab/training-fingerprint/}{Lab Film}]
+  \item[{[T2]}] \textbf{Ural, O.} (2025). \href{https://commons.erau.edu/edt/905/}{Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking}. Doctoral dissertation, Embry-Riddle Aeronautical University. \quad [\href{https://commons.erau.edu/edt/905/}{Dissertation}]
   \item[{[T1]}] \textbf{Ural, O.} (2019). \href{https://open.metu.edu.tr/handle/11511/44173}{Automatic Detection of Cyber Security Events from Turkish Twitter Stream and Turkish Newspaper Data}. Master's thesis, Middle East Technical University. \quad [\href{https://open.metu.edu.tr/handle/11511/44173}{Thesis}]
 \end{enumerate}
 
@@ -135,12 +138,11 @@ Researcher in AI and cyber security, working on \textbf{trustworthy AI for missi
   \item[{[R1]}] \textbf{Ural, O.} and Erdur, E. (2016). \href{https://doi.org/10.13140/RG.2.2.24058.08649}{Secure Proxy on Cloud}. Technical report. DOI:~10.13140/RG.2.2.24058.08649. \quad [\href{https://doi.org/10.13140/RG.2.2.24058.08649}{Report}]
 \end{enumerate}
 
-\noindent Animated explainers of this research and of related concepts: \href{https://ozgurural.github.io/lab/}{ozgurural.github.io/lab}.
-
 \cvsection{PROFESSIONAL SERVICE}
 \begin{itemize}
-  \item \textbf{Program Committee (2026):} NLPAICS 2026, the Second International Conference on Natural Language Processing and Artificial Intelligence for Cyber Security, Alicante.
+  \item \textbf{Programme committee (2026):} NLPAICS 2026, the Second International Conference on Natural Language Processing and Artificial Intelligence for Cyber Security, Alicante.
   \item \textbf{Peer reviewer:} IEEE Access (2024--2025); ACM Transactions on Internet Technology (2026); Arabian Journal for Science and Engineering (2025--2026); Turkish Journal of Electrical Engineering \& Computer Sciences (2025); 2nd International Conference on Emerging Computational Intelligence (ICECI, 2026).
+  \item \textbf{Membership:} ACM Emerging Interest Group on Trustworthy and Responsible Systems (EIGTRUST), since October 2026.
 \end{itemize}
 
 \cvsection{AWARDS}
@@ -153,14 +155,11 @@ Researcher in AI and cyber security, working on \textbf{trustworthy AI for missi
 
 \entry{Senior Software Engineer}{Oct 2023 -- Present}{Avion Full Flight Simulators, Nieuw-Vennep, Netherlands}{%
 \begin{itemize}
-  \item Lead Avion's AI research and development and its enterprise AI strategy: authored the AI adoption roadmap and a three-tier architecture spanning air-gapped on-prem LLMs, a governed cloud-LLM API tier, and edge deployment.
-  \item Won approval for two R\&D projects under WBSO, the Dutch government's R\&D tax-credit programme assessed by the Netherlands Enterprise Agency: sole person responsible for preparing and architecting both, for the Avion Cloud Environment and for autonomous engineering agents with verifiable oversight.
-  \item Single-handedly designed and built Avion Assistant, an engineering-knowledge copilot in use by colleagues as a proof of concept, with hybrid retrieval, every answer cited to its source page, and release checks that roll back a failing build; building the governance service for its agents (approvals bound to the reviewed state, an outbound data boundary, a tamper-evident audit chain).
-  \item Designed the strategy's proposed AI workflows, each keeping a person accountable for the outcome; built the strategy portal end to end.
-  \item Principal developer of the Avion Cloud Environment (about 70\% of commits since 2024), a platform to configure, monitor and diagnose simulator bus systems (SvelteKit, TypeScript, Python, gRPC, Redis, PostgreSQL; Scala data senders).
-  \item Built the Avion Debriefing System, which records a full-flight-simulator training session (displays, cockpit camera, instructor station, audio) and then packages, encrypts and transfers it (C\#/.NET 8, PowerShell, MSI installer); installed and verified on a simulator, with user and acceptance-test manuals.
-  \item Built NavDB Sync, version control for simulator navigation databases: operators keep their custom data through 28-day AIRAC updates, and merges run on the server so a conflict never reaches a simulator (Python, GitLab CI/CD).
-  \item Developed real-time simulator software in C, C++ and Scala, including a low-latency telemetry pipeline with batching and bounded-queue backpressure.
+  \item Develop real-time software for full flight simulators in C, C++ and Scala, including a low-latency telemetry pipeline with batching and bounded-queue backpressure.
+  \item Principal developer of the Avion Cloud Environment, a platform to configure, monitor and diagnose simulator bus systems (SvelteKit, TypeScript, Python, gRPC, Redis, PostgreSQL).
+  \item Built the Avion Debriefing System, which records a simulator training session (displays, cockpit camera, instructor station, audio) and then packages, encrypts and transfers it, and NavDB Sync, version control for simulator navigation databases.
+  \item Lead the company's AI research and development: authored its three-tier architecture (air-gapped on-prem LLMs, a governed cloud tier, edge deployment) and built Avion Assistant, an engineering-knowledge assistant in use by colleagues as a proof of concept, in which every answer is cited to its source page.
+  \item Building the governance service for the assistant's agents: approvals bound to the reviewed state, an outbound data boundary and a tamper-evident audit chain.
 \end{itemize}}
 
 \entry{Software Team Lead}{Dec 2020 -- Jul 2021}{Havelsan, Ankara, Türkiye}{%
@@ -182,9 +181,12 @@ Researcher in AI and cyber security, working on \textbf{trustworthy AI for missi
 \begin{itemize}
   \item \textbf{AI and LLM systems:} RAG (embeddings, hybrid retrieval, cross-encoder reranking, Qdrant), LLM evaluation, AI agents and agent governance, air-gapped on-prem model deployment
   \item \textbf{Machine learning:} PyTorch, TensorFlow, scikit-learn, federated learning; trustworthy ML: model watermarking, \mbox{Proof-of-Learning}, adversarial robustness, model provenance
-  \item \textbf{Languages:} Python, C++, C, C\#, TypeScript, JavaScript, Go, Java, Scala
+  \item \textbf{Programming languages:} Python, C++, C, C\#, TypeScript, JavaScript, Go, Java, Scala
   \item \textbf{Systems and data:} distributed and real-time systems, multithreading, async I/O, low-latency, backpressure, Linux, networking, Boost, Qt/QML; gRPC, Protobuf, FastAPI, Redis, PostgreSQL, REST
   \item \textbf{Web and DevOps:} SvelteKit, HTML, CSS, Tailwind; Docker, GitLab CI/CD, Jenkins, Git
 \end{itemize}
+
+\cvsection{LANGUAGES}
+\noindent Turkish (native), English (fluent).
 
 \end{document}
