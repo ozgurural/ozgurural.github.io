@@ -46,7 +46,7 @@ redirect_from:
   </p>
   <p class="ep-hero__status">
     <span class="ep-status-dot" aria-hidden="true"></span>
-    <span>Leiden, Netherlands. Interested in research scientist roles in ML and AI, and open to research collaboration, advisory and speaking.</span>
+    <span>Leiden, Netherlands. Open to research collaboration, advisory and speaking.</span>
   </p>
   <div class="ep-hero__cta">
     <a href="#research-agenda"><i class="fas fa-book-open" aria-hidden="true"></i> Research agenda</a>
@@ -171,7 +171,7 @@ redirect_from:
 
 <section class="ep-close" aria-labelledby="get-in-touch">
   <h2 id="get-in-touch">Get in touch</h2>
-  <p>About a research scientist role in ML and AI, a research collaboration, advisory work or a talk. Email reaches me directly.</p>
+  <p>About a research collaboration, advisory work or a talk. Email reaches me directly.</p>
   <div class="ep-hero__cta">
     <a href="mailto:drozgurural@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
     <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
