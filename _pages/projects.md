@@ -51,7 +51,7 @@ description: "Research code, industry systems and applied AI work by Dr. Ozgur U
   <li>
     <div class="meta">2026 · Avion · WBSO R&amp;D</div>
     <h3 class="title"><a href="/projects/avion-assistant/#governed-autonomy-for-engineering-agents">Governed autonomy for engineering agents</a></h3>
-    <p class="desc">The R&amp;D project I prepared, architected and got approved under WBSO, the Dutch government's R&amp;D tax-credit programme: a governance service under engineering agents that decides whether a proposed action may run, binds each approval to the state the reviewer saw, and controls what may leave the company. Its outbound boundary enforces the assistant's model calls on a lab deployment; the rest runs on synthetic data, with no accuracy claimed yet.</p>
+    <p class="desc">The R&amp;D project I prepared, architected and got approved under WBSO, the Dutch government's R&amp;D tax-credit programme: a governance service under engineering agents that decides whether a proposed action may run, binds each approval to the state the reviewer saw, and controls what may leave the company. Its outbound boundary enforces the assistant's model calls on a lab deployment, though a call still goes ahead, logged, if the boundary cannot be reached; the rest runs on synthetic data, with no accuracy claimed yet.</p>
   </li>
   <li>
     <div class="meta">2023– · Avion · Real-time systems</div>

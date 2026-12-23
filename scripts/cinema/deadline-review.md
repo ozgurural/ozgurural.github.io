@@ -69,4 +69,4 @@ the authored illustration, not validation of physical safety or a timing proof.
 No full MP4 export is part of this handoff. No existing 16:9 MP4 was found,
 so phone readability is reviewed from scaled 16:9 stills and sampled playback,
 not claimed as verification of a new 9:16 delivery file. Audience retention,
-engagement and hiring responses remain unmeasured.
+engagement and responses remain unmeasured.

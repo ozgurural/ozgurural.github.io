@@ -9,8 +9,8 @@ Read `CLAUDE.md` first (house rules, cinema section) and
 ## The goal, above everything else
 
 The owner's goal, in his words (2026-10-31): the version that makes people
-watch it through and earns the most LinkedIn engagement; hiring managers and
-research leads at AI labs should think "wow" and message him. Everything else
+watch it through and earns the most LinkedIn engagement; research leads
+should think "wow" and message him. Everything else
 in this brief serves that goal, and **anything may change for it**: the
 concept, the story, the metaphor, the scenes, the length, the narration, the
 title, the visual language. Earlier cuts and the suggestions below are not
@@ -33,7 +33,7 @@ What tends to work for that audience, as a starting point, not a rule:
   rejected 60 to 100 seconds as too short); it must hold attention throughout.
 - **An ending that invites a reply**: the open problem, stated so that an
   expert wants to comment.
-- There is no guarantee of likes; judge it by whether a busy hiring manager
+- There is no guarantee of likes; judge it by whether a busy research lead
   would watch to the end and remember the author.
 
 ## What the film must achieve

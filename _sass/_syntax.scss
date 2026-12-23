@@ -2,7 +2,8 @@
    three of its colours land under 4.5:1 on the dark code block: name tokens at
    3.16, errors and types at 3.68, and the orange keyword group at 3.69. Each is
    lifted along its own hue until it passes, so the theme reads the same and the
-   code is legible. Measured against the block background #131c2f. */
+   code is legible. Measured against the block background #131c2f, with room to
+   spare: at 4.52 the page's own fade-in dipped text under 4.5 and axe failed. */
 /* ==========================================================================
    Syntax highlighting
    ========================================================================== */
@@ -65,77 +66,77 @@ div.highlighter-rouge, figure.highlight {
 
    SOLARIZED HEX      ROLE
    --------- -------- ------------------------------------------
-   base01    #6d8891  body text / default code / primary content
+   base01    #8299a1  body text / default code / primary content
    base1     #93a1a1  comments / secondary content
    base3     #fdf6e3  background
-   orange    #e55418  constants
-   red       #f83835  regex, special keywords
+   orange    #ec7340  constants
+   red       #fa5f5d  regex, special keywords
    blue      #22b3eb  reserved keywords
    cyan      #2aa198  strings, numbers
    green     #859900  operators, other keywords
    ========================================================================== */
 
 .highlight .c { color: #93a1a1 } /* Comment */
-.highlight .err { color: #6d8891 } /* Error */
-.highlight .g { color: #6d8891 } /* Generic */
+.highlight .err { color: #8299a1 } /* Error */
+.highlight .g { color: #8299a1 } /* Generic */
 .highlight .k { color: #859900 } /* Keyword */
-.highlight .l { color: #6d8891 } /* Literal */
-.highlight .n { color: #6d8891 } /* Name */
+.highlight .l { color: #8299a1 } /* Literal */
+.highlight .n { color: #8299a1 } /* Name */
 .highlight .o { color: #859900 } /* Operator */
-.highlight .x { color: #e55418 } /* Other */
-.highlight .p { color: #6d8891 } /* Punctuation */
+.highlight .x { color: #ec7340 } /* Other */
+.highlight .p { color: #8299a1 } /* Punctuation */
 .highlight .cm { color: #93a1a1 } /* Comment.Multiline */
 .highlight .cp { color: #859900 } /* Comment.Preproc */
 .highlight .c1 { color: #93a1a1 } /* Comment.Single */
 .highlight .cs { color: #859900 } /* Comment.Special */
 .highlight .gd { color: #2aa198 } /* Generic.Deleted */
-.highlight .ge { color: #6d8891; font-style: italic } /* Generic.Emph */
-.highlight .gr { color: #f83835 } /* Generic.Error */
-.highlight .gh { color: #e55418 } /* Generic.Heading */
+.highlight .ge { color: #8299a1; font-style: italic } /* Generic.Emph */
+.highlight .gr { color: #fa5f5d } /* Generic.Error */
+.highlight .gh { color: #ec7340 } /* Generic.Heading */
 .highlight .gi { color: #859900 } /* Generic.Inserted */
-.highlight .go { color: #6d8891 } /* Generic.Output */
-.highlight .gp { color: #6d8891 } /* Generic.Prompt */
-.highlight .gs { color: #6d8891; font-weight: bold } /* Generic.Strong */
-.highlight .gu { color: #e55418 } /* Generic.Subheading */
-.highlight .gt { color: #6d8891 } /* Generic.Traceback */
-.highlight .kc { color: #e55418 } /* Keyword.Constant */
+.highlight .go { color: #8299a1 } /* Generic.Output */
+.highlight .gp { color: #8299a1 } /* Generic.Prompt */
+.highlight .gs { color: #8299a1; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #ec7340 } /* Generic.Subheading */
+.highlight .gt { color: #8299a1 } /* Generic.Traceback */
+.highlight .kc { color: #ec7340 } /* Keyword.Constant */
 .highlight .kd { color: #22b3eb } /* Keyword.Declaration */
 .highlight .kn { color: #859900 } /* Keyword.Namespace */
 .highlight .kp { color: #859900 } /* Keyword.Pseudo */
 .highlight .kr { color: #22b3eb } /* Keyword.Reserved */
-.highlight .kt { color: #f83835 } /* Keyword.Type */
-.highlight .ld { color: #6d8891 } /* Literal.Date */
+.highlight .kt { color: #fa5f5d } /* Keyword.Type */
+.highlight .ld { color: #8299a1 } /* Literal.Date */
 .highlight .m { color: #2aa198 } /* Literal.Number */
 .highlight .s { color: #2aa198 } /* Literal.String */
-.highlight .na { color: #6d8891 } /* Name.Attribute */
+.highlight .na { color: #8299a1 } /* Name.Attribute */
 .highlight .nb { color: #B58900 } /* Name.Builtin */
 .highlight .nc { color: #22b3eb } /* Name.Class */
-.highlight .no { color: #e55418 } /* Name.Constant */
+.highlight .no { color: #ec7340 } /* Name.Constant */
 .highlight .nd { color: #22b3eb } /* Name.Decorator */
-.highlight .ni { color: #e55418 } /* Name.Entity */
-.highlight .ne { color: #e55418 } /* Name.Exception */
+.highlight .ni { color: #ec7340 } /* Name.Entity */
+.highlight .ne { color: #ec7340 } /* Name.Exception */
 .highlight .nf { color: #22b3eb } /* Name.Function */
-.highlight .nl { color: #6d8891 } /* Name.Label */
-.highlight .nn { color: #6d8891 } /* Name.Namespace */
-.highlight .nx { color: #6d8891 } /* Name.Other */
-.highlight .py { color: #6d8891 } /* Name.Property */
+.highlight .nl { color: #8299a1 } /* Name.Label */
+.highlight .nn { color: #8299a1 } /* Name.Namespace */
+.highlight .nx { color: #8299a1 } /* Name.Other */
+.highlight .py { color: #8299a1 } /* Name.Property */
 .highlight .nt { color: #22b3eb } /* Name.Tag */
 .highlight .nv { color: #22b3eb } /* Name.Variable */
 .highlight .ow { color: #859900 } /* Operator.Word */
-.highlight .w { color: #6d8891 } /* Text.Whitespace */
+.highlight .w { color: #8299a1 } /* Text.Whitespace */
 .highlight .mf { color: #2aa198 } /* Literal.Number.Float */
 .highlight .mh { color: #2aa198 } /* Literal.Number.Hex */
 .highlight .mi { color: #2aa198 } /* Literal.Number.Integer */
 .highlight .mo { color: #2aa198 } /* Literal.Number.Oct */
 .highlight .sb { color: #93a1a1 } /* Literal.String.Backtick */
 .highlight .sc { color: #2aa198 } /* Literal.String.Char */
-.highlight .sd { color: #6d8891 } /* Literal.String.Doc */
+.highlight .sd { color: #8299a1 } /* Literal.String.Doc */
 .highlight .s2 { color: #2aa198 } /* Literal.String.Double */
-.highlight .se { color: #e55418 } /* Literal.String.Escape */
-.highlight .sh { color: #6d8891 } /* Literal.String.Heredoc */
+.highlight .se { color: #ec7340 } /* Literal.String.Escape */
+.highlight .sh { color: #8299a1 } /* Literal.String.Heredoc */
 .highlight .si { color: #2aa198 } /* Literal.String.Interpol */
 .highlight .sx { color: #2aa198 } /* Literal.String.Other */
-.highlight .sr { color: #f83835 } /* Literal.String.Regex */
+.highlight .sr { color: #fa5f5d } /* Literal.String.Regex */
 .highlight .s1 { color: #2aa198 } /* Literal.String.Single */
 .highlight .ss { color: #2aa198 } /* Literal.String.Symbol */
 .highlight .bp { color: #22b3eb } /* Name.Builtin.Pseudo */

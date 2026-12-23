@@ -25,6 +25,9 @@ scripts/__pycache__/
 # Ignore Claude Code session artifacts
 .claude/
 
+# Private working notes: this repository is public
+CLAUDE.local.md
+
 # Ignore files created by MacOS
 .DS_Store
 

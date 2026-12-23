@@ -183,6 +183,7 @@ exclude:
   - dist # Local video exports, contact sheets, and isolated preview builds.
   - CLAUDE.md # Internal examples contain Liquid, not public page content.
   - AGENTS.md
+  - CLAUDE.local.md # Private notes, never committed.
   - scripts
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -199,6 +200,8 @@ exclude:
   - config
   - cv
   - Dockerfile
+  - docker-compose.yaml
+  - requirements.txt
   - Gemfile
   - Gruntfile.js
   - gulpfile.js

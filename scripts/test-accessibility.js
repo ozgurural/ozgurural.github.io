@@ -38,6 +38,14 @@ const FAILING = new Set(['critical', 'serious', 'moderate']);
     for (const route of PAGES) {
       await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 60000 });
       await page.evaluate(() => document.fonts.ready);
+      // The page fades in, and axe reads a half-faded colour as low contrast.
+      // Wait for the finite animations; the looping ones never finish.
+      await page.evaluate(() => Promise.race([
+        Promise.allSettled(document.getAnimations()
+          .filter(a => a.effect && Number.isFinite(a.effect.getComputedTiming().endTime))
+          .map(a => a.finished)),
+        new Promise(resolve => setTimeout(resolve, 3000)),
+      ]).then(() => true));
       await page.addScriptTag({ content: axeSource });
       const violations = await page.evaluate(async () => {
         const results = await window.axe.run(document, { resultTypes: ['violations'] });

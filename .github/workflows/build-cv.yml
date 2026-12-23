@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to start the Pages deploy after the PDF commit
 
 # Serialize CV builds so two overlapping runs never race on the PDF
 # auto-commit push (the earlier cause of a spurious build failure). A newer
@@ -38,13 +39,36 @@ jobs:
             resume.tex
             academic_cv.tex
 
+      # The owner's limits: two pages for the resume, three for the academic CV.
+      - name: Check page counts
+        run: |
+          check() {
+            pages=$(grep -aoE 'Output written on [^(]*\([0-9]+ page' "cv/$1.log" | tail -1 | grep -oE '[0-9]+ page' | grep -oE '[0-9]+' || true)
+            echo "$1: ${pages:-unknown} page(s), limit $2"
+            if [ -z "$pages" ] || [ "$pages" -gt "$2" ]; then
+              echo "::error title=$1 page count::${pages:-unknown} pages, limit $2"
+              return 1
+            fi
+          }
+          check resume 2
+          check academic_cv 3
+
       - name: Publish PDF to site root
         run: |
           mv cv/resume.pdf Ozgur_Ural_PhD_Resume.pdf
           mv cv/academic_cv.pdf Ozgur_Ural_Academic_CV.pdf
 
       - name: Commit rebuilt PDF
+        id: commit
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: 'chore(cv): rebuild CV PDFs [skip ci]'
           file_pattern: Ozgur_Ural_PhD_Resume.pdf Ozgur_Ural_Academic_CV.pdf
+
+      # A commit pushed with the workflow token starts no other workflow, so
+      # without this the site keeps serving the previous PDFs.
+      - name: Deploy the site with the new PDFs
+        if: steps.commit.outputs.changes_detected == 'true' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref master

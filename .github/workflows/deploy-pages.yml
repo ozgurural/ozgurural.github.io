@@ -6,13 +6,29 @@ name: Deploy site to Pages
 # keep installing the retired github-pages gem (Jekyll 3.10) no matter what
 # the Gemfile says.
 
+#
+# Only tested commits go live. It runs when "Jekyll Build Check" passes on
+# master, and always publishes the newest commit that passed, with the current
+# CV PDFs laid over it: build-cv.yml commits those with [skip ci], so they never
+# get a test run of their own. To publish master as it is, for instance when a
+# dead link on someone else's site is all that fails, start it by hand with
+# "untested" ticked.
+
 on:
-  push:
+  workflow_run:
+    workflows: ["Jekyll Build Check"]
+    types: [completed]
     branches: [master]
   workflow_dispatch:
+    inputs:
+      untested:
+        description: Publish master as it is, even if its checks have not passed
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -22,10 +38,39 @@ concurrency:
 
 jobs:
   build:
+    # event == push: a pull request from a fork's own master also matches the
+    # branch filter above, and must never reach the site.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Choose the commit to publish
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNTESTED: ${{ inputs.untested }}
+        run: |
+          if [ "$UNTESTED" = "true" ]; then
+            sha="$GITHUB_SHA"
+          else
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/jekyll-build.yml/runs?branch=master&event=push&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          fi
+          if [ -z "$sha" ]; then
+            echo "::error title=Nothing to publish::no commit on master has passed Jekyll Build Check"
+            exit 1
+          fi
+          echo "Publishing $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.pick.outputs.sha }}
+      - name: Use the current CV PDFs
+        run: |
+          git fetch --depth=1 origin master
+          git checkout FETCH_HEAD -- Ozgur_Ural_PhD_Resume.pdf Ozgur_Ural_Academic_CV.pdf
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
