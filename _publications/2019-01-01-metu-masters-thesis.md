@@ -7,7 +7,7 @@ permalink: /publication/2019-metu-masters-thesis
 excerpt: "Master's thesis introducing NLP methods for detecting cyber-security events in Turkish social media and news streams, advised by Prof. Cengiz Acartürk and the basis of the later ICISSP 2021 paper."
 date: 2019-01-01
 venue: "Master's Thesis"
-paperurl: "https://open.metu.edu.tr/handle/11511/43747"
+paperurl: "https://open.metu.edu.tr/handle/11511/44173"
 citation: "Ural, O. (2019). Automatic Detection of Cyber Security Events from Turkish Twitter Stream and Turkish Newspaper Data. Master's Thesis, Middle East Technical University, Ankara, Turkey."
 bibkey: "ural2019mastersthesis"
 pub_type: "thesis"
@@ -29,4 +29,4 @@ Security incidents are discussed publicly before they are announced officially, 
 
 Turkish is agglutinative, so a single stem produces a combinatorial family of surface forms that a bag-of-words model reads as unrelated tokens. The thesis addresses this before the classifier rather than inside it, by normalising forms back onto their stems so the statistical evidence concentrates instead of scattering. This is the finding that carried into the published paper.
 
-The full text is available in [METU's open archive](https://open.metu.edu.tr/handle/11511/43747), and there is an [animated explainer](/lab/cyber-events/) of the approach in the Research Lab.
+The full text is available in [METU's open archive](https://open.metu.edu.tr/handle/11511/44173), and there is an [animated explainer](/lab/cyber-events/) of the approach in the Research Lab.
