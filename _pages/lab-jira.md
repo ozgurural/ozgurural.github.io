@@ -24,6 +24,7 @@ header:
     <span><i style="background:#83C167"></i> developer effort</span>
     <span><i style="background:#9A72AC"></i> oracle resolution</span>
   </p>
+  {% include film-transcript.html film="universal-jira" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">When AI agents both propose work and are paid for finishing it, how do you tell useful work from reward hunting? This note sketches one proposal: replace the ticket with a market on whether a task will be done, keep a price on both sides with an automated market maker, and let an oracle settle it afterwards. The weak point is the settlement, and that is the open question.</p>

@@ -19,6 +19,7 @@ header:
       <iframe src="{{ '/films/level-d/' | relative_url }}?autoplay=0" title="Inside a Level D flight simulator: a narrated film by Dr. Ozgur Ural" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="level-d" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">In Europe and the US, an experienced pilot can learn a new airliner entirely in a simulator, then land the real one for the first time on a regular airline flight. The film shows how a Level D simulator earns that trust, and what AI would have to live up to inside one. The engineering behind it follows, with every source.</p>

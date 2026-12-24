@@ -315,6 +315,7 @@ SCSS in `_sass/` is organized around a design-system token layer (CSS custom pro
 - A page's `eyebrow:` front matter prints above its title as a way back to the section. A post carries one meta line and ends on two related notes instead of a pager.
 - Every page has a share image of its own in `images/og/`, drawn by `npm run build:og`; `og-default.png` is gone.
 - A publication without a film shows a drawing of its idea (`picture:` in the front matter). "Sole author" is not written.
+- Every film has its words under it as folded text (`_includes/film-transcript.html`). `npm run build:transcripts` writes them from the scripts the voice reads, and `check:lab-narration` fails when they differ, so run it after changing a line.
 - Lab pages put the film first, then the idea in words; the maths, KaTeX and the old film's script load only when that section is opened (`_includes/lab-math.html`).
 - Google Analytics loads after the page's `load` event, and nothing else on the site asks another host for anything; /terms/ says so.
 - The diagram on /projects/avion-assistant/ has a second, tall drawing for phones (`avion-assistant-tall.svg`): change both.

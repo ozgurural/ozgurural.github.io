@@ -21,6 +21,7 @@ header:
     <span><i style="background:#83c167"></i> cryptographic proof (zkSNARK)</span>
     <span><i style="background:#fc6255"></i> optimistic challenge / slash</span>
   </p>
+  {% include film-transcript.html film="oracles" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">An AI says a crop is damaged. Should a smart contract release the payment? Two existing mechanisms answer different questions: a <strong>zero-knowledge proof (zkML)</strong> shows the model was computed correctly, and an <strong>optimistic challenge window</strong> lets anyone dispute a claim before it settles. Neither shows that the answer is right. My open question is what a contract can accept about a model's output when correct computation is not a correct answer.</p>

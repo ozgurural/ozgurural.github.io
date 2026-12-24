@@ -16,6 +16,7 @@ header:
       <iframe src="{{ '/films/model-heist/' | relative_url }}?autoplay=0" title="Could this AI be a copy? A film about model security and statistical evidence" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="model-heist" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">Your AI model leaks, and its weights are changed. Could you still recognise a copy? This film uses a statistical teaching model to show how a faint signed pattern accumulates, how a threshold controls chance matches, and how noise aligned with that pattern can invalidate the original calibration. The test assumes access to weights, a clean reference and a secret key.</p>

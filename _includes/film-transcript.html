@@ -1,0 +1,12 @@
+{%- comment -%}
+  The words of the film above it, folded away. Written by
+  scripts/build-transcripts.js from the script the voice reads.
+{%- endcomment -%}
+{% assign paragraphs = site.data.transcripts[include.film] %}
+{% if paragraphs %}
+<details class="lab-reveal lab-transcript">
+  <summary>Read what the film says</summary>
+  {% for p in paragraphs %}<p>{{ p | escape }}</p>
+  {% endfor %}
+</details>
+{% endif %}

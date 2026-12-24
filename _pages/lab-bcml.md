@@ -16,6 +16,7 @@ header:
       <iframe src="{{ '/films/blockchain-ml/' | relative_url }}?autoplay=0" title="Who improved the AI? A film about collaborative learning" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="blockchain-ml" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">Five organisations train one AI model. Who improved it, and who should get paid? This film follows the questions behind collaborative learning: how to evaluate an update, what a training record can establish, how contribution rewards work, and why local data still needs privacy protection. A blockchain is one mechanism in the story, with its limits made explicit.</p>

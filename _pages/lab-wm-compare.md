@@ -17,6 +17,7 @@ header:
       <iframe src="{{ '/films/watermark/' | relative_url }}?autoplay=0" title="Signing an AI model: a narrated film on model watermarking" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="watermark" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">A stolen model runs inside someone else&rsquo;s product. How does its owner show it is theirs? This film compares three kinds of <strong>model watermark</strong>, where the signature is trained into the model itself: <strong>black-box</strong> (answers to a set of secret inputs), <strong>white-box</strong> (a sparse pattern in the weights), and <strong>architecture-level</strong> (a non-intrusive auxiliary head). It ends on the weakness they share, and on tying the mark to the training record. A companion to <a href="/lab/model-heist/"><em>Could this AI be a copy?</em></a></p>

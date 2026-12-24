@@ -16,6 +16,7 @@ header:
       <iframe src="{{ '/films/gradient-descent/' | relative_url }}?autoplay=0" title="A walk downhill: a narrated film on how a machine learns" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="gradient-descent" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">Most modern neural networks (language models, diffusion systems, the autocomplete on your phone) are trained with gradient-based optimisation over a high-dimensional <strong>loss landscape</strong>. This animation builds that picture from the gradient up: the <em>learning-rate cliff</em>, the conditional <em>momentum speedup</em>, and the saddle-point geometry that can slow an optimiser in many dimensions.</p>

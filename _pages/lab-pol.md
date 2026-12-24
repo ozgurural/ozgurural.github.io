@@ -18,6 +18,7 @@ header:
       <iframe src="{{ '/films/securepol/' | relative_url }}?autoplay=0" title="SecurePoL: a narrated film by Dr. Ozgur Ural on proving how an AI model was trained" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="securepol" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">Someone copies your AI model and says they trained it. <strong>Proof-of-Learning</strong> keeps a record of training that others can re-check, but a determined forger can fabricate a plausible record. <strong>SecurePoL</strong>, my work with Dr. Kenji Yoshigoe, checks the training record and a watermark embedded during training together, so a forged training claim has to pass both. The film tells the idea in two minutes; the mechanism, the measurements and the limits follow.</p>

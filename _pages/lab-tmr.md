@@ -16,6 +16,7 @@ header:
       <iframe src="{{ '/films/redundancy/' | relative_url }}?autoplay=0" title="A backup that shares your mistake: a narrated film on redundancy and Ariane 5" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="redundancy" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">Run three flight computers and a majority voter, and one faulty channel gets outvoted. Done right, redundancy turns the failure rate from q into <strong>q<sup>m+1</sup></strong>, superlinear safety. But "three computers" is only "three independent failure paths" if they fail <em>differently</em>. The film shows the idea and the page below gives the mathematics: the binomial-tail gain, and how a shared cause installs a <strong>floor ρq</strong> no amount of redundancy can beat. Ariane 5 in 1996 is the historical example of a shared fault making redundancy useless.</p>

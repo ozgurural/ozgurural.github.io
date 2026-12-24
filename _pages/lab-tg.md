@@ -21,6 +21,7 @@ header:
     <span><i style="background:#83C167"></i> your payment</span>
     <span><i style="background:#fbbf24"></i> key equation</span>
   </p>
+  {% include film-transcript.html film="block-race" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">Bitcoin offers probabilistic finality without a trusted central party. Miners race to extend valid chains; nodes follow the chain with the most accumulated proof of work. To reverse a payment, an attacker must catch and overtake the honest chain, and the modelled success probability decays <strong>exponentially</strong> in the number of confirmations while the attacker controls less than half the hash power. This animation derives that probability from the ground up: the gambler's ruin, Satoshi's Poisson head-start, and the punchline that "<em>6 confirmations</em>" hides an assumption about <em>who you're racing</em>.</p>

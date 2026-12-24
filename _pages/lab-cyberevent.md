@@ -17,6 +17,7 @@ header:
       <iframe src="{{ '/films/cyber-events/' | relative_url }}?autoplay=0" title="Hearing an attack in the noise: a narrated film on detecting cyber security events in Turkish" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
+  {% include film-transcript.html film="cyber-events" %}
 
   <div class="lab-lvd">
   <p class="lab-card__lead">A service becomes unreachable. Local users start posting about it, and a news report adds context. Which reports should a security analyst investigate? This workflow turns a stream of Turkish posts and news into <strong>a queue of possible incidents, with source reports to check</strong>.</p>
