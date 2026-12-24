@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: general remarks; the work itself is on /projects/.
+published: false
 title: "Mission-Control Engineering and Autonomous Systems"
 date: 2025-09-09
 permalink: /posts/2025/09/autonomous-drones-future/
@@ -10,9 +12,6 @@ tags:
   - ai
   - edge-ai
 description: "Lessons and research questions from mission-control software work, with clear boundaries between engineering experience and future autonomy research."
-
-header:
-  og_image: "lab-og/og-mission-control.png"
 ---
 
 From May 2019 to December 2020, I worked as an Expert Software Engineer at STM Defence Technologies on mission-control and ground-control systems for Kargu and Togan. My work included C++ components using Boost and Qt under real-time constraints.

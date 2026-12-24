@@ -9,6 +9,8 @@ tags:
   - retrieval
   - evaluation
 description: "Semantic search in my RAG assistant looked fine and had only ever seen the opening of each passage. How I found it, what I changed, and a check you can run."
+header:
+  og_image: "og/half-a-passage.jpg"
 ---
 
 I built a retrieval-augmented assistant at Avion that answers engineers' questions from the company's own documents. In its first days the search looked fine: plausible pages came back and nothing raised an error. Then I asked a question I should have asked first: how much of each passage does the embedding model actually read?

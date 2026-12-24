@@ -12,8 +12,6 @@ tags:
   - ai
   - Generative Models
   - Music
-header:
-  og_image: "lab-og/og-gd.png"
 ---
 
 I experimented with AI music generation by providing structural prompts and listening to the result. The unedited track below is a sample from that experiment.

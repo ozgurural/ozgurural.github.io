@@ -3,85 +3,38 @@ categories: technical
 permalink: /blog/pyqt5_image_measurer
 redirect_from:
   - /blog/pyqt5_image_measurer/
-title: "Image Measurement with PyQt5: A Cardiology Aid"
+title: "Measuring an EKG from its image"
+seo_title: "Measuring an EKG from its image"
 date: 2023-07-17
-description: "A clinician-calibrated EKG image measurement tool, and how its verified measurements can support human-in-the-loop clinical computer vision."
+description: "A small desktop tool that lets a cardiologist measure distances on the image of an EKG report, after calibrating it once against the paper's own grid."
 tags:
-  - clinical-ai
-  - human-in-the-loop
+  - tools
   - computer-vision
-
+header:
+  og_image: "og/ekg-measurement.jpg"
 ---
 
-In this post I walk through building an image measurement tool using PyQt5, a set of Python bindings for the Qt libraries. This tool, tailored for cardiology doctors analyzing EKG (Electrocardiogram) reports, lets users load an image, select two points on the image, and calculate the distance between them.
+An EKG report often reaches a doctor as an image: a scan or a photo of the paper. The paper has a grid, so the eye can estimate an interval, but the image has no scale, and a ruler on a screen measures the wrong thing.
 
-This application, named "Image Measurer," was developed for Dr. Görkem Şefik Fatihoğlu, aiding in his analysis of EKG reports.
+I wrote this tool for Dr. Görkem Şefik Fatihoğlu, a cardiologist, for that one job.
 
-## Project Overview
+## How it works
 
-Our tool enables users to measure distances within an image relative to a real-world scale. For instance, users can load an EKG report, select two points on the image, and stipulate that the distance represents, say, 0.04 seconds or 1 millivolt in real-world terms.
+1. Open the image and click two points whose distance is known, for example one large square of the grid.
+2. Type what that distance is worth in reality, such as 0.2 seconds.
+3. From then on, every two clicks draw a line and print the real distance beside it. The measured image can be saved.
 
-## AI Direction: Clinician-Verified Measurement
-
-The released utility is deliberately manual and is not a diagnostic AI system. Its AI value is the data and evaluation boundary. Calibrated intervals and landmarks confirmed by a cardiologist can become verified labels for an EKG-image model, while the same deterministic measurement logic provides a baseline for checking the model's suggestions.
-
-A responsible extension would propose candidate landmarks or intervals, display confidence, and require the clinician to confirm or correct each suggestion before saving it. Those corrections would form an auditable feedback dataset. The model would accelerate measurement; the clinician would retain diagnostic authority.
-
-## Code Overview
-
-The script is built on PyQt5, and a few parts of it are worth breaking down.
+The arithmetic is one ratio. The reference gives a value per pixel, and every later distance is multiplied by it:
 
 ```python
-class ImageWithMouseControl(QGraphicsView):
-    ...
+distance = np.hypot(point1.x() - point2.x(), point1.y() - point2.y())
+real_distance = round(distance / self.reference * self.real_world_distance, 4)
 ```
 
-This custom QGraphicsView class allows us to manage and manipulate graphical items. We extend this PyQt5 widget with additional functionalities like drawing points, lines, and managing mouse events.
+There is one scale at a time. Time runs across the paper and voltage runs up it, so measuring the other axis means calibrating again.
 
-```python
-class MainWindow(QMainWindow):
-    ...
-```
+## What it is not
 
-MainWindow serves as the main application window and includes our custom QGraphicsView, menu actions (for opening and saving images), and a status bar to display messages.
+It is a manual tool. It does not find a beat, name a wave or suggest a diagnosis: it measures what the reader points at, and the reading stays with the cardiologist.
 
-```python
-def main():
-    ...
-```
-
-The main function generates a QApplication, an instance of our MainWindow, and commences the application's main loop.
-
-## How to Use the Application
-Starting the application, you can open an image file through the 'Open' option in the File menu or by clicking the Open icon on the toolbar.
-
-Once an image is loaded, you can select two points by left-clicking on the image. After selecting the second point, a line gets drawn between the two points, followed by a dialog box asking you to input the real-world distance corresponding to the distance between the two points in the image.
-
-After setting this reference distance, you can continue to select two points at a time. The application will automatically calculate the real-world distance between the two points based on the reference distance.
-
-## Packaging the Application
-We can share the application by packaging it into a standalone executable file. This is accomplished using PyInstaller, a Python package that converts Python applications into standalone executables.
-
-Firstly, you can install PyInstaller via pip:
-
-```bash
-pip install pyinstaller
-```
-
-Then, you can create the standalone executable with the command:
-
-```bash
-pyinstaller --onefile --windowed image_measurer.py
-```
-
-The `--onefile` option tells PyInstaller to produce a single executable file, while `--windowed` prevents a console window from appearing when the application runs.
-
-## Conclusion
-
-We have discussed a PyQt5-based image measurement tool specifically designed for cardiology professionals analyzing EKG reports. This blog post has covered the fundamental code elements, application usage, and the packaging of the application for distribution.
-
-The complete source code for the project is [available on GitHub](https://github.com/ozgurural/image-measurer). This tool is designed to assist medical professionals like Dr. Görkem Şefik Fatihoğlu in their EKG analysis.
-
-Please feel free to reach out to me directly via email for further questions or feedback.
-
-This project is licensed under the terms of the MIT license.
+The [source](https://github.com/ozgurural/image-measurer) is one Python file on PyQt5, under the MIT licence.

@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: the code is described on /publication/2025-secureproofoflearning.
+published: false
 categories: technical
 permalink: /blog/securepol-with-watermarking
 redirect_from:
@@ -6,9 +8,6 @@ redirect_from:
 title: "SecurePoL with Watermarking"
 date: 2024-01-18
 description: "Official code and experiments for my PhD dissertation, 'Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking.'"
-
-header:
-  og_image: "lab-og/og-pol.png"
 ---
 
 Official code and experiments for my PhD dissertation, [Enhancing

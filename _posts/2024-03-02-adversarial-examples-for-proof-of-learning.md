@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: the attack is Zhang et al.'s, and /publication/2025-secureproofoflearning credits it where the code is described.
+published: false
 categories: technical
 permalink: /blog/adversarial-examples-for-proof-of-learning
 redirect_from:
@@ -6,9 +8,6 @@ redirect_from:
 title: "Adversarial Examples for Proof-of-Learning"
 date: 2024-03-02
 description: "Zhang et al.'s adversarial-example attack on Proof-of-Learning (IEEE S&P 2022), kept as a runnable reference for testing defences."
-
-header:
-  og_image: "lab-og/og-pol.png"
 ---
 
 This is about Zhang et al.'s adversarial-example attack on Proof-of-Learning.

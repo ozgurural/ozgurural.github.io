@@ -2,9 +2,9 @@
 embedding-model-half-a-passage:
   length: '4:20'
   sha: cc2c9cb918ca
-model-watermarking-future:
-  length: '3:38'
-  sha: 9eea2e5c7b04
-proof-of-learning-future:
-  length: '2:15'
-  sha: 2c88207205d6
+twenty-ratings:
+  length: '2:36'
+  sha: f159dea8d4fb
+two-weights:
+  length: '3:14'
+  sha: a9bebf3d8088

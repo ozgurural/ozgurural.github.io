@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: its personal details were never confirmed; restore only what the owner has checked.
+published: false
 title: "USA vs Netherlands: An Expat's Perspective"
 date: 2024-06-09
 permalink: /posts/2024/06/usa-vs-nl-expat/

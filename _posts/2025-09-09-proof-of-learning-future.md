@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: a general outlook; /lab/training-fingerprint/ explains the idea and its limits.
+published: false
 title: "Proof of Learning: Building Trust in Future Machine Learning"
 seo_title: "Proof-of-Learning: Building Trust"
 date: 2025-09-09
@@ -9,9 +11,6 @@ tags:
   - security
   - machine-learning
 description: "Proof-of-Learning (PoL) proposes a record of training that others can re-check. Its robustness is contested, which is why my work adds a second, independent check."
-
-header:
-  og_image: "lab-og/og-pol.png"
 ---
 
 Proof of Learning (PoL) proposes a record of the training process that others can re-check, so that a party can show it trained a model rather than copied one. Its robustness is contested: Fang et al. (IEEE EuroS&P 2023) show that current PoL verification can be spoofed and argue that a provably robust version needs a better understanding of deep-learning optimisation. That is why my work does not rely on the training record alone.

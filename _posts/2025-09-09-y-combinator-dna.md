@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: a loose analogy, off the subject of the site.
+published: false
 title: "Y Combinator and DNA: Fixed Points in Code and Biology"
 seo_title: "Y Combinator and DNA"
 date: 2025-09-09
@@ -10,9 +12,6 @@ tags:
   - biology
   - computation
 description: "A YouTube talk on DNA replication sent me back to the Y combinator: both are fixed-point stories about systems that bootstrap their own continuation."
-
-header:
-  og_image: "lab-og/og-gd.png"
 ---
 
 It started while I was nursing a Saturday-morning coffee and catching up on YouTube. Around the [11:20 mark of this talk](https://youtu.be/eis11j_igms?t=680), the speaker described the choreography of [DNA replication](https://en.wikipedia.org/wiki/DNA_replication), how strands of genetic code carry instructions that produce the very enzymes, such as [DNA polymerase](https://en.wikipedia.org/wiki/DNA_polymerase), needed to copy themselves. The diagram on screen sparked an immediate flashback to the time I first wrangled the [Y combinator](https://en.wikipedia.org/wiki/Fixed-point_combinator#Y_combinator) into a Haskell lab assignment. Suddenly, the elegance of Church's abstraction and the biology lecture overlapped in my head: both were telling a story about systems that bootstrap their own continuation.

@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: predictions without evidence; the open question is on /lab/universal-jira/.
+published: false
 title: "Blockchain Oracles and Smart Contracts: The World's Agile Board"
 seo_title: "Blockchain Oracles and Smart Contracts"
 date: 2025-09-09
@@ -10,9 +12,6 @@ tags:
   - oracles
   - agile
 description: "How blockchain oracles and smart contracts could feed real-world progress into a tamper-evident coordination layer, and the challenges still open."
-
-header:
-  og_image: "lab-og/og-oracles.png"
 ---
 
 Traditional agile boards depend on centralized tools and manual updates. As projects span multiple organizations and trust boundaries, these boards struggle to provide real-time, trustworthy visibility. Blockchain oracles and smart contracts offer a path to an autonomous, tamper-evident coordination layer that could serve as the world's agile board.

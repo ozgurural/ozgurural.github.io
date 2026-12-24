@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: general remarks; /lab/level-d-60hz/ carries the subject.
+published: false
 title: "Flight Simulation and the Evaluation of Learning Systems"
 seo_title: "Flight Simulation and Learning Systems"
 date: 2026-05-19
@@ -13,8 +15,6 @@ tags:
   - simulation
   - engineering
   - ai
-header:
-  og_image: "lab-og/og-jira.png"
 ---
 
 Since October 2023, I have worked as a Senior Software Engineer at Avion Full Flight Simulators. My work includes software for monitoring, configuring, and diagnosing simulator components.

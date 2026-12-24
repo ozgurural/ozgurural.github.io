@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: said nothing the dissertation page does not.
+published: false
 title: "Doctoral Research in Proof-of-Learning Security"
 date: 2025-09-09
 permalink: /posts/2025/09/phd-era-florida-ml-security/

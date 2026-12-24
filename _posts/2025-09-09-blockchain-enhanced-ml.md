@@ -1,4 +1,6 @@
 ---
+# Unpublished 2026-12-25: claims the survey does not make (a ledger mitigating data poisoning); /publication/2023-ieee-access-survey covers the subject and has its diagram.
+published: false
 title: "Blockchain-Enhanced Machine Learning: Linking Trust, Data, and Incentives"
 seo_title: "Blockchain-Enhanced Machine Learning"
 date: 2025-09-09
@@ -11,9 +13,6 @@ tags:
   - security
   - decentralization
 description: "How blockchain's immutable ledgers and decentralized governance address auditability, provenance, and incentive-alignment challenges in machine-learning pipelines."
-
-header:
-  og_image: "lab-og/og-bcml.png"
 ---
 
 <div class="notice--info" markdown="1">
