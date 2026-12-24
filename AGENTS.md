@@ -33,7 +33,6 @@ publication. Prefer a paper's measured numbers over an abstract description of i
 **No AI-tell phrasing and no self-praise.** Authority comes from named papers, venues and
 measurements, not from adjectives.
 
-**Verify before claiming.** Build with `bundle exec jekyll build` (PowerShell, with
-`C:\Ruby33-x64\bin` prepended to PATH) and check the output in `_site/`. Note that the
-local dev server links CSS and JS from the production domain, so local asset edits do not
-show up in the browser preview unless you load the local stylesheet explicitly.
+**Verify before claiming.** Build with `bundle exec jekyll build` and check the output in
+`_site/`, or serve with `_config.dev.yml` layered on: without it a local page links the
+production CSS and JS, and local edits appear to do nothing.
