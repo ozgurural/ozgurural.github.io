@@ -64,6 +64,7 @@ const cue = id => timeline.lines.find(line => line.id === id).real;
         const failures = await page.evaluate(() => {
           const stage = document.querySelector('.cin').getBoundingClientRect();
           const cap = document.querySelector('.cin-cap');
+          cap.style.bottom = '92px';       // where captions stand while the film plays; paused, they step up clear of the controls
           const cr = cap.getBoundingClientRect();
           const visible = el => {
             for (let node = el; node && node !== document.body; node = node.parentElement) {

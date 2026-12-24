@@ -9,7 +9,9 @@
  * Each distinct external URL is requested once. HEAD first, since it is cheap,
  * then GET for the many hosts that answer HEAD with 405 or 403 out of habit.
  * A host that refuses automated requests is reported as unverified rather than
- * dead: the point is to find rot, not to argue with bot protection.
+ * dead: the point is to find rot, not to argue with bot protection. The share
+ * buttons are left out: they carry this site's own address to four networks
+ * that refuse robots, so they say nothing and hid the refusals worth reading.
  *
  *   node scripts/check-external-links.js [--base http://localhost:4001]   (or FILM_BASE)
  */
@@ -71,28 +73,24 @@ async function open(page, p) {
 (async () => {
   const browser = await puppeteer.launch({ headless: 'new',
     args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader', '--hide-scrollbars'] : ['--hide-scrollbars'] });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1280, height: 900 });
-
   const seen = new Set(['/']);
   const queue = ['/'];
   const ext = new Map();                    // url -> Set(pages)
   const from = new Map();                   // internal path -> page that links it
   const unread = [];                        // pages whose links were never seen
-  let crawled = 0;
+  let crawled = 0, busy = 0;
 
-  while (queue.length && crawled < MAX_PAGES) {
-    const p = queue.shift();
+  async function visit(page, p) {
     const { resp, why } = await open(page, p);
-    if (!resp) { unread.push({ p, why }); continue; }
-    if (!(resp.headers()['content-type'] || '').includes('html')) continue;
+    if (!resp) { unread.push({ p, why }); return; }
+    if (!(resp.headers()['content-type'] || '').includes('html')) return;
 
     crawled++;
     const found = await page.evaluate(() => {
       const o = { internal: [], external: [] };
       document.querySelectorAll('a[href]').forEach(a => {
         const h = a.getAttribute('href') || '';
-        if (/^(mailto:|tel:|javascript:|#)/i.test(h)) return;
+        if (/^(mailto:|tel:|javascript:|#)/i.test(h) || a.closest('.page__share')) return;
         let u; try { u = new URL(a.href); } catch (e) { return; }
         if (u.origin === location.origin) o.internal.push(u.pathname);
         else if (/^https?:$/.test(u.protocol)) o.external.push(u.href);
@@ -109,6 +107,17 @@ async function open(page, p) {
       ext.get(u).add(p);
     }
   }
+  // Four tabs share the queue; one that finds it empty waits while another may
+  // still add to it.
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 900 });
+    while (crawled < MAX_PAGES && (queue.length || busy)) {
+      if (!queue.length) { await new Promise(r => setTimeout(r, 50)); continue; }
+      busy++;
+      try { await visit(page, queue.shift()); } finally { busy--; }
+    }
+  }));
   await browser.close();
   for (const p of queue) unread.push({ p, why: `over the --max of ${MAX_PAGES} pages` });
   // a start page that never loaded used to report "0 dead" and pass, which reads

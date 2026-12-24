@@ -41,6 +41,8 @@ const PAGE_CHECKS = () => {
     out.links.push(u.pathname + u.search);
     const text = (a.innerText || '').replace(/\s+/g, ' ').trim();
     const label = text || a.getAttribute('aria-label') || a.querySelector('img[alt]')?.alt || '';
+    // a picture that repeats the link beside it is hidden from a screen reader
+    if (a.closest('[aria-hidden="true"]')) return;
     if (!label) out.issues.push({ k: 'link-no-text', d: href });
     else if (/^(here|click here|read more|more|link|this)$/i.test(label)) {
       out.issues.push({ k: 'link-vague-text', d: label + ' -> ' + href });
@@ -240,13 +242,11 @@ const VIEWPORT_CHECKS = () => {
   const systemChrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
   const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH ||
     (fs.existsSync(systemChrome) ? systemChrome : undefined);
-  const browser = await puppeteer.launch({
+  const launch = () => puppeteer.launch({
     headless: 'new',
     ...(executablePath ? { executablePath } : {}),
     args: ['--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'],
   });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
 
   const status = new Map();               // path -> http status
   const seen = new Set();
@@ -254,36 +254,32 @@ const VIEWPORT_CHECKS = () => {
   const byPage = new Map();
   const consoleErrors = [];
 
-  page.on('console', m => {
-    if (m.type() === 'error') consoleErrors.push({ url: page.url(), text: m.text().slice(0, 140) });
-  });
-  page.on('pageerror', e => consoleErrors.push({ url: page.url(), text: e.message.slice(0, 140) }));
-  let htmlPages = 0;
+  let htmlPages = 0, busy = 0;
 
-  while (queue.length && seen.size < MAX) {
-    const p = queue.shift();
-    if (seen.has(p)) continue;
-    seen.add(p);
+  async function visit(page, p) {
     let resp;
     try {
-      resp = await page.goto(BASE + p, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      // A post whose address has no slash loops on the local server, where its
+      // alias is found first; its file does not (see CLAUDE.md).
+      if (!/\/$|\.\w+$/.test(p)) resp = await page.goto(BASE + p + '.html', { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => null);
+      if (!resp || resp.status() >= 400) resp = await page.goto(BASE + p, { waitUntil: 'domcontentloaded', timeout: 45000 });
     } catch (e) {
       // A file the browser downloads instead of rendering (a .bib, an archive)
       // aborts the navigation. That is not a failed page: ask for it directly.
       if (/ERR_ABORTED/.test(e.message)) {
         const direct = await fetch(BASE + p).catch(() => null);
-        if (direct && direct.ok && !(direct.headers.get('content-type') || '').includes('html')) { status.set(p, direct.status); continue; }
+        if (direct && direct.ok && !(direct.headers.get('content-type') || '').includes('html')) { status.set(p, direct.status); return; }
       }
       byPage.set(p, [{ k: 'load-failed', d: e.message.slice(0, 80) }]);
-      continue;
+      return;
     }
     status.set(p, resp.status());
-    if (resp.status() >= 400) continue;
+    if (resp.status() >= 400) return;
     // sitemap.xml, feed.xml and robots.txt are not pages: asking them for an h1
     // or a canonical is asking the wrong question, and fifteen such answers
     // buried the real ones.
     const ctype = (resp.headers()['content-type'] || '').toLowerCase();
-    if (!ctype.includes('html')) continue;
+    if (!ctype.includes('html')) return;
 
     // Deferred scripts build film appendices and controls. Audit their settled
     // DOM, not just the HTML response, and measure with the actual webfonts.
@@ -305,11 +301,30 @@ const VIEWPORT_CHECKS = () => {
     await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
     if (issues.length) byPage.set(p, issues);
   }
+  // Three browsers share the queue rather than three tabs: a tab in the
+  // background draws no frames, and the width checks wait for one.
+  await Promise.all(Array.from({ length: ONLY ? 1 : 3 }, async () => {
+    const browser = await launch();
+    try {
+      const page = await browser.newPage();
+      await page.setViewport({ width: 1280, height: 900, deviceScaleFactor: 1 });
+      page.on('console', m => {
+        if (m.type() === 'error') consoleErrors.push({ url: page.url(), text: m.text().slice(0, 140) });
+      });
+      page.on('pageerror', e => consoleErrors.push({ url: page.url(), text: e.message.slice(0, 140) }));
+      while (seen.size < MAX && (queue.length || busy)) {
+        const p = queue.shift();
+        if (!p) { await new Promise(r => setTimeout(r, 50)); continue; }
+        if (seen.has(p)) continue;
+        seen.add(p);
+        busy++;
+        try { await visit(page, p); } finally { busy--; }
+      }
+    } finally { await browser.close(); }
+  }));
 
   // any link that was queued but never fetched still needs a status
   for (const p of seen) if (!status.has(p)) status.set(p, 0);
-
-  await browser.close();
 
   const counts = new Map();
   let total = 0;

@@ -84,6 +84,8 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
       'seeking back resets the handoff and verdict without depending on previous playback');
     for (const id of ['forged', 'scrub']) {
       const overlap = await page.evaluate(t => {
+        // where captions stand while the film plays; paused, they step up clear of the controls
+        document.querySelector('.cin-cap').style.bottom = '92px';
         window.CINEMA.seek(t);
         const cap = document.querySelector('.cin-cap').getBoundingClientRect();
         return [...document.querySelectorAll('.credit')]
@@ -163,6 +165,26 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
       return attempts;
     });
     assert.deepEqual(denied, [false, true], 'a current autoplay denial still retries muted');
+
+    // A phone: the controls leave the picture while it plays, and a tap brings
+    // them back without pausing; only the next tap pauses.
+    await page.setViewport({ width: 375, height: 211, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await open('securepol');
+    await page.evaluate(() => { window.CINEMA.seek(20); });
+    await page.tap('.cin-controls [data-act="play"]');
+    await page.waitForFunction(() => !document.querySelector('.cin-wrap').classList.contains('is-awake'), { timeout: 8000 });
+    assert.equal((await state()).paused, false, 'the controls hide while the film plays');
+    await page.touchscreen.tap(180, 90);
+    assert.equal(await page.$eval('.cin-wrap', el => el.classList.contains('is-awake')), true, 'a tap brings the controls back');
+    assert.equal((await state()).paused, false, 'and does not pause the film');
+    await page.touchscreen.tap(180, 90);
+    assert.equal((await state()).paused, true, 'the next tap pauses it');
+    const bar = await page.$eval('[data-act="seek"]', el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + r.height / 2, w: r.width, h: r.height }; });
+    assert.ok(bar.h >= 24, 'the seek bar can be hit with a finger');
+    await page.touchscreen.tap(bar.x + bar.w / 2, bar.y);
+    const half = await page.evaluate(() => window.CINEMA.t / window.CINEMA.duration);
+    assert.ok(Math.abs(half - 0.5) < 0.03, 'a press on the seek bar goes there: ' + half);
+    await page.setViewport({ width: 640, height: 360, deviceScaleFactor: 1, isMobile: false, hasTouch: false });
 
     await open('level-d');
     assert.notEqual(await page.$eval('[data-act="cc"]', el => getComputedStyle(el).display), 'none',

@@ -86,7 +86,8 @@ def main(args):
         secs = asyncio.run(read(text, OUT / f"{s}.mp3"))
         data[s] = {"length": f"{secs // 60}:{secs % 60:02d}", "sha": digest(text)}
         print(f"{s}: {data[s]['length']}, {(OUT / f'{s}.mp3').stat().st_size // 1024} KB")
-    DATA.write_text("# Written by scripts/narrate-post.py\n" + yaml.safe_dump(data), encoding="utf-8", newline="\n")
+    with DATA.open("w", encoding="utf-8", newline="\n") as f:    # write_text takes no newline before Python 3.10
+        f.write("# Written by scripts/narrate-post.py\n" + yaml.safe_dump(data))
     return 0
 
 

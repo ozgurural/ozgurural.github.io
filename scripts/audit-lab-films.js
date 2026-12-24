@@ -93,6 +93,7 @@ function printFinding(finding) {
           const films = window.LabAnim.films;
           const film = films[Object.keys(films)[0]];
           window.globalLabVoice = false;
+          film.loadVoice();
 
           const audio = await Promise.all((film._audioCues || []).map(cue => new Promise(resolve => {
             const finish = () => resolve({ id: cue.id, at: cue.at, duration: cue.audio.duration || 0 });

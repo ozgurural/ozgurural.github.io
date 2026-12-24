@@ -67,10 +67,10 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
           if (p && p.catch) p.catch(err => note('play() rejected: ' + err.name + ': ' + err.message));
           return p;
         };
-        // The page creates all cue elements up front, but a cold browser can
-        // still be fetching the first file while the visual timing checks run.
-        // Wait for metadata here so this regression test measures playback and
-        // drift rather than which request won a network race.
+        // The page fetches the narration when the film is about to be played.
+        // Ask for it and wait for metadata here, so this regression test measures
+        // playback and drift rather than which request won a network race.
+        window.reviewFilm.loadVoice();
         if (firstAudio.readyState < 1) {
           await new Promise((resolve, reject) => {
             const timer = setTimeout(() => reject(new Error('first narration metadata did not load')), 15000);

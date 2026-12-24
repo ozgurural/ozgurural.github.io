@@ -19,6 +19,15 @@ const timeline = require('../assets/audio/cinema/deadline/timeline.json');
     await page.goto(BASE + '/films/deadline/?render=1&aspect=16x9&captions=1', { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => !!window.CINEMA);
     await page.evaluate(() => CINEMA.ready);
+    // Nothing the sweeps measure depends on pixels: positions, text boxes and the
+    // geometry count are the same at an eighth of the size. At 1920x1080 a software
+    // renderer needs about a second a frame, and this test was 6 of CI's 10 minutes.
+    const resolution = k => page.evaluate(k => {
+      const { renderer } = CINEMA._ctx, composer = CINEMA._composer;
+      renderer.setPixelRatio(k); renderer.setSize(CINEMA.W, CINEMA.H, false);
+      composer.setPixelRatio(k); composer.setSize(CINEMA.W, CINEMA.H);
+    }, k);
+    await resolution(1 / 8);
     const sample = t => page.evaluate(t => {
       CINEMA.seek(t);
       const c = CINEMA._ctx;
@@ -70,6 +79,7 @@ const timeline = require('../assets/audio/cinema/deadline/timeline.json');
     const warmed = await sample(112);
     for (let t = 0; t < timeline.duration; t += 0.5) await sample(t);
     assert.equal((await sample(112)).geo, warmed.geo, 'replay allocates no extra geometry');
+    await resolution(1 / 2); // the frames compared below only have to match each other
     const digest = async t => {
       await page.evaluate(t => CINEMA.seek(t), t);
       return crypto.createHash('sha256').update(await page.screenshot({ type: 'png' })).digest('hex');
