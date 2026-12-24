@@ -17,9 +17,9 @@ description: "Research code, industry systems and applied AI work by Dr. Ozgur U
     <p class="desc">The reference implementation behind my dissertation and the SecurePoL paper: proof-of-learning verification that also checks a feature-based model watermark, so a forged training record fails.</p>
   </li>
   <li>
-    <div class="meta">Adversarial ML · Code</div>
+    <div class="meta">Adversarial ML · Reference code</div>
     <h3 class="title"><a href="/blog/adversarial-examples-for-proof-of-learning">Adversarial Examples for Proof-of-Learning</a></h3>
-    <p class="desc">Attacks that try to pass proof-of-learning verification without doing the training. Breaking the protocol first is what shaped the defences in the SecurePoL line of work.</p>
+    <p class="desc"><a href="https://arxiv.org/abs/2108.09454">Zhang et al.'s attack</a> (IEEE S&amp;P 2022), which builds a valid-looking training proof without doing the training. The attack is their work; I keep their code as a reference for testing the defences in SecurePoL.</p>
   </li>
   <li>
     <div class="meta">2026 · Research film · Open direction</div>

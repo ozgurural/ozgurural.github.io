@@ -5,14 +5,15 @@ redirect_from:
   - /blog/adversarial-examples-for-proof-of-learning/
 title: "Adversarial Examples for Proof-of-Learning"
 date: 2024-03-02
-description: "A fork of Zhang et al.'s adversarial-example attack on Proof-of-Learning (IEEE S&P 2022), kept as a runnable reference for testing defences."
+description: "Zhang et al.'s adversarial-example attack on Proof-of-Learning (IEEE S&P 2022), kept as a runnable reference for testing defences."
 
 header:
   og_image: "lab-og/og-pol.png"
 ---
 
-This is a fork of Zhang et al.'s adversarial-example attack on Proof-of-Learning,
-kept as a working reference rather than as a result. The code accompanies their
+This is about Zhang et al.'s adversarial-example attack on Proof-of-Learning.
+The attack is their work; I keep a copy of their code in the SecurePoL repository
+as a working reference, not as a result of mine. The code accompanies their
 paper ["Adversarial Examples" for Proof-of-Learning](https://arxiv.org/abs/2108.09454)
 (IEEE S&P 2022).
 
@@ -31,4 +32,4 @@ Watermarking](/publication/2025-dissertation). The
 [Proof-of-Learning lab film](/lab/training-fingerprint/) is the two-minute
 version of the argument.
 
-[View on GitHub](https://github.com/ozgurural/Adversarial-examples-for-Proof-of-Learning)
+[Zhang et al.'s code on GitHub](https://github.com/zju-abclab/Adversarial-examples-for-Proof-of-Learning)
