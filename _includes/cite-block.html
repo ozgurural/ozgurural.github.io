@@ -8,7 +8,7 @@
 <section class="cite-block" aria-labelledby="cite-this-work">
   <h2 id="cite-this-work">Cite this work</h2>
   {% if page.citation %}<p class="cite-block__ref">{{ page.citation }}</p>{% endif %}
-  <pre class="cite-block__bib"><code>{{ bib | strip | escape }}</code></pre>
+  <div class="cite-block__code"><pre class="cite-block__bib"><code>{{ bib | strip | escape }}</code></pre></div>
   <p class="cite-block__links">
     {%- if page.doi %}<a class="page__resource-link" href="https://doi.org/{{ page.doi }}">DOI: {{ page.doi }}</a>{% endif -%}
     {%- if page.paperurl %}{% if page.doi %} | {% endif %}<a class="page__resource-link" href="{{ page.paperurl }}">{% if page.pub_type == "thesis" %}Repository page{% else %}Read paper{% endif %}</a>{% endif -%}

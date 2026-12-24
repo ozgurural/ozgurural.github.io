@@ -1,0 +1,30 @@
+{%- comment -%}
+  The maths of a lab page sits in a closed section, and what writes it is KaTeX,
+  the old animation engine and that film's script: 117 KB, and up to 77 KB of
+  fonts. They load when a reader goes to open the section, not with the page.
+  Usage, after the section: include lab-math.html film="proof-of-learning"
+  (block comments only in the script: the compress layout joins its lines)
+{%- endcomment -%}
+<script>
+(function () {
+  var section = document.querySelector('.lab-math').closest('details'), asked = false;
+  function load() {
+    if (asked) return;
+    asked = true;
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '{{ "/assets/vendor/katex/katex.min.css" | relative_url }}';
+    document.head.appendChild(css);
+    ['{{ "/assets/vendor/katex/katex.min.js" | relative_url }}',
+     '{{ "/assets/js/lab-anim.js" | relative_url }}?v={{ site.time | date: "%s" }}',
+     '{{ "/assets/js/lab-films/" | relative_url }}{{ include.film }}.js?v={{ site.time | date: "%s" }}'].forEach(function (src) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = false; /* run in this order */
+      document.body.appendChild(s);
+    });
+  }
+  section.addEventListener('toggle', load);
+  section.querySelector('summary').addEventListener('pointerenter', load);
+})();
+</script>

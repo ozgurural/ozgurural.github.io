@@ -5,7 +5,8 @@
    No more "half new, half old" mismatch.
    ========================================================================== */
 
-html { scroll-behavior: smooth; }
+/* An anchor stops under the fixed bar, with a line's room above it. */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--masthead-h, 63px) + 1.25rem); }
 
 html,
 body,
@@ -23,7 +24,7 @@ select {
 }
 
 /* The page color lives on <html> only. When body is also opaque it paints
-   OVER fixed z-index:-1 elements, burying the tsParticles background. */
+   OVER fixed z-index:-1 elements, burying the constellation. */
 body { background-color: transparent; }
 
 /* Cross-document view transitions: fade between pages instead of flashing
@@ -145,14 +146,29 @@ body { background-color: transparent; }
   color: var(--ds-body);
 }
 
+/* A small table of figures: hairlines between the rows and nothing else. The
+   theme boxed every cell, and the box ran on empty past the last column. */
 .page__content > table {
   display: block;
+  width: fit-content;
   max-width: 100%;
+  margin: 0 0 1.75rem;
   overflow-x: auto;
+  border: 0;
+  font-family: var(--ds-font-sans);
+  font-size: 0.97rem;
+  overflow-wrap: break-word;   // "anywhere" let a column shrink to two letters of a word
+
+  thead { background: none; border: 0; }
+  th, td { padding: 0.6rem 2rem 0.6rem 0; border: 0; border-bottom: 1px solid var(--ds-line); text-align: left; }
+  @media (max-width: 640px) { font-size: 0.9rem; th, td { padding-right: 1rem; } }
+  th { font-family: var(--ds-font-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.04em; color: var(--ds-muted); }
+  td { color: var(--ds-body); }
+  td:first-child { color: var(--ds-ink); font-weight: 500; }
 }
-.page__content p { color: var(--ds-body); }
-.page__content p,
-.page__content li { font-size: 1.0625rem; line-height: 1.7; }
+.page__content iframe[src*="youtube"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+:where(.page__content) p { color: var(--ds-body); }
+:where(.page__content) :is(p, li) { font-size: 1.0625rem; line-height: 1.7; }
 
 /* Reading measure. Body copy that comes straight out of markdown had no
    measure at all and ran the full 853px content width, which is 94 characters
@@ -195,11 +211,6 @@ body { background-color: transparent; }
 .page__content h1 { font-size: 2rem; font-weight: 700; line-height: 1.15; margin-top: 2.25rem; }
 .page__content .ep-hero__title { margin-top: 0; }
 .page__resource-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-}
-.page__content > p > a:only-child {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
@@ -251,13 +262,7 @@ body { background-color: transparent; }
 
 /* ---- Archive list (publications, blog, life) ---- */
 /* These pages use the archive layout, which the content rules above do not
-   reach: their introduction was smaller and greyer than every other page's and
-   their headings fell back to the theme's. */
-.archive > .ep-lead {
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--ds-body);
-}
+   reach, so their headings fell back to the theme's. */
 .archive > h2 {
   margin-top: 2.25rem;
   padding-bottom: 0.45rem;
@@ -429,22 +434,22 @@ body { background-color: transparent; }
   .sidebar .author__desktop { display: block !important; }
 }
 
-/* Keep the repeated author card useful without making every phone visitor
+/* Keep the repeated author card useful without making a visitor on a phone or a tablet
    scroll through a desktop-sized profile before reaching the page title. */
-@media (max-width: 640px) {
+@media (max-width: 1023px) {
   .sidebar {
     margin-top: 0.75rem !important;
     margin-bottom: 1.1rem;
   }
 
-  .sidebar [itemtype="https://schema.org/Person"] {
+  .sidebar .author__card {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
     gap: 0.4rem 0.85rem;
     align-items: center;
   }
 
-  .sidebar [itemtype="https://schema.org/Person"] > .author__avatar {
+  .sidebar .author__card > .author__avatar {
     grid-column: 1;
     width: 64px !important;
   }

@@ -10,7 +10,7 @@ permalink: /images/manifest.json
 	"lang": {{ site.locale | default: "en" | jsonify }},
 	"display": "minimal-ui",
 	"background_color": "#0a0f1c",
-	"theme_color": "#38bdf8",
+	"theme_color": "#0a0f1c",
 	"icons": [
 		{
 			"src": "/images/favicon-192x192.png",

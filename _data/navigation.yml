@@ -8,16 +8,20 @@
 #      Markdown formatted page while the second is generated using JSON.
 
 main:
+  # also: other addresses that belong to the section, so the bar still says where
+  # a visitor is on a paper's or a post's own page
   - title: "Publications"
     url: /publications/
+    also: /publication/
   - title: "Research Lab"
     url: /lab/
   - title: "Projects"
     url: /projects/
+  - title: "Talks"
+    url: /talks/
   - title: "Field Notes"
     url: /blog/
-  - title: "Essays"
-    url: /essays/
+    also: /posts/
   - title: "Advisory & Service"
     url: /services/
   # cta: drawn as a button at the end of the bar that never folds into the

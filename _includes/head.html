@@ -2,7 +2,9 @@
 <!-- Text, films and images (c) Dr. Ozgur Ural. The theme grew out of Minimal
      Mistakes by Michael Rose and academicpages, both under the MIT licence. -->
 <meta charset="utf-8">
-<link rel="preconnect" href="https://www.googletagmanager.com">
+<!-- The browser paints its own ground, scrollbars and form controls dark from the
+     first moment, so no page opens on a white flash. -->
+<meta name="color-scheme" content="dark">
 
 {% include seo.html %}
 {% if page.collection == "publications" and page.bibkey %}{% include scholar-meta.html %}{% endif %}

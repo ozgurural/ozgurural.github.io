@@ -19,7 +19,7 @@
 {% endif %}
 
 {% if seo_title %}
-  {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+  {% assign seo_title = seo_title | strip_html | strip_newlines | escape_once %}
 {% endif %}
 
 {% if site.url %}
@@ -37,6 +37,7 @@
   {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
 {% endif %}
 <meta name="description" content="{{ seo_description }}">
+<meta name="robots" content="max-image-preview:large">
 
 {% assign seo_author = page.author | default: page.author[0] | default: site.author[0] %}
 {% if seo_author %}
@@ -115,7 +116,8 @@
     authors come from author_list with their ORCIDs, so an index can match the
     people and the paper to the records it already holds instead of guessing
     from a name. Works without that record fall back to the older fields.
-    Only the first author carries this site's url, since that is who it is about.
+    Only the owner of this site carries its url: it used to go to whoever came
+    first, and on Clover that is somebody else.
   {%- endcomment -%}
   {%- assign ld_type = "ScholarlyArticle" -%}
   {%- if page.pub_type == "thesis" -%}{%- assign ld_type = "Thesis" -%}{%- elsif page.pub_type == "report" -%}{%- assign ld_type = "Report" -%}{%- endif -%}
@@ -126,8 +128,8 @@
       "@type": {{ ld_type | jsonify }},
       "headline": {{ page.title | strip_html | jsonify }},
       "name": {{ page.title | strip_html | jsonify }},
-      {% if page.excerpt %}"abstract": {{ page.excerpt | strip_html | strip_newlines | jsonify }},{% endif %}
-      {% if page.date %}"datePublished": "{{ page.date | date_to_xmlschema }}",{% endif %}
+      {% if page.excerpt %}"description": {{ page.excerpt | strip_html | strip_newlines | jsonify }},{% endif %}
+      {% if page.date %}"datePublished": "{% if page.date_exact %}{{ page.date | date: "%Y-%m-%d" }}{% else %}{{ page.date | date: "%Y" }}{% endif %}",{% endif %}
       "inLanguage": "en",
       {% if page.venue and page.pub_type == "journal" %}"isPartOf": {
         "@type": "PublicationVolume"{% if page.volume %}, "volumeNumber": {{ page.volume | jsonify }}{% endif %},
@@ -151,7 +153,7 @@
           "givenName": {{ a.given | jsonify }},
           "familyName": {{ a.family | jsonify }}{% if a.orcid %},
           "identifier": "https://orcid.org/{{ a.orcid }}",
-          "sameAs": "https://orcid.org/{{ a.orcid }}"{% endif %}{% if forloop.first %},
+          "sameAs": "https://orcid.org/{{ a.orcid }}"{% endif %}{% if a.family == "Ural" %},
           "url": {{ seo_url | jsonify }}{% endif %}
         }{% unless forloop.last %},{% endunless %}{% endfor %}
       ],
@@ -159,7 +161,7 @@
       "author": [
         {% for a in page.authors %}{
           "@type": "Person",
-          "name": {{ a | jsonify }}{% if forloop.first %},
+          "name": {{ a | jsonify }}{% if a contains "Ural" %},
           "url": {{ seo_url | jsonify }}{% endif %}
         }{% unless forloop.last %},{% endunless %}{% endfor %}
       ],
@@ -183,6 +185,7 @@
       {% if seo_description %}"description": {{ seo_description | jsonify }},{% endif %}
       {% if page.date %}"datePublished": "{{ page.date | date_to_xmlschema }}",{% endif %}
       {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
+      {% if page.header.og_image %}"image": {{ page.header.og_image | prepend: "/images/" | prepend: base_path | jsonify }},{% endif %}
       "author": {
         "@type": "Person",
         "name": "Dr. Ozgur Ural",
@@ -198,6 +201,9 @@
   </script>
 {% endif %}
 
+{% if page.url == "/" %}
+  <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "WebSite", "name": {{ site.title | jsonify }}, "url": {{ seo_url | append: "/" | jsonify }} }</script>
+{% endif %}
 {% comment %} The homepage (about.md) embeds a richer Person block inline;
    skip this one there so a single, authoritative Person schema is emitted. {% endcomment %}
 {% if site.social and page.url != "/" %}
@@ -230,7 +236,7 @@
 <!-- end SEO -->
 
 <!-- Open Graph protocol data (https://ogp.me/), used by social media -->
-<meta property="og:locale" content="{{ site.locale | default: "en" }}">
+<meta property="og:locale" content="{{ site.locale | default: "en" | replace: "-", "_" }}">
 <meta property="og:site_name" content="Dr. Ozgur Ural"> 
 <meta property="og:title" content="{{ page.title | default: "Dr. Ozgur Ural" | markdownify | strip_html | strip_newlines | escape_once }}">
 {% if page.date %}
@@ -238,13 +244,7 @@
 {% else %}
   <meta property="og:type" content="website">
 {% endif %}
-{% if page.excerpt %}
-  {% comment %}Only property="og:description" here; the canonical name="description"
-     is emitted once above, so pages keep their own description.{% endcomment %}
-  <meta property="og:description" content="{{ seo_description }}">
-{% elsif site.og_description %}
-  <meta property="og:description" content="{{ site.og_description }}">
-{% endif %}
+<meta property="og:description" content="{{ seo_description }}">
 {% if seo_url %}
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}

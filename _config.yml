@@ -10,7 +10,7 @@
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "Dr. Ozgur Ural"
-title_separator          : "-"
+title_separator          : "|"
 name                     : &name "Dr. Ozgur Ural"
 description              : &description "Trustworthy AI for mission-critical systems: AI research scientist and senior software engineer, U.S. Ph.D., three first-author IEEE Access papers."
 url                      : https://ozgurural.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
@@ -62,7 +62,7 @@ publication_category:
   theses:
     title: 'Theses & Dissertations'
   reports:
-    title: 'Preprints & Technical Reports'
+    title: 'Technical Reports'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
@@ -100,8 +100,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : "og-default.png"  # 1200x630 social card (scripts/build-site-og.js)
-og_description           : "Dr. Ozgur Ural. AI research scientist and senior software engineer at Avion: verifiable training, model provenance, adversarial robustness and AI in real-time systems. U.S. Ph.D. and three first-author IEEE Access papers."
+og_image                 : "og/home.jpg"  # 1200x630 share card (scripts/build-og.js)
 keywords:
   - Dr. Ozgur Ural
   - AI Research Scientist
@@ -210,7 +209,7 @@ exclude:
   - log
   - "*.log"
   - node_modules
-  - package.json*
+  - package*.json
   - Rakefile
   - README
   - tmp
@@ -331,9 +330,6 @@ whitelist:
 #  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
 #  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
 #  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
 tag_archive:
   type: liquid
   path: /tags/

@@ -2,9 +2,14 @@
    SITE SEARCH — lunr.js overlay (toggle in the masthead, modal results)
    ========================================================================== */
 
+// a 44px target in a bar that has little room: the box is wide, the gaps go
 #search-toggle a {
-  width: 25px;
+  width: 44px;
+  height: 44px;
+  margin: 0 -0.35rem;
+  padding: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
   cursor: pointer;
   color: var(--global-masthead-link-color);
@@ -53,11 +58,14 @@
   border-bottom: 1px solid var(--global-border-color);
 }
 
-.search-overlay__icon { color: var(--global-text-color-light); }
+.search-overlay__icon { color: var(--global-text-color-light); line-height: 1; }
 
 .search-overlay__input {
   flex: 1;
   min-width: 0;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
   border: 0;
   outline: none;
   background: transparent;
@@ -73,7 +81,9 @@
   color: var(--global-text-color-light);
   font-size: 1.1rem;
   line-height: 1;
-  padding: 0.2rem 0.4rem;
+  width: 44px;
+  height: 44px;
+  margin: -0.4rem -0.6rem -0.4rem 0;
 
   &:hover { color: var(--global-text-color); }
 }
@@ -120,6 +130,9 @@
   margin-bottom: 0.15rem;
 }
 
+// the arrow stands beside a suggestion, never on its title
+.search-results__item--suggestion a { padding-right: 2.75rem; }
+
 .search-results__title { display: block; font-weight: 600; }
 
 .search-results__excerpt {
@@ -160,3 +173,18 @@
 }
 
 body.search-open { overflow: hidden; }
+
+// On a phone the keyboard takes half the screen, so the panel starts at the top
+// and the page of results scrolls as one, two lines to a passage.
+@media (max-width: 640px) {
+  .search-overlay { padding: 0.5rem 0.5rem 1rem; background: rgba(6, 10, 20, 0.86); }
+  .search-results { max-height: none; }
+  .search-results__excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .search-overlay__panel { animation: none; } }

@@ -1,219 +1,212 @@
 /* ==========================================================================
-   Various functions that we want to use within the template
+   What the site does beyond showing its pages: the folding bar, film previews,
+   copy buttons, the reading bar, back to top, image zoom, and full screen for
+   a film on an iPhone. One classic deferred script, so no import or export.
+   It used to stand on jQuery and two of its plugins, 110 KB for the below;
+   anchors are the browser's own now (scroll-behavior and scroll-padding-top
+   in _typography.scss).
    ========================================================================== */
+(function () {
+  'use strict';
 
-/* The site is dark only. head/custom.html sets data-theme="dark" on the root
-   element before first paint, which is what actually decides the theme; this
-   is only the belt to that braces, re-asserting it once jQuery is up in case
-   anything cleared the attribute.
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-   What used to live here was the upstream theme machinery: a three-state
-   setting in localStorage, a computed-theme resolver falling back to the OS
-   preference, an OS-preference change listener, and a toggle. All of it was
-   already inert (setTheme had been rewritten to ignore its argument and force
-   dark) but it still ran: two localStorage reads and a matchMedia listener on
-   every page load, for a value nothing consumed. Its last real consumer was
-   plotly-blocks.js, which asked determineComputedTheme() which chart palette
-   to use and could get back "light" on a dark-only site; that file now carries
-   its own dark palette and asks nothing. The selectors the old code touched
-   (#theme-icon, #theme-toggle) have matched nothing since the toggle came out
-   of the masthead. */
-let setTheme = () => {
-  $("html").attr("data-theme", "dark");
-};
+  function all(selector, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(selector)); }
+  function make(tag, attributes, html) {
+    var el = document.createElement(tag);
+    Object.keys(attributes || {}).forEach(function (name) { el.setAttribute(name, attributes[name]); });
+    if (html) el.innerHTML = html;
+    return el;
+  }
 
-/* There is deliberately no Plotly block renderer: no page uses a plotly
-   fenced block, so the old plotly-blocks.js path was removed rather than
-   kept alive for hypothetical content. Keep this file import/export-free. */
+  /* ------------------------------------------------------------------ the bar
+     Laid out from scratch on every call: every item back in the bar and no menu
+     button, and only if that overflows, the button and as few items folded into
+     it as it takes. An earlier version remembered the widths it had seen, so a
+     bar that would fit whole once the button was gone never got its last item
+     back. The bar's height is fixed in CSS (--masthead-h). */
+  var nav = document.getElementById('site-nav');
+  if (nav) {
+    var menuButton = nav.querySelector('button');
+    var bar = nav.querySelector('.visible-links');
+    var menu = nav.querySelector('.hidden-links');
+    var tail = bar.querySelector('.persist.tail');
 
-/* ==========================================================================
-   Actions that should occur when the page has been fully loaded
-   ========================================================================== */
-
-$(document).ready(function () {
-  // SCSS SETTINGS - These should be the same as the settings in the relevant files 
-  const scssLarge = 925;          // pixels, from /_sass/_themes.scss
-  const scssMastheadHeight = 70;  // pixels, from the current theme (e.g., /_sass/theme/_default.scss)
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  setTheme();
-
-  // FitVids init
-  fitvids();
-
-  // Load a silent, three-second preview only while the pointer is over its card.
-  document.querySelectorAll('[data-preview]').forEach(function (media) {
-    const video = media.querySelector('.media__preview');
-    if (!video) return;
-    const startPreview = function () {
-      video.play().catch(function () {});
-      media.classList.add('is-previewing');
+    var openMenu = function (open) {
+      menu.classList.toggle('hidden', !open);
+      menuButton.classList.toggle('close', open);
+      menuButton.setAttribute('aria-expanded', String(open));
     };
-    const stopPreview = function () {
-      video.pause();
-      try { video.currentTime = 0; } catch (event) {}
-      media.classList.remove('is-previewing');
+    // the items' own widths: the list stretches to fill the bar, so its box
+    // says how much room there is, not how much the items need
+    var needed = function () {
+      return Array.prototype.reduce.call(bar.children, function (sum, item) { return sum + item.getBoundingClientRect().width; }, 0);
     };
-    media.addEventListener('mouseenter', startPreview);
-    media.addEventListener('mouseleave', stopPreview);
-    media.addEventListener('focus', startPreview);
-    media.addEventListener('blur', stopPreview);
-  });
+    var layOut = function () {
+      nav.classList.add('is-laid-out'); // see .is-laid-out in _components.scss
+      while (menu.firstElementChild) bar.insertBefore(menu.firstElementChild, tail);
+      menuButton.classList.add('hidden');
+      if (needed() <= nav.clientWidth) { openMenu(false); return; }
+      menuButton.classList.remove('hidden');
+      var room = nav.clientWidth - menuButton.offsetWidth - 12;
+      var foldable = all('li:not(.persist)', bar);
+      while (needed() > room && foldable.length) menu.insertBefore(foldable.pop(), menu.firstChild);
+    };
 
-  // Follow menu drop down
-  $(".author__urls-wrapper button").on("click", function () {
-    $(".author__urls").fadeToggle("fast", function () { });
-    $(".author__urls-wrapper button").toggleClass("open");
-  });
+    menuButton.addEventListener('click', function () { openMenu(menu.classList.contains('hidden')); });
+    nav.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || menu.classList.contains('hidden')) return;
+      openMenu(false);
+      menuButton.focus();
+    });
+    document.addEventListener('click', function (event) { if (!nav.contains(event.target)) openMenu(false); });
+    nav.addEventListener('focusout', function () {
+      setTimeout(function () { if (!nav.contains(document.activeElement)) openMenu(false); }, 0);
+    });
+    window.addEventListener('resize', layOut);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layOut); // the face decides which items fit
+    layOut();
+  }
 
-  // Restore the follow menu if toggled on a window resize
-  jQuery(window).on('resize', function () {
-    if ($('.author__urls.social-icons').css('display') == 'none' && $(window).width() >= scssLarge) {
-      $(".author__urls").css('display', 'block')
-    }
-  });
+  /* ----------------------------------------------------------- film previews
+     A silent three-second clip, fetched only while a pointer rests on its card,
+     and only for a visitor who has not asked for less motion or less data. */
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (!reducedMotion.matches && !saveData && window.matchMedia('(hover: hover)').matches) {
+    all('[data-preview]').forEach(function (media) {
+      var video = media.querySelector('.media__preview');
+      if (!video) return;
+      var over = false;
+      var start = function () {
+        over = true;
+        video.play().then(function () { if (over) media.classList.add('is-previewing'); }, function () {});
+      };
+      var stop = function () {
+        over = false;
+        video.pause();
+        media.classList.remove('is-previewing');
+        try { video.currentTime = 0; } catch (error) {}
+      };
+      media.addEventListener('mouseenter', start);
+      media.addEventListener('mouseleave', stop);
+      media.addEventListener('focus', start);
+      media.addEventListener('blur', stop);
+    });
+  }
 
-  // Init smooth scroll, this needs to be slightly more than then fixed masthead height
-  $("a").smoothScroll({
-    offset: -scssMastheadHeight,
-    preventDefault: false,
-    beforeScroll: function (options) { options.speed = reducedMotion.matches ? 0 : 400; },
-  });
-
-  // 1. Copy to Clipboard Button for Code Blocks
-  $('div.highlighter-rouge').each(function() {
-    var $codeBlock = $(this);
-    var $button = $('<button type="button" class="ep-copy-btn" aria-label="Copy code" title="Copy code"><i class="fas fa-copy" aria-hidden="true"></i></button>');
-    var $status = $('<span class="screen-reader-text" role="status"></span>');
-    var resetTimer;
-    
-    $button.on('click', function() {
-      var codeText = $codeBlock.find('code').text();
-      clearTimeout(resetTimer);
-      $button.prop('disabled', true);
-      $status.text('');
+  /* ------------------------------------------------- copy a listing or BibTeX */
+  all('div.highlighter-rouge, .cite-block__code').forEach(function (block) {
+    var what = block.classList.contains('cite-block__code') ? 'BibTeX' : 'code';
+    var idle = '<i class="fas fa-copy" aria-hidden="true"></i>';
+    var button = make('button', { type: 'button', 'class': 'ep-copy-btn', 'aria-label': 'Copy ' + what, title: 'Copy ' + what }, idle);
+    var status = make('span', { 'class': 'screen-reader-text', role: 'status' });
+    var timer;
+    button.addEventListener('click', function () {
+      clearTimeout(timer);
+      button.disabled = true;
+      status.textContent = '';
       Promise.resolve().then(function () {
         if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-        return navigator.clipboard.writeText(codeText);
-      }).then(function() {
-        $button.html('<i class="fas fa-check" aria-hidden="true"></i>').addClass('copied');
-        $status.text('Code copied.');
-        $button.attr('aria-label', 'Code copied');
-      }).catch(function () {
-        $button.text('Copy failed');
-        $button.attr('aria-label', 'Copy failed. Select the code and copy it manually.');
-        $status.text('Could not copy. Select the code and copy it manually.');
+        return navigator.clipboard.writeText(block.querySelector('code').textContent);
       }).then(function () {
-        $button.prop('disabled', false);
-        resetTimer = setTimeout(function() {
-          $button.html('<i class="fas fa-copy" aria-hidden="true"></i>');
-          $button.removeClass('copied').attr('aria-label', 'Copy code');
+        button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+        button.classList.add('copied');
+        button.setAttribute('aria-label', 'Copied');
+        status.textContent = 'Copied.';
+      }, function () {
+        button.textContent = 'Copy failed';
+        button.setAttribute('aria-label', 'Copy failed. Select the text and copy it by hand.');
+        status.textContent = 'Could not copy. Select the text and copy it by hand.';
+      }).then(function () {
+        button.disabled = false;
+        timer = setTimeout(function () {
+          button.innerHTML = idle;
+          button.classList.remove('copied');
+          button.setAttribute('aria-label', 'Copy ' + what);
         }, 3000);
       });
     });
-    
-    $codeBlock.prepend($button, $status);
+    block.prepend(button, status);
+  });
+  // a listing or table wider than the page scrolls sideways, from the keyboard too
+  all('.page__content pre, .page__content > table, .post-diagram').forEach(function (box) {
+    if (box.scrollWidth > box.clientWidth + 1 && !box.hasAttribute('tabindex')) box.tabIndex = 0;
   });
 
-  // 2. Reading Progress Bar
-  if ($('.page__content').length > 0) {
-    var $progressBar = $('<div class="ep-progress-bar"></div>');
-    $('body').prepend($progressBar);
-    
-    $(window).on('scroll', function() {
-      var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      var scrolled = height > 0 ? Math.min(100, Math.max(0, winScroll / height * 100)) : 0;
-      $progressBar.css('width', scrolled + '%');
-    });
+  /* ---------------------------------------------- reading bar and back to top */
+  var reading = document.querySelector('.page__content') && !document.documentElement.classList.contains('ep-home')
+    ? make('div', { 'class': 'ep-progress-bar', 'aria-hidden': 'true' }) : null;
+  if (reading) document.body.prepend(reading);
+  var toTop = make('button', { type: 'button', 'class': 'ep-back-to-top', tabindex: '-1', 'aria-hidden': 'true', 'aria-label': 'Back to top', title: 'Back to top' },
+    '<i class="fas fa-arrow-up" aria-hidden="true"></i>');
+  document.body.append(toTop);
+  toTop.addEventListener('click', function () {
+    var main = document.getElementById('main');
+    if (main) main.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+  var queued = false;
+  function scrolled() {
+    queued = false;
+    var y = window.scrollY, height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (reading) reading.style.transform = 'scaleX(' + (height > 0 ? Math.min(1, Math.max(0, y / height)) : 0) + ')';
+    var far = y > 600;
+    toTop.classList.toggle('visible', far);
+    toTop.tabIndex = far ? 0 : -1;
+    toTop.setAttribute('aria-hidden', String(!far));
   }
+  window.addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(scrolled); }
+  }, { passive: true });
+  scrolled();
 
-  // 3. Entries below the first screen rise into place as they are reached.
-  // They are never hidden beforehand (see .ep-fade-in-visible), so the observer
-  // looks 40px past the window and the motion starts just out of sight.
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    var observerOptions = { root: null, rootMargin: '0px 0px 40px 0px', threshold: 0 };
-    var fadeObserver = new IntersectionObserver(function(entries, observer) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('ep-fade-in-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-    
-    $('.lab-card, .ep-stats > li, .archive__item').each(function() {
-      if (this.getBoundingClientRect().top < window.innerHeight) return;
-      $(this).addClass('ep-fade-in');
-      fadeObserver.observe(this);
-    });
-  }
-
-  // 5. Back to Top Button
-  var $backToTop = $('<button type="button" class="ep-back-to-top" tabindex="-1" aria-hidden="true" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>');
-  $('body').append($backToTop);
-  
-  $(window).on('scroll', function() {
-    if ($(this).scrollTop() > 600) {
-      $backToTop.addClass('visible').attr({'tabindex': '0', 'aria-hidden': 'false'});
-    } else {
-      $backToTop.removeClass('visible').attr({'tabindex': '-1', 'aria-hidden': 'true'});
-    }
-  });
-  
-  $backToTop.on('click', function() {
-    var main = document.querySelector('main, #main');
-    if (main) { main.setAttribute('tabindex', '-1'); main.focus({preventScroll: true}); }
-    window.scrollTo({top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-    return false;
-  });
-  // Native modal dialogs make the background inert and provide Escape handling.
-  // Only advertise zoom when it is available, including for keyboard visitors.
+  /* -------------------------------------------------------------- image zoom
+     A native modal dialog makes the page behind it inert and handles Escape.
+     Zoom is announced only where it exists. */
   if (typeof HTMLDialogElement !== 'undefined') {
-    $('.page__content img').not('a img, .no-lightbox, [alt=""], [role="button"]').each(function () {
-      var $img = $(this);
-      if ($img.width() < 100) return;
-      $img.addClass('ep-zoomable').attr({role: 'button', tabindex: '0',
-        'aria-haspopup': 'dialog', 'aria-label': 'Enlarge image: ' + ($img.attr('alt') || 'Figure')});
-      function openLightbox() {
-        var $overlay = $('<dialog class="ep-lightbox-overlay" aria-label="Enlarged image"></dialog>');
-        var $close = $('<button type="button" class="ep-lightbox-close" aria-label="Close enlarged image">Close</button>');
-        var $clone = $img.clone().removeClass('ep-zoomable').addClass('ep-lightbox-img')
-          .removeAttr('id role tabindex aria-haspopup aria-label');
-        $overlay.append($clone, $close).appendTo('body');
+    all('.page__content img').forEach(function (img) {
+      if (img.matches('a img, .no-lightbox, [alt=""], [role="button"]') || img.getBoundingClientRect().width < 100) return;
+      img.classList.add('ep-zoomable');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-haspopup', 'dialog');
+      img.setAttribute('aria-label', 'Enlarge image: ' + (img.alt || 'Figure'));
+      img.tabIndex = 0;
+      var open = function () {
+        var dialog = make('dialog', { 'class': 'ep-lightbox-overlay', 'aria-label': 'Enlarged image' });
+        var close = make('button', { type: 'button', 'class': 'ep-lightbox-close', 'aria-label': 'Close enlarged image' }, 'Close');
+        var copy = make('img', { 'class': 'ep-lightbox-img', src: img.currentSrc || img.src, alt: img.alt });
+        dialog.append(copy, close);
+        document.body.append(dialog);
         document.body.classList.add('lightbox-open');
-        $overlay.on('close', function () {
+        dialog.addEventListener('close', function () {
           document.body.classList.remove('lightbox-open');
-          $overlay.remove();
-          $img[0].focus({preventScroll: true});
+          dialog.remove();
+          img.focus({ preventScroll: true });
         });
-        $close.on('click', function () { $overlay[0].close(); });
-        $overlay.on('click', function (event) {
-          if (event.target === $overlay[0]) $overlay[0].close();
-        });
-        $overlay[0].showModal();
-        $close[0].focus();
-      }
-      $img.on('click', openLightbox).on('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(); }
+        close.addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+        dialog.showModal();
+        close.focus();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
       });
     });
   }
 
-});
-
-/* A cinema film in an iframe asks for the whole screen where the browser has
-   no fullscreen for it (iPhone Safari gives that only to a <video>): lift its
-   frame over the page, the way a video player fills the screen, and put it
-   back when the film asks again. Same origin only; a film embedded on another
-   site falls back to opening on its own page. See assets/js/cinema/engine.js. */
-window.addEventListener('message', function (e) {
-  if (e.origin !== location.origin || !e.data || e.data.type !== 'cinema:fullscreen') return;
-  var frames = document.querySelectorAll('iframe');
-  for (var i = 0; i < frames.length; i++) {
-    if (frames[i].contentWindow !== e.source) continue;
-    var box = frames[i].closest('.lab-film__frame') || frames[i];
-    box.classList.toggle('is-pseudo-fs', !!e.data.on);
-    document.documentElement.classList.toggle('cin-fs-lock', !!e.data.on);
-  }
-});
+  /* --------------------------------------------- a film asks for full screen
+     Where the browser has none for it (iPhone Safari gives that only to a
+     <video>), the film's frame is lifted over the page, the way a video player
+     fills the screen, and put back when the film asks again. Same origin only; a
+     film embedded on another site opens on its own page instead. See
+     assets/js/cinema/engine.js. */
+  window.addEventListener('message', function (event) {
+    if (event.origin !== location.origin || !event.data || event.data.type !== 'cinema:fullscreen') return;
+    all('iframe').forEach(function (frame) {
+      if (frame.contentWindow !== event.source) return;
+      (frame.closest('.lab-film__frame') || frame).classList.toggle('is-pseudo-fs', !!event.data.on);
+      document.documentElement.classList.toggle('cin-fs-lock', !!event.data.on);
+    });
+  });
+})();

@@ -3,8 +3,9 @@
   evidence: who wrote it, where it appeared, what it found, and where to see
   it, so each entry carries its authors (the owner in bold), its venue and
   year, one line, and its links. The left column is the film that shows the
-  work when there is one, and otherwise a tile naming the venue, so every row
-  lines up. The picture's link repeats the Film link, so it is hidden from
+  work when there is one, otherwise a drawing of it (picture: in the front
+  matter, drawn in scripts/covers/), and a tile naming the venue as a last
+  resort, so every row lines up. The picture's link repeats the Film link, so it is hidden from
   assistive tech and the tab order.
 {% endcomment %}
 {% assign year = post.date | date: "%Y" %}
@@ -20,7 +21,7 @@
 {% else %}
   {% assign pub_excerpt = post.excerpt | markdownify | strip_html | truncatewords: 40 %}
 {% endif %}
-<article class="pub" itemscope itemtype="https://schema.org/ScholarlyArticle">
+<article class="pub">
   {% if post.film.image %}
     <a class="pub__media{% if post.preview_video %} pub__media-preview-enabled{% endif %}"{% if post.preview_video %} data-preview="true"{% endif %} href="{{ post.film.url | relative_url }}" tabindex="-1" aria-hidden="true">
       <img src="{{ '/images/cards/' | append: post.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336" loading="lazy" decoding="async">
@@ -34,6 +35,8 @@
       {% endif %}
       <span class="media__badge media__badge--play">Film · {{ post.film.length }}</span>
     </a>
+  {% elsif post.picture %}
+    <a class="pub__media pub__media--still" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/cards/' | append: post.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336" loading="lazy" decoding="async"></a>
   {% else %}
     <div class="pub__media pub__media--tile" aria-hidden="true">
       <span class="pub__tile-venue">{{ post.venue_short | default: post.venue }}</span>
@@ -41,7 +44,7 @@
     </div>
   {% endif %}
   <div class="pub__body">
-    <h3 class="pub__title" itemprop="headline"><a href="{{ post.url | relative_url }}" rel="permalink">{{ post.title }}</a></h3>
+    <h3 class="pub__title"><a href="{{ post.url | relative_url }}" rel="permalink">{{ post.title }}</a></h3>
     {% if post.author_list %}
       <p class="pub__authors">
         {%- for a in post.author_list -%}
@@ -50,8 +53,8 @@
         {%- endfor -%}
       </p>
     {% endif %}
-    <p class="pub__venue"><i>{{ post.venue }}</i>, {{ year }}{% if is_first_author %} &middot; <span class="pub__badge-fa">{% if post.pub_type == "thesis" %}Sole Author{% else %}First Author{% endif %}</span>{% endif %}{% if post.open_access %} &middot; <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
-    <p class="pub__desc" itemprop="description">{{ pub_excerpt }}</p>
+    <p class="pub__venue"><i>{{ post.venue }}</i>, {{ year }}{% if is_first_author and post.pub_type != "thesis" %} &middot; <span class="pub__badge-fa">First Author</span>{% endif %}{% if post.open_access %} &middot; <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
+    <p class="pub__desc">{{ pub_excerpt }}</p>
     <p class="pub__links">
       {%- if post.paperurl -%}<a href="{{ post.paperurl }}">{% if post.pub_type == "thesis" %}Full text{% elsif post.pub_type == "report" %}Report{% else %}Paper{% endif %}</a>{%- endif -%}
       {%- if post.code -%}<a href="{{ post.code }}">Code</a>{%- endif -%}

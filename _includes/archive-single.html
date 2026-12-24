@@ -13,7 +13,7 @@
 {% endif %}
 
 <div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+  <article class="archive__item">
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
         <img src=
@@ -26,7 +26,7 @@
       </div>
     {% endif %}
 
-    <h2 class="archive__item-title" itemprop="headline">
+    <h2 class="archive__item-title">
       {% if post.link %}
         <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
       {% else %}
@@ -38,8 +38,9 @@
       <p>Published in <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
     {% elsif post.date %}
       <p class="page__meta">
-        <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time>
+        <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%-d %B %Y" }}</time>
         {% if post.read_time %} &middot; {% include read-time.html %}{% endif %}
+        {% if site.data.post_audio[post.slug] %} &middot; <span class="archive__listen">Listen {{ site.data.post_audio[post.slug].length }}</span>{% endif %}
       </p>
     {% endif %}
 
@@ -50,9 +51,9 @@
     {% endif %}
     
     {% if site.read_more == 'enabled' %}
-      <p class="archive__item-excerpt" itemprop="description">{{ archive_excerpt }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p>
+      <p class="archive__item-excerpt">{{ archive_excerpt }} <strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p>
     {% else %}
-      <p class="archive__item-excerpt" itemprop="description">{{ archive_excerpt }}</p>
+      <p class="archive__item-excerpt">{{ archive_excerpt }}</p>
     {% endif %}
     
     {% if post.collection == 'publications' and post.citation %}

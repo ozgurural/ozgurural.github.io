@@ -1,7 +1,15 @@
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', '{{ site.analytics.google.tracking_id }}', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  /* The library is 158 KB on the wire, the largest file on most pages, so it
+     starts once the page has loaded; the queue above keeps the visit until
+     then. (Block comments only: the compress layout joins these lines.) */
+  addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}';
+    document.head.appendChild(s);
+  });
 </script>
