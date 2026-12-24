@@ -1,0 +1,24 @@
+{%- comment -%}
+  The top of a publication's own page: who wrote it, where it appeared, and the
+  ways to it. Someone arriving from a search or a CV met the venue and nothing
+  else, with the paper, code and film links at the foot of the page.
+{%- endcomment -%}
+<div class="pub-head">
+  {% if page.author_list %}
+  <p class="pub__authors">
+    {%- for a in page.author_list -%}
+      {%- if a.family == "Ural" and a.given == "Ozgur" -%}<strong>{{ a.given }} {{ a.family }}</strong>{%- else -%}{{ a.given }} {{ a.family }}{%- endif -%}
+      {%- unless forloop.last -%}, {% endunless -%}
+    {%- endfor -%}
+  </p>
+  {% endif %}
+  <p class="pub__venue"><i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}{% if page.open_access %} &middot; <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
+  <p class="pub__links">
+    {%- if page.paperurl -%}<a href="{{ page.paperurl }}">{% if page.pub_type == "thesis" %}Full text{% elsif page.pub_type == "report" %}Report{% else %}Paper{% endif %}</a>{%- endif -%}
+    {%- if page.pdf -%}<a href="{{ page.pdf }}">PDF</a>{%- endif -%}
+    {%- if page.code -%}<a href="{{ page.code }}">Code</a>{%- endif -%}
+    {%- if page.film.url -%}<a href="{{ page.film.url | relative_url }}">Film</a>{%- endif -%}
+    {%- if page.slides -%}<a href="{{ page.slides | relative_url }}">Slides</a>{%- endif -%}
+    {%- if page.bibkey -%}<a href="#cite-this-work">Cite</a>{%- endif -%}
+  </p>
+</div>

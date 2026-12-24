@@ -128,9 +128,11 @@ $(document).ready(function () {
     });
   }
 
-  // 3. Smooth Scroll Animations (Fade-in-up)
+  // 3. Entries below the first screen rise into place as they are reached.
+  // They are never hidden beforehand (see .ep-fade-in-visible), so the observer
+  // looks 40px past the window and the motion starts just out of sight.
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    var observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+    var observerOptions = { root: null, rootMargin: '0px 0px 40px 0px', threshold: 0 };
     var fadeObserver = new IntersectionObserver(function(entries, observer) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
@@ -141,6 +143,7 @@ $(document).ready(function () {
     }, observerOptions);
     
     $('.lab-card, .ep-stats > li, .archive__item').each(function() {
+      if (this.getBoundingClientRect().top < window.innerHeight) return;
       $(this).addClass('ep-fade-in');
       fadeObserver.observe(this);
     });

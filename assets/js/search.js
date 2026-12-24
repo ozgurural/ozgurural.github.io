@@ -80,7 +80,10 @@
   function labelFor(url) {
     if (/\/publication\//.test(url)) return "Publication";
     if (/\/lab\//.test(url)) return "Research Lab";
-    if (/\/posts\//.test(url)) return "Field Notes";
+    if (/\/(posts|blog)\//.test(url)) return "Field Notes";
+    if (/\/projects\//.test(url)) return "Projects";
+    if (/\/talks\//.test(url)) return "Talks";
+    if (/\/films\//.test(url)) return "Film";
     if (url === "/" || /\/about/.test(url)) return "About";
     return "Page";
   }

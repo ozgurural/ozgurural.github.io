@@ -703,7 +703,7 @@
   gap: 0.4rem;
   margin: 0.7rem 0 0;
 }
-.pub .pub__links a {
+:is(.pub, .pub-head) .pub__links a {
   display: inline-block;
   padding: 0.32rem 0.7rem;
   border: 1px solid var(--ds-line);
@@ -717,9 +717,9 @@
   text-decoration: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-.pub .pub__links a::after { content: none; }
-.pub .pub__links a:hover,
-.pub .pub__links a:focus-visible { border-color: var(--ds-accent); background: rgba(56, 189, 248, 0.08); }
+:is(.pub, .pub-head) .pub__links a::after { content: none; }
+:is(.pub, .pub-head) .pub__links a:hover,
+:is(.pub, .pub-head) .pub__links a:focus-visible { border-color: var(--ds-accent); background: rgba(56, 189, 248, 0.08); }
 @media (max-width: 640px) {
   .pub { grid-template-columns: 1fr; gap: 0.8rem; }
   .pub__media--tile { display: none; }
@@ -728,6 +728,10 @@
   .pub__media img { transition: none; }
   .pub:hover .pub__media img { transform: none; }
 }
+
+/* The same facts at the top of a publication's own page (_includes/pub-head.html) */
+.pub-head { margin: -0.4rem 0 2rem; }
+.pub-head .pub__authors, .pub-head .pub__venue { font-size: 1rem; }
 
 /* --------------------------------------------------------------------------
    Publications category jump bar
@@ -1628,10 +1632,16 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   text-decoration: none;
   font-weight: 600;
 }
+/* the film is what the page is for: title, back link and label sit close above
+   it, so more of the player is on the first screen */
+.lab-card.lab-experiment { padding-top: 0.9rem; }
+.lab-experiment > .ep-eyebrow { margin-bottom: 0.3rem; }
+.lab-experiment > .lab-film { margin-top: 0.7rem; }
+.lab-film__frame + .lab-card__lead { margin-top: 1.4rem; }
 
 /* ==========================================================================
    LAB FILM — cinematic, manim-style explainer player (.labf*)
@@ -1675,12 +1685,9 @@ button:focus-visible {
 }
 html.cin-fs-lock, html.cin-fs-lock body { overflow: hidden; }
 html.cin-fs-lock #main { z-index: 2147483000; }
-// The fade-in on the section keeps an identity transform and will-change:
-// transform, which makes a fixed box fixed to the section, not the screen
-// (the film landed at 16,224 instead of 0,0).
-// Disable the transition too: interpolating to none keeps an identity matrix
-// for 0.6s, so the entering player is still offset and its controls are clipped.
-html.cin-fs-lock .ep-fade-in { transform: none !important; will-change: auto !important; transition: none !important; }
+// A transform on the section makes a fixed box fixed to the section, not the
+// screen (the film landed at 16,224 instead of 0,0), so its reveal stops here.
+html.cin-fs-lock .ep-fade-in-visible { animation: none !important; }
 
 // a cinema film (/films/<slug>/) shown in the same frame
 .lab-film__frame--cinema iframe {
@@ -1702,7 +1709,7 @@ html.cin-fs-lock .ep-fade-in { transform: none !important; will-change: auto !im
   border-top: 2px solid var(--ds-accent);
   border-radius: var(--ds-radius-sm);
 }
-.lab-lvd__facts-title {
+.page__content .lab-lvd__facts-title {
   margin: 0 0 0.9rem;
   font-family: var(--ds-font-mono);
   font-size: 0.72rem;
@@ -1719,7 +1726,7 @@ html.cin-fs-lock .ep-fade-in { transform: none !important; will-change: auto !im
   letter-spacing: -0.01em;
   color: var(--ds-ink);
 }
-.lab-lvd__facts dd { margin: 0.15rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--ds-muted); }
+.lab-lvd__facts dd { margin: 0.15rem 0 0; font-size: 0.84rem; line-height: 1.4; color: var(--ds-muted); }
 @media (min-width: 601px) and (max-width: 1099px) {
   .lab-lvd__facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
 }
@@ -2044,10 +2051,9 @@ html.cin-fs-lock .ep-fade-in { transform: none !important; will-change: auto !im
   font-family: var(--ds-font-mono);
   font-size: 0.72rem; color: var(--ds-muted);
 }
-.lab-film__alt {
+.page__content .lab-film__alt {
   margin: 0.7rem 0 0;
-  font-family: var(--ds-font-mono);
-  font-size: 0.72rem; color: var(--ds-muted);
+  font-size: 0.95rem; line-height: 1.6; color: var(--ds-muted);
 }
 .lab-film__legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .lab-film__legend i {
@@ -2598,16 +2604,13 @@ details.ep-concept[open] .desc {
   transition: width 0.1s ease-out;
 }
 
-/* Smooth Fade-in Animations */
-.ep-fade-in {
-  opacity: 0;
-  transform: translateY(15px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.ep-fade-in.ep-fade-in-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Entries further down a page rise into place as they are reached. The motion
+   is an animation that starts then, never a hidden starting state: with one, 11
+   of the 14 field notes were missing from a print, a full-page capture and any
+   reader that does not scroll. */
+.ep-fade-in-visible { animation: ep-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes ep-rise {
+  from { opacity: 0; transform: translateY(15px); }
 }
 
 /* Back to Top Button */
@@ -2704,11 +2707,7 @@ details.ep-concept[open] .desc {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ep-fade-in, .ep-fade-in.ep-fade-in-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .ep-fade-in-visible { animation: none; }
   .ep-back-to-top, .ep-progress-bar, .page__content img.ep-zoomable {
     transition: none;
   }
@@ -2735,14 +2734,14 @@ details.ep-concept[open] .desc {
 /* Keep prose links below component styles in the cascade. The form submit
    control extends .btn, so an unwrapped :not(.btn) also acquires an ID
    exclusion during Sass compilation; :where keeps that specificity at zero. */
-.page__content :where(p, li) a:where(:not(.btn)) {
+:is(.page__content, .archive) :where(p, li) a:where(:not(.btn)) {
   position: relative;
   text-decoration: none;
   font-weight: 500;
   color: var(--ds-accent-2);
   transition: color 0.2s ease;
 }
-.page__content :where(p, li) a:where(:not(.btn))::after {
+:is(.page__content, .archive) :where(p, li) a:where(:not(.btn))::after {
   content: "";
   position: absolute;
   width: 100%;
@@ -2754,10 +2753,10 @@ details.ep-concept[open] .desc {
   transform-origin: bottom right;
   transition: transform 0.3s ease;
 }
-.page__content :where(p, li) a:where(:not(.btn)):hover {
+:is(.page__content, .archive) :where(p, li) a:where(:not(.btn)):hover {
   color: var(--ds-accent);
 }
-.page__content :where(p, li) a:where(:not(.btn)):hover::after {
+:is(.page__content, .archive) :where(p, li) a:where(:not(.btn)):hover::after {
   transform: scaleX(1);
   transform-origin: bottom left;
   background-color: var(--ds-accent);
@@ -2962,6 +2961,99 @@ body.labf-embed .labf__chrome { display: none; }
   }
   .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) > :not(.media) { grid-column: 2; }
 }
+
+/* A text-only card alone on its row runs the full width. A card marked tall
+   takes two rows instead, so a long list has two short cards beside it rather
+   than a hole under one of them. */
+@container (min-width: 39rem) {
+  .ep-cards--two:not(:has(> .ep-cards__lead)):not(:has(> .ep-cards__tall)) > li:last-child:nth-child(odd):not(:has(> .media)) { grid-column: 1 / -1; }
+  .ep-cards--two > .ep-cards__tall { grid-row: span 2; }
+}
+
+/* One smaller piece of work, said in a line rather than given a section. */
+.page__content .ep-also { margin: -0.25rem 0 0; font-size: 0.95rem; color: var(--ds-muted); max-width: var(--ds-measure); }
+
+/* Designs that are not built stay one click away from the work that is. */
+.ep-proposals > summary {
+  width: fit-content;
+  min-height: 28px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ds-accent-2);
+}
+.ep-proposals[open] > summary { margin-bottom: 0.9rem; }
+
+/* Sharing is an offer, not the loudest thing on the page: five brand colours
+   at the foot of a paper outshouted its own links. */
+.page__share .btn {
+  margin: 0 0.15rem 0.35rem 0;
+  border: 1px solid var(--ds-line);
+  background: transparent;
+  box-shadow: none;
+  font-weight: 500;
+  color: var(--ds-body);
+}
+.page__share .btn:hover,
+.page__share .btn:focus-visible {
+  border-color: var(--ds-accent);
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--ds-accent);
+}
+
+/* The pager says where it leads. Two bare words said nothing, and at either end
+   of the list one of them was a link to nowhere. */
+.pagination--titled {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.pagination--titled::after { content: none; }
+.pagination--titled .pagination--pager {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ds-body);
+}
+.pagination--titled .pagination--pager:hover { border-color: var(--ds-accent); color: var(--ds-accent); }
+.pagination--titled .pagination--pager[rel="next"] { grid-column: 2; text-align: right; }
+.pagination__dir {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+@media (max-width: 600px) {
+  .pagination--titled { grid-template-columns: 1fr; }
+  .pagination--titled .pagination--pager[rel="next"] { grid-column: 1; text-align: left; }
+}
+
+/* The player's sound and voice buttons used emoji, which Apple devices draw in
+   colour (a red slash on a dark player). The glyph stays as the text; what is
+   seen is a one-colour icon that follows the button. */
+.labf__btn[data-role="mute"],
+.labf__btn[data-role="voice"] { font-size: 0; place-content: center; }
+.labf__btn[data-role="mute"]::after,
+.labf__btn[data-role="voice"]::after {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.labf__btn[data-role="mute"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E"); }
+.labf__btn[data-role="mute"][aria-pressed="true"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='m16 9 6 6m0-6-6 6'/%3E%3C/svg%3E"); }
+.labf__btn[data-role="voice"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z'/%3E%3Cpath d='M9 11h8M9 14h5'/%3E%3C/svg%3E"); }
 
 // Listen to a post: a static track from scripts/narrate-post.py, fetched only
 // when it is played.

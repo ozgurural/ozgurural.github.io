@@ -48,6 +48,15 @@
                cursor: pointer; display: grid; place-items: center; }
     .cin-btn:focus-visible { outline: 2px solid #6fd3ff; outline-offset: 2px; }
     .cin-btn[hidden] { display: none; }
+    /* The sound glyphs are emoji, which Apple devices draw in colour (a red
+       slash over the film). They stay as the text; what is seen is one colour. */
+    .cin-btn[data-act="sound"] { font-size: 0; place-content: center; }
+    .cin-btn[data-act="sound"]::before, .cin-hint::before {
+      content: ""; display: inline-block; width: 18px; height: 18px; background: currentColor;
+      -webkit-mask: var(--sound) center / contain no-repeat; mask: var(--sound) center / contain no-repeat; }
+    .cin-btn[data-act="sound"], .cin-hint { --sound: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E"); }
+    .cin-btn[data-act="sound"][aria-label="Sound on"] { --sound: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='m16 9 6 6m0-6-6 6'/%3E%3C/svg%3E"); }
+    .cin-hint::before { width: 15px; height: 15px; margin-right: 6px; vertical-align: -3px; }
     .cin-btn--cc { font: 700 12px/1 "Inter", sans-serif; letter-spacing: .04em; }
     .cin-btn--cc[aria-pressed="true"] { background: rgba(111,211,255,.25); border-color: #6fd3ff; }
     .cin-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(160,200,255,.18); cursor: pointer; position: relative; }
@@ -78,6 +87,7 @@
     @media (max-height: 480px), (max-width: 480px) {
       .cin-controls { gap: 8px; padding: 6px 8px; }
       .cin-btn { width: 30px; height: 30px; font-size: 12px; }
+      .cin-btn[data-act="sound"]::before { width: 15px; height: 15px; }
       .cin-links { top: 2px; right: 6px; font-size: 10px; letter-spacing: .03em; }
       .cin-links a { margin-left: 2px; padding: 6px 3px; }
       .cin-hint { top: 6px; font-size: 11px; padding: 6px 10px; }
@@ -96,7 +106,7 @@
     <nav class="cin-links" aria-label="Sources">
       {% for l in page.links %}<a href="{{ l.url }}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% else %} target="_top"{% endif %}>{{ l.label }}</a>{% endfor %}
     </nav>
-    <button class="cin-hint" type="button" data-act="sound">&#128266; Tap for sound</button>
+    <button class="cin-hint" type="button" data-act="sound">Tap for sound</button>
     <div class="cin-rotate" aria-hidden="true">&#8635; Turn your phone sideways</div>
     <div class="cin-controls">
       <button class="cin-btn" type="button" data-act="play" aria-label="Play">&#9654;</button>

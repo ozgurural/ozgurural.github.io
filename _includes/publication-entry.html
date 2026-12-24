@@ -53,7 +53,7 @@
     <p class="pub__venue"><i>{{ post.venue }}</i>, {{ year }}{% if is_first_author %} &middot; <span class="pub__badge-fa">{% if post.pub_type == "thesis" %}Sole Author{% else %}First Author{% endif %}</span>{% endif %}{% if post.open_access %} &middot; <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
     <p class="pub__desc" itemprop="description">{{ pub_excerpt }}</p>
     <p class="pub__links">
-      {%- if post.paperurl -%}<a href="{{ post.paperurl }}">{% if post.paperurl contains '.pdf' %}PDF{% else %}Paper{% endif %}</a>{%- endif -%}
+      {%- if post.paperurl -%}<a href="{{ post.paperurl }}">{% if post.pub_type == "thesis" %}Full text{% elsif post.pub_type == "report" %}Report{% else %}Paper{% endif %}</a>{%- endif -%}
       {%- if post.code -%}<a href="{{ post.code }}">Code</a>{%- endif -%}
       {%- if post.film.url -%}<a href="{{ post.film.url | relative_url }}">Film</a>{%- endif -%}
       {%- if post.slides -%}<a href="{{ post.slides | relative_url }}">Slides</a>{%- endif -%}

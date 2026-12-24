@@ -17,7 +17,7 @@
   <div class="author__content">
     <div class="author__name h3">{{ author.name }}</div>
     {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
-    {% if author.bio %}<p class="author__bio">{{ author.bio | replace: "U.S. Ph.D. (Embry-Riddle)", '<span class="author__nw">U.S. Ph.D. (Embry-Riddle)</span>' }}</p>{% endif %}
+    {% if author.bio %}{% assign bio_lines = author.bio | split: " | " %}<p class="author__bio">{% for line in bio_lines %}<span class="author__line">{{ line }}</span> {% endfor %}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">

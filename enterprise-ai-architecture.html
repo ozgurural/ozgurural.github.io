@@ -6201,7 +6201,7 @@ body.exec-only .arch-reveal-wrap .arch-reveal-btn:hover {
     border: 1px solid rgba(168, 121, 74, 0.45);
     background: linear-gradient(135deg, rgba(168, 121, 74, 0.12), rgba(168, 121, 74, 0.04));
     color: #e6eaf2;
-    font-size: 12px; font-weight: 600;
+    font-family: inherit; font-size: 12px; font-weight: 600;
     cursor: pointer;
     transition: background 200ms, border-color 200ms, transform 200ms, box-shadow 200ms;
 }
@@ -6376,7 +6376,7 @@ body.exec-only .arch-reveal-wrap .arch-reveal-btn:hover {
 }
 
 #architecture-view .zone-label-svg {
-    fill: rgba(220, 236, 255, 0.22) !important;
+    fill: rgba(220, 236, 255, 0.66) !important;
     font-size: 10px !important;
     letter-spacing: 2.2px !important;
 }
@@ -8734,14 +8734,14 @@ body.architecture-focus #architecture-view {
     body.architecture-focus #architecture-view > .arch-flow-status,
     body.architecture-focus #architecture-view > .arch-diagram-wrap,
     body.architecture-focus #architecture-view > .arch-trust-strip {
-        width: 358px !important;
-        max-width: 358px !important;
+        width: calc(100dvw - 32px) !important;
+        max-width: calc(100dvw - 32px) !important;
     }
 
     body.architecture-focus #architecture-view .arch-scenario-pills--segmented,
     body.architecture-focus #architecture-view .arch-phase-bar--slim {
-        width: 358px !important;
-        max-width: 358px !important;
+        width: calc(100dvw - 32px) !important;
+        max-width: calc(100dvw - 32px) !important;
     }
 
     body.architecture-focus #architecture-view .arch-scenario-pills--segmented {
