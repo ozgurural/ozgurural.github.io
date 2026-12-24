@@ -259,6 +259,26 @@ body { color: var(--ink); font-family: var(--text); -webkit-font-smoothing: anti
 .hint.show { opacity: 1; }
 .hint kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line-2); margin: 0 2px; color: var(--ink-2); }
 
+/* The way back to the site. It shows while the pointer moves or a finger is on
+ * the screen, and always where there is room for it above an upright slide. */
+.deck-exit { position: fixed; left: 14px; top: 12px; z-index: 80; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-family: var(--ui); font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; background: rgba(8, 14, 22, 0.86); border: 1px solid var(--line-2); opacity: 0; transition: opacity 0.3s; }
+html.awake .deck-exit, .deck-exit:focus-visible { opacity: 1; }
+.deck-exit:hover { border-color: var(--blue-3); }
+html.print .deck-exit, .overview .deck-exit { display: none; }
+@media (orientation: portrait) and (max-width: 760px) {
+	.deck-exit { opacity: 1; }
+	.hint { opacity: 1; top: calc(50% + 28.125vw + 18px); bottom: auto; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+}
+/* Less motion: a slide arrives as its press leaves it. */
+html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
+html.still [data-anim] { opacity: 1; }
+html.still .draw { stroke-dashoffset: 0 !important; }
+html.still .scan, html.still .beam, html.still .pulse { display: none; }
+html.still .hit, html.still #s-answer .log .ln, html.still #s-answer .model .st, html.still .words i b { opacity: 1; }
+html.still #s-answer .model.m1 { border-color: rgba(226, 100, 63, 0.7); }
+html.still #s-answer .model.m2 { border-color: rgba(143, 220, 195, 0.7); }
+html.still #s-bounds .packet { opacity: 1; transform: translateX(80px); }
+
 /* ── Print: every slide, final state, one per page ─────────── */
 @page { size: 1920px 1080px; margin: 0; }
 html.print, html.print body { overflow: visible; height: auto; background: var(--bg); }
@@ -852,7 +872,7 @@ html.print .stage .slide-foot { display: flex; }
 		<h2 class="h2" data-anim="up" style="--d:.15s">The answer is in there.<br><span class="grad">Somewhere.</span></h2>
 	</div>
 	<div class="facts">
-		<div class="fact" data-anim="up" style="--d:.45s"><b>10</b><span>locations on the file shares, in folders only their owners know</span></div>
+		<div class="fact" data-anim="up" style="--d:.45s"><b>Many</b><span>places on the file shares, in folders only their owners know</span></div>
 		<div class="fact" data-anim="up" style="--d:.6s"><b>6</b><span>formats: PDF, Word, Excel, PowerPoint, notes and plain text</span></div>
 		<div class="fact" data-anim="up" style="--d:.75s"><b>Scans</b><span>manuals that are photographs of paper, unreadable to search</span></div>
 	</div>
@@ -1008,7 +1028,7 @@ html.print .stage .slide-foot { display: flex; }
 		<div class="node" data-anim="right" style="left:1100px;top:88px;width:580px;--d:.7s">
 			<div class="t"><svg class="i"><use href="#i-database"/></svg>Index</div>
 			<div class="s">Qdrant, embedded. Every passage, each with a meaning vector and a keyword vector.</div>
-			<div class="pills"><span>bge-small embeddings</span><span>MiniLM reranker</span><span>ONNX, on CPU</span></div>
+			<div class="pills"><span>embedding model</span><span>cross-encoder reranker</span><span>ONNX, on CPU</span></div>
 		</div>
 		<div class="node" data-anim="right" style="left:1100px;top:340px;width:580px;--d:.8s">
 			<div class="t"><svg class="i"><use href="#i-sparkles"/></svg>Models</div>
@@ -1186,8 +1206,8 @@ html.print .stage .slide-foot { display: flex; }
 	<div class="layers">
 		<div class="layer" data-anim="up" style="--d:.3s"><div class="lh"><svg class="i"><use href="#i-monitor"/></svg><b>Interface</b></div><span class="for">The page, the documents beside it, answers rendered safely</span><div class="techs"><span>SvelteKit</span><span>TypeScript</span><span>Tailwind CSS</span><span>pdf.js</span><span>marked + DOMPurify</span></div></div>
 		<div class="layer" data-anim="up" style="--d:.4s"><div class="lh"><svg class="i"><use href="#i-server"/></svg><b>Service</b></div><span class="for">One service: the API and the page on one port</span><div class="techs"><span>Python 3.11</span><span>FastAPI</span><span>Uvicorn</span><span>Pydantic</span></div></div>
-		<div class="layer" data-anim="up" style="--d:.5s"><div class="lh"><svg class="i"><use href="#i-text-search"/></svg><b>Search</b></div><span class="for">Meaning, exact words and the careful reader, on the CPU</span><div class="techs"><span>Qdrant, embedded</span><span>fastembed</span><span>ONNX Runtime</span><span>bge-small</span><span>BM25</span><span>MiniLM</span></div></div>
-		<div class="layer" data-anim="up" style="--d:.6s"><div class="lh"><svg class="i"><use href="#i-sparkles"/></svg><b>Answers</b></div><span class="for">Hosted for speed, our own when nothing may leave</span><div class="techs"><span class="cloud">hosted models</span><span class="onprem">llama.cpp</span><span class="onprem">a small local model</span></div></div>
+		<div class="layer" data-anim="up" style="--d:.5s"><div class="lh"><svg class="i"><use href="#i-text-search"/></svg><b>Search</b></div><span class="for">Meaning, exact words and the careful reader, on the CPU</span><div class="techs"><span>Qdrant, embedded</span><span>fastembed</span><span>ONNX Runtime</span><span>embedding model</span><span>BM25</span><span>cross-encoder</span></div></div>
+		<div class="layer" data-anim="up" style="--d:.6s"><div class="lh"><svg class="i"><use href="#i-sparkles"/></svg><b>Answers</b></div><span class="for">Hosted for speed, our own when nothing may leave</span><div class="techs"><span class="cloud">hosted models</span><span class="onprem">a small local model</span></div></div>
 		<div class="layer" data-anim="up" style="--d:.7s"><div class="lh"><svg class="i"><use href="#i-file-text"/></svg><b>Documents</b></div><span class="for">Every format read, scans included</span><div class="techs"><span>pypdf</span><span>pdfium</span><span>Tesseract OCR</span><span>python-docx</span><span>openpyxl</span><span>python-pptx</span><span>mammoth</span></div></div>
 		<div class="layer" data-anim="up" style="--d:.8s"><div class="lh"><svg class="i"><use href="#i-shield-check"/></svg><b>Running and checks</b></div><span class="for">Recorded, deployed in one command, checked on every release</span><div class="techs"><span>SQLite</span><span>Windows service, WinSW</span><span>PowerShell</span><span>pytest</span><span>golden questions</span></div></div>
 	</div>
@@ -1672,6 +1692,10 @@ html.print .stage .slide-foot { display: flex; }
 	const params = new URLSearchParams(location.search);
 	const printing = params.has('print');
 	const hooks = (window.DeckHooks = window.DeckHooks || {});
+	// Someone who asked their system for less motion gets each slide at rest,
+	// and a play button on a recording instead of one that starts by itself.
+	const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.documentElement.classList.toggle('still', calm);
 	let index = 0;
 	let step = 0;
 	let started = Date.now();
@@ -1755,10 +1779,25 @@ html.print .stage .slide-foot { display: flex; }
 	const notes = el('div', 'notes');
 	document.body.append(notes);
 	const hint = el('div', 'hint');
-	hint.innerHTML = '<kbd>→</kbd> next <kbd>←</kbd> back <kbd>F</kbd> fullscreen <kbd>O</kbd> overview';
+	hint.innerHTML = matchMedia('(pointer: coarse)').matches ? 'Tap for the next step, swipe right to go back.<br>Turn the phone sideways for a larger slide.' : '<kbd>→</kbd> next <kbd>←</kbd> back <kbd>F</kbd> full screen <kbd>O</kbd> overview, or click';
 	document.body.append(hint);
 	setTimeout(() => hint.classList.add('show'), 600);
 	setTimeout(() => hint.classList.remove('show'), 6000);
+
+	// ── The way back to the site ──────────────────────────────
+	const root = document.documentElement;
+	const exit = el('a', 'deck-exit');
+	exit.href = '/projects/avion-assistant/';
+	exit.textContent = '← Avion Assistant';
+	document.body.prepend(exit);
+	let idle = 0;
+	const wake = () => {
+		root.classList.add('awake');
+		clearTimeout(idle);
+		idle = setTimeout(() => root.classList.remove('awake'), 3500);
+	};
+	['pointermove', 'touchstart'].forEach((t) => document.addEventListener(t, wake, { passive: true }));
+	wake();
 
 	const grid = el('div', 'overview-grid');
 	document.body.append(grid);
@@ -1852,6 +1891,7 @@ html.print .stage .slide-foot { display: flex; }
 
 	function enter(s, direction) {
 		s.querySelectorAll('video').forEach((v) => {
+			if (calm) { v.controls = true; return; }
 			try {
 				v.currentTime = 0;
 				const p = v.play();
@@ -1862,6 +1902,7 @@ html.print .stage .slide-foot { display: flex; }
 		s.querySelectorAll('svg').forEach((svg) => {
 			try {
 				svg.setCurrentTime(0);
+				if (calm) return svg.pauseAnimations();
 				svg.unpauseAnimations();
 			} catch (e) {}
 			svg.querySelectorAll('animate, animateMotion, animateTransform, set').forEach((a) => {
@@ -1871,7 +1912,8 @@ html.print .stage .slide-foot { display: flex; }
 			});
 		});
 		const hook = hooks[s.id];
-		if (hook && hook.enter) hook.enter(s, direction);
+		if (calm && hook && ['s-ingest', 's-search', 's-answer', 's-work'].includes(s.id)) hook.finish(s);
+		else if (hook && hook.enter) hook.enter(s, direction);
 	}
 
 	function leave(s) {
@@ -1888,6 +1930,7 @@ html.print .stage .slide-foot { display: flex; }
 		const delay = +(node.dataset.delay || 0);
 		const from = parseFloat(node.dataset.from || 0);
 		const fmt = new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+		if (calm) { node.textContent = fmt.format(target); return; }
 		const t0 = performance.now() + delay;
 		node.textContent = fmt.format(from);
 		function frame(now) {
@@ -1961,6 +2004,8 @@ html.print .stage .slide-foot { display: flex; }
 	document.addEventListener('keydown', (e) => {
 		if (e.metaKey || e.ctrlKey || e.altKey) return;
 		const k = e.key;
+		// On a link or a button these two keys belong to it.
+		if ((k === 'Enter' || k === ' ') && e.target.closest && e.target.closest('a, button, video[controls]')) return;
 		if (document.documentElement.classList.contains('overview')) {
 			if (k === 'Escape' || k === 'o' || k === 'O') document.documentElement.classList.remove('overview');
 			return;
