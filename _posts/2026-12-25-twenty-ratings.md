@@ -22,6 +22,8 @@ Then I read the first twenty.
 
 Four came with a note saying what was wrong. The other sixteen were a click.
 
+<figure class="note-figure"><img src="/images/cards/note-ratings-large.webp" alt="Twenty small cards. Four are lit and carry lines of text; sixteen hold a single dot." width="1200" height="630" loading="lazy" decoding="async"><figcaption>The twenty ratings. The four with writing on them came with a note; every fix came from one of those.</figcaption></figure>
+
 Every fix that survived review came from one of those four notes. A click says that somebody was unhappy, and not whether the search found the wrong document, the answer misread the right one, or the question had no answer in the files at all. Those are three different repairs.
 
 Two of the ratings were about the same answer, and they disagreed.

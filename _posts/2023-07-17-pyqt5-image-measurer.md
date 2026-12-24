@@ -25,6 +25,8 @@ I wrote this tool for Dr. Görkem Şefik Fatihoğlu, a cardiologist, for that on
 2. Type what that distance is worth in reality, such as 0.2 seconds.
 3. From then on, every two clicks draw a line and print the real distance beside it. The measured image can be saved.
 
+<figure class="note-figure"><img src="/images/cards/note-ekg-large.webp" alt="A drawn EKG trace on its grid, with a caliper between two neighbouring beats." width="1200" height="630" loading="lazy" decoding="async"><figcaption>A drawing of the idea: the grid gives the scale, and the distance between two beats is read against it.</figcaption></figure>
+
 The arithmetic is one ratio. The reference gives a value per pixel, and every later distance is multiplied by it:
 
 ```python

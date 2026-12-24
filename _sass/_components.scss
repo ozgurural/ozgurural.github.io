@@ -2680,3 +2680,8 @@ body.labf-embed .labf__transport {
   .ep-essays__grid li:first-child { grid-column: 1 / -1; }
   .ep-essays__grid span { font-size: 0.92rem; padding: 0.6rem 0.7rem 0.7rem; }
 }
+
+/* A drawing inside a note, beside the sentence it draws. */
+.note-figure { display: block; margin: 1.75rem 0; }
+.note-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); }
+.note-figure figcaption { display: block; margin-top: 0.6rem; font-family: var(--ds-font-sans); font-size: 0.92rem; line-height: 1.5; color: var(--ds-muted); }

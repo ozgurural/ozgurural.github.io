@@ -39,6 +39,8 @@ Give the check a text much longer than you expect the window to be. If the answe
 
 My model stopped at about 700 characters. My passages were 1,500.
 
+<figure class="note-figure"><img src="/images/cards/note-passage-large.webp" alt="Fourteen lines of a passage. The first six and a half are lit, the rest are dark." width="1200" height="630" loading="lazy" decoding="async"><figcaption>One passage, to scale. The model had read the lit part.</figcaption></figure>
+
 ## Why nobody noticed
 
 Because nothing was missing from the screen. The full passage was stored, so the full passage was shown as the source. Only the vector was short-sighted: semantic search had been judging every passage by its opening.

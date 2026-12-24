@@ -28,6 +28,8 @@ For [SecurePoL](/publication/2025-secureproofoflearning) I needed a mark that co
 
 **Beside the task.** A small extra branch learns the mark while the classifier does its usual work.
 
+<figure class="note-figure"><img src="/images/cards/note-three-large.webp" alt="One small network drawn three times. In the first, one input and one output are marked; in the second, two connections; in the third, a small branch beside it." width="1200" height="630" loading="lazy" decoding="async"><figcaption>The same network three times: the mark in the answer to a secret question, in two of its numbers, and in a branch beside it.</figcaption></figure>
+
 ## What each one cost
 
 | Where the mark is | Accuracy lost | Extra training time |

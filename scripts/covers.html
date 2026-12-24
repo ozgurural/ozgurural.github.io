@@ -201,6 +201,12 @@ scenes['fig-gateway']=()=>{base();glow(560,315,320,'30,100,190',.26);
 // ---- pictures for the list of field notes: what each one measured ----
 // two weights carried the signature
 scenes['note-weights']=()=>{base();glow(600,315,380,'30,100,190',.28);net(600,315,[5,7,7,4],250,78,{r:15,edge:(c,i,j)=>(c===1&&i===2&&j===4)||(c===1&&i===5&&j===1)?AM:null})};
+// one network three times: the mark in an answer to a secret question, in two of its numbers, in a branch beside it
+scenes['note-three']=()=>{base();const X=[215,600,985];X.forEach(x=>glow(x,315,220,'30,100,190',.26));
+  const A=net(X[0],315,[3,5,3],108,92,{r:16,node:(c,i)=>(c===0&&i===2)||(c===2&&i===0)?AM:null});dash([[A[0][2][0]-92,A[0][2][1]],[A[0][2][0]-24,A[0][2][1]]],AM,.9,3,[9,9]);dash([[A[2][0][0]+24,A[2][0][1]],[A[2][0][0]+92,A[2][0][1]]],AM,.9,3,[9,9]);
+  net(X[1],315,[3,5,3],108,92,{r:16,edge:(c,i,j)=>(c===0&&i===2&&j===3)||(c===1&&i===1&&j===2)?AM:null});
+  const P=net(X[2]-34,315,[3,5,3],100,92,{r:16}),H=[[X[2]+160,500],[X[2]+160,562]];P[1].slice(3).forEach(a=>H.forEach(b=>line(a,b,2.2,AM,.7,5)));H.forEach(q=>{glow(q[0],q[1],46,AM,.5);dot(q[0],q[1],14,AM,1,8)});
+  [408,792].forEach(x=>line([x,150],[x,480],1.4,BL,.18))};
 // twenty ratings, and the four that came with a reason
 scenes['note-ratings']=()=>{base();const on=new Set([3,7,12,18]);for(let i=0;i<20;i++){const x=158+(i%7)*130,y=96+Math.floor(i/7)*156,k=on.has(i);if(k)glow(x+46,y+58,110,CY,.42);box(x,y,92,116,16,{fill:k?'#10304a':'#0b172b',rgb:k?'125,211,252':BL,a:k?1:.32,lw:k?3.6:2.2});if(k)[30,54,78].forEach((d,j)=>line([x+20,y+d],[x+(j===2?52:72),y+d],7,'214,240,255',.95));else dot(x+46,y+58,9,'90,120,165',.9)}};
 // 700 characters of 1,500: the part of the passage the model had read

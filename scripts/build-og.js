@@ -103,7 +103,7 @@ const COVERS = {
   blockrace: { card: 'block-race', og: 'og-block-race' },
   'fig-features': { card: 'pub-2024-features' },
   'fig-three': { card: 'pub-2025-dissertation' },
-  'fig-stream': { card: 'pub-2019-thesis' },
+  'fig-stream': { card: 'pub-2019-thesis', large: true },   // large: also at full size, for the text that explains it
   'fig-clover': { card: 'pub-2014-clover' },
   'fig-proxy': { card: 'pub-2016-proxy' },
   // /projects/
@@ -111,13 +111,13 @@ const COVERS = {
   'fig-debrief': { card: 'work-debriefing' }, 'fig-navdb': { card: 'work-navdb' }, 'fig-uav': { card: 'work-uav' },
   'fig-dlp': { card: 'work-dlp' }, 'fig-gateway': { card: 'work-gateway' },
   // /blog/
-  'note-weights': { card: 'note-weights' }, 'note-ratings': { card: 'note-ratings' }, 'note-passage': { card: 'note-passage' },
-  'note-ekg': { card: 'note-ekg' }, 'note-sailing': { card: 'note-sailing' },
+  'note-weights': { card: 'note-weights' }, 'note-three': { card: 'note-three', large: true }, 'note-ratings': { card: 'note-ratings', large: true },
+  'note-passage': { card: 'note-passage', large: true }, 'note-ekg': { card: 'note-ekg', large: true }, 'note-sailing': { card: 'note-sailing' },
 };
 async function covers(browser) {
   for (const [key, out] of Object.entries(COVERS)) {
     const p = await browser.newPage();
-    for (const [file, type, scale, quality, y = 0, height = 630] of [[out.card && `images/cards/${out.card}.webp`, 'webp', 640 / 1200, 84], [out.og && `images/lab-og/${out.og}.jpg`, 'jpeg', 1, 86], [out.wide && `images/cards/${out.wide}.webp`, 'webp', 1.4, 82, 46, 504]]) {
+    for (const [file, type, scale, quality, y = 0, height = 630] of [[out.card && `images/cards/${out.card}.webp`, 'webp', 640 / 1200, 84], [out.og && `images/lab-og/${out.og}.jpg`, 'jpeg', 1, 86], [out.wide && `images/cards/${out.wide}.webp`, 'webp', 1.4, 82, 46, 504], [out.large && `images/cards/${out.card}-large.webp`, 'webp', 1.3, 82]]) {
       if (!file) continue;
       await p.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
       await p.goto('file://' + path.join(__dirname, 'covers.html') + '?c=' + key, { waitUntil: 'load' });
