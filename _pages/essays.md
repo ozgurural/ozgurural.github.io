@@ -2,6 +2,8 @@
 permalink: /essays/
 title: "Essays"
 excerpt: "Five fictional parables about making, seeing, trusting, and the emergence of a shared intelligence."
+header:
+  og_image: "og/essays.jpg"
 ---
 
 <p class="ep-lead">
@@ -33,7 +35,7 @@ excerpt: "Five fictional parables about making, seeing, trusting, and the emerge
     <h2 class="ep-essay__title" id="watchmakers-trial-title">The Watchmaker's Trial</h2>
   </header>
   <figure class="ep-essay__figure">
-    <img src="/images/essays/watchmaker.jpg" alt="A watchmaker bent over an open pocket watch on a green work mat, gears and tools laid out around it" width="1280" height="768" loading="lazy" decoding="async">
+    <img src="/images/essays/watchmaker.webp" srcset="/images/essays/watchmaker-800.webp 800w, /images/essays/watchmaker.webp 1280w" sizes="(min-width: 1024px) 784px, 92vw" alt="A watchmaker bent over an open pocket watch on a green work mat, gears and tools laid out around it" width="1280" height="768" loading="lazy" decoding="async">
   </figure>
   <div class="ep-essay__body" markdown="1">
 
@@ -87,7 +89,7 @@ As learning becomes a more collective activity, that question grows larger than 
     <h2 class="ep-essay__title" id="what-the-camera-saw-title">What the Camera Saw</h2>
   </header>
   <figure class="ep-essay__figure">
-    <img src="/images/essays/camera.jpg" alt="A photographer silhouetted in a darkened field studio, a wet-plate camera on a tripod facing a mountain valley" width="570" height="379" loading="lazy" decoding="async">
+    <img src="/images/essays/camera.webp" alt="A photographer silhouetted in a darkened field studio, a wet-plate camera on a tripod facing a mountain valley" width="570" height="379" loading="lazy" decoding="async">
   </figure>
   <div class="ep-essay__body" markdown="1">
 
@@ -149,7 +151,7 @@ The blurred mouth is what one exposure does with time: it keeps the whole interv
     <h2 class="ep-essay__title" id="a-vault-without-a-door-title">A Vault Without a Door</h2>
   </header>
   <figure class="ep-essay__figure">
-    <img src="/images/essays/vault.jpg" alt="A stone vault lit by torches, with seven wooden chairs arranged in a row beneath a bronze plaque on the far wall" width="1024" height="682" loading="lazy" decoding="async">
+    <img src="/images/essays/vault.webp" srcset="/images/essays/vault-800.webp 800w, /images/essays/vault.webp 1024w" sizes="(min-width: 1024px) 784px, 92vw" alt="A stone vault lit by torches, with seven wooden chairs arranged in a row beneath a bronze plaque on the far wall" width="1024" height="682" loading="lazy" decoding="async">
   </figure>
   <div class="ep-essay__body" markdown="1">
 
@@ -203,7 +205,7 @@ The arrangement does more than hide a key. It lets a group recover what nobody h
     <h2 class="ep-essay__title" id="three-travelers-in-a-desert-title">Three Travellers in a Desert</h2>
   </header>
   <figure class="ep-essay__figure">
-    <img src="/images/essays/desert.jpg" alt="A desert fork at dusk where two faint tracks diverge, with a small camp and a guide silhouetted on a low ridge" width="1280" height="853" loading="lazy" decoding="async">
+    <img src="/images/essays/desert.webp" srcset="/images/essays/desert-800.webp 800w, /images/essays/desert.webp 1280w" sizes="(min-width: 1024px) 784px, 92vw" alt="A desert fork at dusk where two faint tracks diverge, with a small camp and a guide silhouetted on a low ridge" width="1280" height="853" loading="lazy" decoding="async">
   </figure>
   <div class="ep-essay__body" markdown="1">
 
@@ -259,7 +261,7 @@ The protocol does not make the map accurate. It lets the travellers act together
     <h2 class="ep-essay__title" id="the-library-that-read-itself-title">The Library That Read Itself</h2>
   </header>
   <figure class="ep-essay__figure">
-    <img src="/images/essays/library.jpg" alt="An old library reading room at night, an open ledger catalog covered in handwritten marginal notes under a green lamp" width="1280" height="853" loading="lazy" decoding="async">
+    <img src="/images/essays/library.webp" srcset="/images/essays/library-800.webp 800w, /images/essays/library.webp 1280w" sizes="(min-width: 1024px) 784px, 92vw" alt="An old library reading room at night, an open ledger catalog covered in handwritten marginal notes under a green lamp" width="1280" height="853" loading="lazy" decoding="async">
   </figure>
   <div class="ep-essay__body" markdown="1">
 

@@ -14,7 +14,7 @@ sitemap: false
   "width": 960,
   "height": 540,
   "html": "<iframe src=\"https://ozgurural.github.io/lab/universal-jira/embed/\" width=\"960\" height=\"540\" style=\"border:0;max-width:100%;aspect-ratio:16/9\" loading=\"lazy\" allow=\"autoplay; fullscreen\" allowfullscreen title=\"Universal Jira: Prediction Markets for Global Coordination, animated\"></iframe>",
-  "thumbnail_url": "https://ozgurural.github.io/images/lab-og/og-jira.png",
+  "thumbnail_url": "https://ozgurural.github.io/images/lab-og/og-universal-jira.jpg",
   "thumbnail_width": 1200,
   "thumbnail_height": 630
 }

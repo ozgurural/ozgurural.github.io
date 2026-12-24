@@ -35,5 +35,5 @@ ORCID: {{ site.author.orcid }}
 - Page: {{ p.url | absolute_url }}
 - Cite as: {{ p.citation | strip_html }}
 
-{{ p.content | strip_html | replace: "&amp;", "&" | replace: "&rsquo;", "'" | replace: "&#39;", "'" | replace: "&quot;", '"' | replace: "&lt;", "<" | replace: "&gt;", ">" | strip }}
+{{ p.content | replace: "<sup>", "^" | replace: "</sup>", "" | replace: "<sub>", "_" | replace: "</sub>", "" | strip_html | replace: "&amp;", "&" | replace: "&rsquo;", "'" | replace: "&#39;", "'" | replace: "&quot;", '"' | replace: "&lt;", "<" | replace: "&gt;", ">" | strip }}
 {%- endfor %}

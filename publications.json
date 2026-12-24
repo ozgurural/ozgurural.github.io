@@ -39,8 +39,6 @@ sitemap: false
     "DOI": {{ p.doi | jsonify }},{% endif %}
     {%- if p.keywords %}
     "keyword": {{ p.keywords | join: ", " | jsonify }},{% endif %}
-    {%- if p.excerpt %}
-    "abstract": {{ p.excerpt | strip_html | strip_newlines | strip | jsonify }},{% endif %}
     "URL": {% if p.doi %}"https://doi.org/{{ p.doi }}"{% else %}{{ p.paperurl | jsonify }}{% endif %},
     "note": {{ p.url | absolute_url | jsonify }}
   }

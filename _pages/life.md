@@ -1,14 +1,14 @@
 ---
 permalink: /life/
+redirect_from:
+  - /posts/2024/06/usa-vs-nl-expat/
 title: "Personal"
 author_profile: true
 layout: archive
-description: "Personal notes by Dr. Ozgur Ural: the Ph.D. years in Florida, living in the US and the Netherlands, and sailing with the METU team."
+description: "Personal notes by Dr. Ozgur Ural: Ankara, Florida and Leiden, and racing with the METU sailing team."
 
 ---
-<p class="ep-lead">Notes from outside work: the Ph.D. years in Florida, living in the US and then the Netherlands, and racing with the METU sailing team. The technical writing is in the <a href="/blog/">field notes</a>.</p>
-
-## Where I have lived and worked
+<p class="ep-lead">Where I have lived and worked, and the sailing in between. The technical writing is in the <a href="/blog/">field notes</a>.</p>
 
 <div class="ep-life-map-wrap" aria-label="Geographic stations and journey map">
   <svg viewBox="0 0 890 280" class="ep-life-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map showing life stations in the Netherlands, United States, and Turkey">
@@ -73,27 +73,20 @@ description: "Personal notes by Dr. Ozgur Ural: the Ph.D. years in Florida, livi
 <div class="ep-life-stations">
   <div class="ep-life-station">
     <div class="ep-life-station__meta">2023–Present · Netherlands</div>
-    <h3 class="ep-life-station__title">Leiden &amp; Nieuw-Vennep</h3>
-    <p class="ep-life-station__desc">Aviation simulation platforms and enterprise AI strategy at Avion. Daily life cycling along Dutch canals and living in historic Leiden.</p>
-    <a href="/posts/2024/06/usa-vs-nl-expat/" class="ep-life-station__link">USA vs Netherlands: An Expat's Perspective &rarr;</a>
+    <h2 class="ep-life-station__title">Leiden &amp; Nieuw-Vennep</h2>
+    <p class="ep-life-station__desc">Flight simulator software and AI research and development at Avion, and a home in Leiden.</p>
+    <a href="/projects/" class="ep-life-station__link">What I build there &rarr;</a>
   </div>
   <div class="ep-life-station">
     <div class="ep-life-station__meta">2021–2025 · United States</div>
-    <h3 class="ep-life-station__title">Florida &amp; Embry-Riddle</h3>
+    <h2 class="ep-life-station__title">Florida &amp; Embry-Riddle</h2>
     <p class="ep-life-station__desc">Doctoral research in verifiable machine learning and Proof-of-Learning security at Embry-Riddle Aeronautical University, alongside the Atlantic coast.</p>
-    <a href="/posts/2025/09/phd-era-florida-ml-security/" class="ep-life-station__link">Doctoral Research in Proof-of-Learning &rarr;</a>
+    <a href="/publication/2025-dissertation" class="ep-life-station__link">The dissertation &rarr;</a>
   </div>
   <div class="ep-life-station">
     <div class="ep-life-station__meta">2010–2021 · Turkey</div>
-    <h3 class="ep-life-station__title">Ankara &amp; the Aegean coast</h3>
+    <h2 class="ep-life-station__title">Ankara &amp; the Aegean coast</h2>
     <p class="ep-life-station__desc">A B.Sc. in computer engineering and an M.Sc. in cyber security at METU, seven years of security and defence software, and regattas with the METU sailing team.</p>
-    <a href="/posts/2025/09/metu-urla-marmaris-sailing/" class="ep-life-station__link">METU Sailing Team: Racing in Urla &amp; Marmaris &rarr;</a>
+    <a href="/posts/2025/09/metu-urla-marmaris-sailing/" class="ep-life-station__link">Racing with the METU sailing team &rarr;</a>
   </div>
 </div>
-
-## All notes
-
-{% include base_path %}
-{% for post in site.categories.life %}
-  {% include archive-single.html %}
-{% endfor %}

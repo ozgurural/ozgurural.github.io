@@ -2,6 +2,8 @@
 title: "Secure Proxy on Cloud"
 collection: publications
 permalink: /publication/SecureProxyCloud
+redirect_from:
+  - /posts/2016/06/secure-proxy-on-cloud/
 excerpt: 'Technical report on a secure proxy architecture for cloud-based services.'
 date: 2016-06-01
 venue: 'Technical Report (ResearchGate)'
@@ -18,7 +20,10 @@ author_list:
   - { given: "Ozgur", family: "Ural", orcid: "0000-0003-1329-4303" }
   - { given: "Efe", family: "Erdur" }
 venue_short: "Technical report"
+picture: "pub-2016-proxy"
+header:
+  og_image: "og/secure-proxy.jpg"
 ---
-This report presents a secure proxy solution for cloud-based services.
+A technical report, written with Efe Erdur, on a secure proxy for cloud-based services.
 
-[Download paper here](https://doi.org/10.13140/RG.2.2.24058.08649)
+A [recorded demonstration](https://www.youtube.com/watch?v=wZyKvOQauiY&t=33s) covers the motivation for secure boxes on the cloud, the implementation and its difficulties, the development plans and the related literature.

@@ -1,10 +1,12 @@
 ---
 permalink: /services/
 title: "Advisory & Service"
-description: "Technical advisory, ML security and model provenance review, conference speaking, peer review, and programme-committee service."
+description: "Advisory work on model provenance and real-time systems, talks and guest lectures, and peer review for journals and conferences by Dr. Ozgur Ural."
+header:
+  og_image: "og/services.jpg"
 ---
 
-<p class="ep-lead">I advise engineering teams and technical leadership on <strong>verifiable, trustworthy ML</strong>, model provenance, and high-reliability architecture, the checks AI needs before it goes into safety-critical systems. I also serve the research community as a reviewer and programme-committee member. Full publication record on <a href="https://scholar.google.com/citations?user=lYx8fqsAAAAJ&amp;hl=en&amp;sortby=pubdate">Google Scholar</a>. For engagements: <a href="mailto:drozgurural@gmail.com">drozgurural@gmail.com</a>.</p>
+<p class="ep-lead">I am open to advisory work in two areas. One is checking claims about how a model was trained and who owns it. The other is reviewing the design of real-time and safety-critical systems before AI goes into them. I also give talks, and review for journals and conferences. Write to <a href="mailto:drozgurural@gmail.com">drozgurural@gmail.com</a>.</p>
 
 ## Advisory & speaking
 
@@ -12,17 +14,17 @@ description: "Technical advisory, ML security and model provenance review, confe
   <li>
     <div class="meta">Advisory · ML security</div>
     <h3 class="title">Trustworthy-ML &amp; model-provenance review</h3>
-    <p class="desc">Independent assessment of training-integrity, watermarking, and model-provenance claims, grounded in my published proof-of-learning research. For teams shipping, buying, or auditing ML systems.</p>
+    <p class="desc">For teams that buy, ship or audit models: does the evidence support what is claimed about how a model was trained, or whose it is? The review draws on my published work on how such evidence is forged and checked.</p>
   </li>
   <li>
     <div class="meta">Advisory · Architecture</div>
     <h3 class="title">Mission-critical architecture review</h3>
-    <p class="desc">Design reviews for real-time and fault-tolerant systems, drawing on more than twelve years in industry and research across defence, cybersecurity, and Level D flight simulation, including engineering leadership across complex products.</p>
+    <p class="desc">Design reviews for systems that have to answer on time and keep working when a part fails. I have built UAV mission control, security products and Level D flight simulator software, and led a team of 14 engineers.</p>
   </li>
   <li>
     <div class="meta">Speaking</div>
     <h3 class="title">Talks &amp; guest lectures</h3>
-    <p class="desc">Conference talks and guest lectures on proof-of-learning, model watermarking, and engineering systems that stay correct when things fail. Past talks, with slides, are on <a href="/talks/">Talks</a>; the <a href="/lab/">Research Lab</a> shows how I explain these ideas.</p>
+    <p class="desc">Conference talks and guest lectures on who trained a model, model watermarking, and AI inside real-time systems. Past talks, with their slides, are on <a href="/talks/">Talks</a>.</p>
   </li>
 </ul>
 
@@ -53,5 +55,3 @@ description: "Technical advisory, ML security and model provenance review, confe
 </ul>
 
 Journal-verified reviews are also listed on my <a href="https://www.webofscience.com/wos/author/record/KII-5926-2024">Web of Science researcher profile</a> (ResearcherID KII-5926-2024) and my <a href="https://orcid.org/0000-0003-1329-4303">ORCID profile</a> (0000-0003-1329-4303).
-
-For service invitations, collaborations, or talks: <a href="mailto:drozgurural@gmail.com">drozgurural@gmail.com</a>.

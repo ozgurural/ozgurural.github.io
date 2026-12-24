@@ -19,7 +19,7 @@ Every page, post and publication on this site. There is also an [XML version]({{
    and redirect stubs, none of which carry a title; skip them so the list has no
    blank entries pointing at internal files.{% endcomment %}
 {% for post in site.pages %}
-  {% if post.title and post.redirect_to == nil and post.url != "/404.html" %}
+  {% if post.title and post.redirect_to == nil and post.sitemap != false and post.url != page.url %}
     {% include archive-single.html %}
   {% endif %}
 {% endfor %}
@@ -35,7 +35,7 @@ Every page, post and publication on this site. There is also an [XML version]({{
 {% unless collection.output == false or collection.label == "posts" %}
   {% capture label %}{{ collection.label }}{% endcapture %}
   {% if label != written_label %}
-  <h2>{{ label }}</h2>
+  <h2>{{ label | capitalize }}</h2>
   {% capture written_label %}{{ label }}{% endcapture %}
   {% endif %}
 {% endunless %}

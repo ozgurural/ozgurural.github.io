@@ -3,7 +3,9 @@ title: "Survey on Blockchain-Enhanced Machine Learning"
 collection: publications
 category: manuscripts
 permalink: /publication/2023-ieee-access-survey
-excerpt: "Comprehensive survey of blockchain-enhanced machine learning: consensus-driven data provenance, federated learning on-chain, and incentive mechanisms across 120+ papers."
+redirect_from:
+  - /posts/2025/09/blockchain-enhanced-ml/
+excerpt: "What a distributed ledger adds to machine learning and what it does not: training records, federated learning on a chain and rewards for contributors. Reviews more than 120 papers."
 date: 2023-12-15
 venue: "IEEE Access"
 paperurl: "https://doi.org/10.1109/ACCESS.2023.3344669"
@@ -29,25 +31,31 @@ venue_short: "IEEE Access"
 film: { url: "/lab/blockchain-ml/", image: "blockchain-ml", length: "1:50" }
 preview_video: "/assets/video/blockchain-ml-preview.webm"
 preview_video_mp4: "/assets/video/blockchain-ml-preview.mp4"
+header:
+  og_image: "og/blockchain-survey.jpg"
 ---
 
-Machine learning has three problems a distributed ledger is unusually well suited to. Training data can be poisoned by contributors who still collect a reward. Models leak the data they were trained on. And a finished set of weights records nothing about what happened to it. This survey works through what a ledger actually buys in each case, and is deliberately balanced: it presents the limitations alongside the opportunities.
+When several parties train one model, a contributor can poison the data and still collect a reward, the model can leak the data it was trained on, and the finished weights record nothing about how they were made. This survey asks what a distributed ledger adds in each case, and what it does not.
 
 ## What goes on the chain, and what does not
 
-Recording every transaction tied to the training process makes tampering evident rather than invisible. The important detail is what stays off the chain. Raw data remains with its owner, while parameters, the transactions around them, and validation results are shared. That division avoids publishing raw data, but shared parameters can still leak information. Privacy requires additional protection.
+Recording each transaction of the training process makes tampering evident. The raw data stays with its owner; the parameters, the transactions around them and the validation results are shared. Shared parameters can still leak information, so privacy needs protection of its own.
 
-It is also worth being precise about the guarantee. A record of the process is evidence of what happened. It is not a judgement of whether the data was any good, and that takes a separate mechanism.
+<figure class="post-diagram">
+  <a href="/images/diagrams/blockchain-ml-sequence.svg" title="Open the diagram at full size"><img src="/images/diagrams/blockchain-ml-sequence.svg" alt="Sequence diagram of on-chain coordination with off-chain computation. The client asks the smart contract for model training and deposits tokens; the contract emits a TrainingRequested event; an off-chain worker hears the event, trains the model on a GPU, uploads the weights to IPFS or other storage and gets back a content hash (CID); the worker submits the model hash and a proof to the contract, which tells the client the model is ready and releases the tokens." width="1195" height="561" loading="lazy" decoding="async"></a>
+</figure>
+
+The record shows what happened. Whether the data was any good needs a separate check.
 
 ## Consensus that trains instead of hashing
 
-Proof of Work reaches agreement by making every participant hash until someone gets lucky, and that computation is worthless the moment it is spent. The survey reviews the alternatives that point the same electricity at something useful:
+Proof of Work reaches agreement by making every participant hash until someone gets lucky, and that computation has no use once it is spent. The survey reviews proposals that point the same electricity at training:
 
 - **Proof of Learning** makes the training run itself the work that earns consensus.
-- **Proof of Deep Learning** extends this to the integrity and authenticity of the resulting model.
-- **Proof of Training Quality** asks the network to agree not merely that work happened, but that the contribution was good.
+- **Proof of Deep Learning** ties the consensus to a trained model and its integrity.
+- **Proof of Training Quality** asks the network to agree that the contribution was good, as well as that the work was done.
 
-Each buys a trained model with the same energy, and each inherits one hard question in exchange: how do you verify the claimed work was actually performed?
+All three leave one hard question open: how do you verify that the claimed work was done?
 
 ## Paying for the improvement, not the volume
 
@@ -57,14 +65,14 @@ In the Sharing Updatable Model framework, a smart contract called CollaborativeT
 
 that is, the loss on a held-out set before the update minus the loss after it. A contribution that increases evaluation loss receives a negative balance change. A separate mechanism uses a stake: deposit currency when submitting, receive a refund after a waiting period if the data agrees with the model, and risk losing part of the deposit on disagreement. In simulation the honest and dishonest populations separate cleanly while accuracy is preserved.
 
-## What the prototypes actually measured
+## What the prototypes measured
 
-The survey's most useful contribution is refusing to stop at the argument. **DeepChain** was built and measured as a Corda prototype trained on MNIST, with parties uploading local gradients and workers paid through a processing contract. Accuracy improves as more parties join, exactly as the argument predicts, but throughput falls as the gradient count grows and total training time climbs with every party added.
+**DeepChain** was built as a Corda prototype and trained on MNIST, with parties uploading local gradients and workers paid through a processing contract. Accuracy improved as more parties joined, but throughput fell as the number of gradients grew, and total training time rose with every party added.
 
-**LearningChain** shows the companion trade-off from another angle. It combines differential privacy for local gradients with an l-nearest aggregation rule intended to resist Byzantine workers. The ledger itself supplies neither protection.
+**LearningChain** combines differential privacy for the local gradients with an l-nearest aggregation rule meant to resist Byzantine workers. The ledger itself supplies neither protection.
 
-## Where the seams are
+## What is still open
 
-The survey closes on challenges rather than on a promise: scalability, energy cost, and the need for consensus mechanisms designed for machine learning rather than inherited from cryptocurrency. One of those seams, verifying that a claimed training run really happened, became the subject of my [dissertation](/publication/2025-dissertation) and the [SecurePoL](/publication/2025-secureproofoflearning) paper.
+The survey ends with what is still open: scalability, energy cost, and consensus mechanisms designed for machine learning, since most are borrowed from cryptocurrency. One question, how to verify that a claimed training run really happened, became the subject of my [dissertation](/publication/2025-dissertation) and the [SecurePoL](/publication/2025-secureproofoflearning) paper.
 
-There is an [animated explainer](/lab/blockchain-ml/) of this survey in the Research Lab.
+There is a [short film](/lab/blockchain-ml/) about this survey in the Research Lab.

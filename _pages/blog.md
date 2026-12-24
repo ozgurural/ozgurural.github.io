@@ -10,11 +10,14 @@ redirect_from:
   - /blog.html
   - /posts/2025/09/slowing-time-novelty/
   - /posts/2025/09/metu-ceng-devrim/
-description: "Field notes on ML security, proof-of-learning, distributed systems, and high-reliability software for researchers, engineers, and technical leaders."
-
+  - /posts/2025/09/y-combinator-dna/
+  - /categories/
+description: "Short notes by Dr. Ozgur Ural, each from something measured: retrieval-augmented generation, model watermarking, event detection and the tools around them."
+header:
+  og_image: "og/blog.jpg"
 ---
 
-<p class="ep-lead">Field notes on ML security, real-time and distributed systems, and the research behind my papers, written for researchers and engineering leaders. For longer-form parables, see the <a href="/essays/">Essays</a>; for animated explainers, the <a href="/lab/">Research Lab</a>; for personal notes, <a href="/life/">Personal</a>.</p>
+<p class="ep-lead">Short notes, each from something I measured: what I expected, what the numbers said, and what I changed. Longer pieces are elsewhere: <a href="/lab/">films</a> on the research, <a href="/essays/">essays</a> in the form of parables, and a <a href="/life/">personal page</a>.</p>
 
 {% include base_path %}
 {% for post in site.categories.technical %}

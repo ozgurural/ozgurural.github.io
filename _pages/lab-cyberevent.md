@@ -1,24 +1,22 @@
 ---
 permalink: /lab/cyber-events/
 oembed: "/lab/cyber-events/oembed.json"
-title: "From Local Reports to Security Alerts"
-seo_title: "Security Event Detection from Local-Language Reports"
+title: "Security Events in Turkish Text"
+seo_title: "Security Event Detection in Turkish Text"
 description: "Turn Turkish posts and news into an investigation queue: learn relevant terms, normalise the language and flag unusual attention around a target."
 excerpt: "An interpretable workflow for security analysts: find relevant local-language reports, track unusual activity around named targets and review the evidence behind each alert."
+eyebrow: "NLP · Security · Low-Resource Languages"
 sitemap: true
 header:
   og_image: "lab-og/og-cyber-events-film.jpg"
 ---
 
-<a href="/lab/" class="lab-back"><span>←</span> Back to Research Lab</a>
-
 <section class="lab-card lab-experiment" id="lab-cyb" style="margin-top: 0;">
-  <span class="ep-eyebrow">NLP · Security · Low-Resource Languages</span>
-
   <div class="lab-film">
     <div class="lab-film__frame lab-film__frame--cinema">
       <iframe src="{{ '/films/cyber-events/' | relative_url }}?autoplay=0" title="Hearing an attack in the noise: a narrated film on detecting cyber security events in Turkish" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
+  </div>
 
   <div class="lab-lvd">
   <p class="lab-card__lead">A service becomes unreachable. Local users start posting about it, and a news report adds context. Which reports should a security analyst investigate? This workflow turns a stream of Turkish posts and news into <strong>a queue of possible incidents, with source reports to check</strong>.</p>
@@ -39,7 +37,6 @@ header:
       <div><dt>Investigate</dt><dd>Review the reports behind an alert before treating it as an incident.</dd></div>
     </dl>
   </aside>
-  </div>
 
   <details class="lab-reveal">
     <summary>How the method works</summary>

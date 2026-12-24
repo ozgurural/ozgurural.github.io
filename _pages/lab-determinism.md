@@ -4,25 +4,21 @@ oembed: "/lab/determinism/oembed.json"
 title: "AI Meets the Deadline"
 description: "Explore how AI planning meets real-time execution: an animated architecture experiment with latency, stale proposals, fallback and resource contention."
 excerpt: "A better model still needs a timing contract. Compare blocking inference with asynchronous proposals in a reproducible 60 Hz teaching model."
+eyebrow: "AI architecture · Physical systems · Real-time execution"
 sitemap: true
 header:
   og_image: "lab-og/og-deadline-film.jpg"
 ---
 
-<a href="/lab/" class="lab-back"><span>&larr;</span> Back to Research Lab</a>
-
 <section class="lab-card lab-experiment" id="lab-det" style="margin-top: 0;">
-  <span class="ep-eyebrow">AI architecture &middot; Physical systems &middot; Real-time execution</span>
-
   <div class="lab-film">
     <div class="lab-film__frame lab-film__frame--cinema">
       <iframe src="{{ '/films/deadline/' | relative_url }}?autoplay=0" title="AI meets the deadline: a narrated film on keeping an AI planner out of a real-time controller's waiting path" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
+  </div>
 
   <p class="lab-card__lead">AI can plan the next move. <strong>The system still has to meet the next deadline.</strong> As robot models gain new capabilities, an architecture decision becomes more important: where should inference run, when may its answer be used, and what happens while it is unavailable? This film and executable experiment explore those choices around a 60 Hz controller.</p>
   <div class="lab-card__usecase"><strong>Design study:</strong> <span>Open research direction of the author, not yet published. The film uses schematic event timing and a braking illustration. Its observation-age check counts from the observation used for an answer, including inference time. The illustrated brake is a backup choice that needs validation for the actual machine; it is not a safety result. The traces below come from a synthetic scheduling model, not a deployed robot, an AI benchmark or a certification test. The work connects my interests in machine-learning security and real-time systems; it discloses no employer design. The regulated timing budget it starts from is explained in <a href="/lab/level-d-60hz/">Inside a Level D Flight Simulator</a>.</span></div>
-
-  </div>
 
   <h2>The decision: let intelligence improve without blocking execution</h2>
   <p>In this design, inference runs in a separate worker. The execution loop consumes an admitted proposal or uses a defined baseline controller. A proposal carries the observation time and context version it was computed from. Admission and expiry checks apply before use. That preserves a place for richer planning while making availability, freshness and timing explicit responsibilities.</p>
@@ -64,11 +60,11 @@ header:
   <p><strong>Generate more demanding test candidates.</strong> <a href="https://docs.nvidia.com/cosmos/latest/introduction.html">NVIDIA Cosmos</a> provides world-model tools for physical AI. My proposed next experiment is to use generated scenario variations to search for failures, then reproduce relevant cases in an independently checked simulator. A plausible generated video is not a validated physical model.</p>
 
   <h2>What I would measure before changing the design</h2>
-  <div class="deadline-table"><table><thead><tr><th>Decision</th><th>Potential gain</th><th>Evidence needed</th></tr></thead><tbody>
-    <tr><td>Larger or remote model</td><td>More capable planning</td><td>Successful task completion per unit time, inference cost, delay distribution and outage behaviour</td></tr>
-    <tr><td>Local model with isolated resources</td><td>Fewer network dependencies</td><td>Timing under competing load, memory limits, thermal throttling and update procedures</td></tr>
-    <tr><td>Longer proposal lifetime</td><td>More AI availability</td><td>Task outcomes when observations age or the environment changes</td></tr>
-    <tr><td>AI-generated test scenarios</td><td>Broader failure search</td><td>Reproducible failures, scenario validity and comparison with a fixed regression set</td></tr>
+  <div class="deadline-table"><table role="table"><thead><tr role="row"><th role="columnheader" scope="col">Decision</th><th role="columnheader" scope="col">Potential gain</th><th role="columnheader" scope="col">Evidence needed</th></tr></thead><tbody>
+    <tr role="row"><td role="cell">Larger or remote model</td><td role="cell">More capable planning</td><td role="cell">Successful task completion per unit time, inference cost, delay distribution and outage behaviour</td></tr>
+    <tr role="row"><td role="cell">Local model with isolated resources</td><td role="cell">Fewer network dependencies</td><td role="cell">Timing under competing load, memory limits, thermal throttling and update procedures</td></tr>
+    <tr role="row"><td role="cell">Longer proposal lifetime</td><td role="cell">More AI availability</td><td role="cell">Task outcomes when observations age or the environment changes</td></tr>
+    <tr role="row"><td role="cell">AI-generated test scenarios</td><td role="cell">Broader failure search</td><td role="cell">Reproducible failures, scenario validity and comparison with a fixed regression set</td></tr>
   </tbody></table></div>
   <p>An initial experiment could replay identical observation traces across candidate designs, inject delay and context changes, and report task success alongside timing and fallback use. Version the model, test inputs and admission rules together so an apparent improvement can be reproduced.</p>
 

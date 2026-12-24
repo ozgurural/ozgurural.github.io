@@ -17,6 +17,9 @@ author_list:
   - { given: "Ö. F.", family: "Özarslan" }
   - { given: "S.", family: "Temizer" }
 venue_short: "Robotics conference"
+picture: "pub-2014-clover"
+header:
+  og_image: "og/clover.jpg"
 ---
 
 Clover was our senior project in METU Computer Engineering, started in September 2013: a quadrotor that delivers cargo or mail on its own. A customer puts the parcel on it and either sets the route or names the destination, in which case it finds its own path; it then takes off automatically and delivers.

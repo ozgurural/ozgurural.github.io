@@ -1,7 +1,7 @@
 ---
 permalink: /terms/
 title: "Privacy and Site Use"
-modified: 2026-12-24
+modified: 2026-12-25
 description: "How this portfolio handles visit statistics, hosting, external services, and contact messages."
 
 ---
@@ -16,7 +16,7 @@ Most pages load Google Analytics 4 to count visits, without asking first. Google
 
 ## Search, media, and external services
 
-Site search runs in your browser against a downloaded index; search queries are not submitted to a search server. The search library itself comes from jsDelivr the first time you open the search, so that provider receives one browser request. Fonts, films, narration and equations are served from this site. External links open services governed by their own privacy policies.
+Site search runs in your browser against a downloaded index; search queries are not submitted to a search server. Fonts, films, narration, equations and the search itself are served from this site, so apart from Google Analytics no page sends a request to anyone else. External links open services governed by their own privacy policies.
 
 ## Contact
 

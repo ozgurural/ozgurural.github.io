@@ -4,7 +4,7 @@ seo_title: "Feature-Based Watermarking for Proof-of-Learning"
 collection: publications
 category: manuscripts
 permalink: /publication/2024-ieee-access-watermarking
-excerpt: "Feature-based model watermarking couples an ownership check to a Proof-of-Learning training record to study defences against spoofing."
+excerpt: "Adds a second condition to Proof-of-Learning: the model must also carry a secret watermark, embedded in its features during training, so a forged training record is not enough."
 date: 2024-11-01
 venue: "IEEE Access"
 paperurl: "https://ieeexplore.ieee.org/abstract/document/10741282"
@@ -27,18 +27,21 @@ author_list:
   - { given: "Ozgur", family: "Ural", orcid: "0000-0003-1329-4303" }
   - { given: "Kenji", family: "Yoshigoe", orcid: "0000-0001-6040-4742" }
 venue_short: "IEEE Access"
+picture: "pub-2024-features"
+header:
+  og_image: "og/feature-watermarking.jpg"
 ---
 
-Proof-of-Learning lets a party prove they trained a model rather than downloaded it, by committing to the trajectory the optimizer actually took. The weakness is that the proof is a transcript, and a transcript can be forged: later work showed that an adversary can replicate the computational path of a legitimate model closely enough to pass verification.
+Proof-of-Learning lets a party show that they trained a model themselves, by keeping a record of the path the optimiser took. The weakness is that a record can be forged: later work showed that an adversary can imitate the training path of a legitimate model closely enough to pass verification.
 
 ## The idea
 
 This paper attaches a second condition to the proof. A watermark is embedded during training in the model's internal features, so a checkpoint has to be consistent with the recorded trajectory **and** carry the secret mark. The two conditions are checked together, which means defeating one is not enough. A forger who reconstructs a plausible training path still has to produce a model carrying a mark they were never in a position to embed.
 
-## Why the mark goes in the features
+## What the watermark does not settle
 
-The paper studies embedding a watermark into model features or parameters during training and checking it alongside the training record. Robustness depends on the embedding and the attack. Fine-tuning, pruning and other edits need evaluation under an explicit threat model; a watermark check alone does not establish a universal lower bound on the accuracy cost of removal.
+The watermark is embedded in the model's features or parameters during training and checked alongside the training record. How well it survives depends on the embedding and on the attack, so fine-tuning, pruning and other edits each have to be tested under a stated threat model. The check alone does not guarantee that removing the mark costs an attacker accuracy.
 
-## Where it sits in the work
+## What came next
 
-This is the first half of the argument completed in [SecurePoL](/publication/2025-secureproofoflearning) (IEEE Access 2025), which generalises it to three watermarking strategies and reports the measured cost of each, and in the [dissertation](/publication/2025-dissertation). The statistics of detecting a mark spread across many weights are animated in the [Model Heist explainer](/lab/model-heist/); the trajectory side is in the [Proof-of-Learning film](/lab/training-fingerprint/).
+[SecurePoL](/publication/2025-secureproofoflearning) (IEEE Access 2025) extends the idea to three kinds of watermark and reports the cost of each, and the [dissertation](/publication/2025-dissertation) joins the two papers. Two films explain the parts: [SecurePoL](/lab/training-fingerprint/) shows the training record and the watermark together, and [Could This AI Be a Copy?](/lab/model-heist/) uses a separate teaching model to show how a faint mark is read out of noise.

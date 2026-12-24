@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1160" width="360" height="1160" role="img" aria-labelledby="t d">
+<title id="t">How Avion Assistant answers a question</title>
+<desc id="d">Documents are read, cleaned, checked for credentials, split and indexed with two vectors per passage. A question goes through hybrid search and reranking to five passages, then the outbound boundary decides whether they may leave the company: restricted content is answered by a local model, public content may go to a hosted model. The answer is streamed with its sources first and every claim cited. A ledger keeps every question, model call and rating.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<style>
+.b{fill:#0f172a;stroke:#334155;stroke-width:1.5}
+.k{fill:#0f172a;stroke:#38bdf8;stroke-width:1.5}
+.o{fill:#0b1120;stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:6 5}
+.h{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#f1f5f9}
+.p{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#cbd5e1}
+.c{font:600 11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#38bdf8;letter-spacing:.12em}
+.m{font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#94a3b8}
+.l{stroke:#94a3b8;stroke-width:1.5;fill:none;marker-end:url(#a)}
+</style>
+</defs>
+<rect width="360" height="1160" fill="#0b1120"/>
+<text class="c" x="20" y="30">ONCE, AND ON EVERY CHANGE</text>
+
+<rect class="b" x="20" y="45" width="320" height="66" rx="8"/>
+<text class="h" x="36" y="72">Engineering documents</text>
+<text class="p" x="36" y="94">PDF, Word, Excel, PowerPoint, notes, scans</text>
+
+<rect class="b" x="20" y="141" width="320" height="86" rx="8"/>
+<text class="h" x="36" y="168">Ingestion</text>
+<text class="p" x="36" y="190">read, OCR, clean; credentials removed or</text>
+<text class="p" x="36" y="209">the file held back; split by headings</text>
+
+<rect class="b" x="20" y="257" width="320" height="66" rx="8"/>
+<text class="h" x="36" y="284">Index</text>
+<text class="p" x="36" y="306">a meaning vector and a keyword vector each</text>
+<path class="l" d="M180 111V139"/>
+<path class="l" d="M180 227V255"/>
+
+<text class="c" x="20" y="365">ON EVERY QUESTION</text>
+
+<rect class="b" x="20" y="380" width="320" height="66" rx="8"/>
+<text class="h" x="36" y="407">Question</text>
+<text class="p" x="36" y="429">in plain English, no folder to know</text>
+
+<rect class="b" x="20" y="476" width="320" height="66" rx="8"/>
+<text class="h" x="36" y="503">Hybrid search</text>
+<text class="p" x="36" y="525">meaning and exact words, fused by rank</text>
+
+<rect class="b" x="20" y="572" width="320" height="86" rx="8"/>
+<text class="h" x="36" y="599">Reranking</text>
+<text class="p" x="36" y="621">a cross-encoder keeps the five passages</text>
+<text class="p" x="36" y="640">that answer; hand-checked ones first</text>
+
+<rect class="k" x="20" y="688" width="320" height="66" rx="8"/>
+<text class="h" x="36" y="715">Outbound boundary</text>
+<text class="p" x="36" y="737">may these passages leave the company?</text>
+
+<rect class="b" x="20" y="796" width="154" height="66" rx="8"/>
+<text class="h" x="32" y="823">Local model</text>
+<text class="p" x="32" y="845">restricted content</text>
+
+<rect class="o" x="186" y="796" width="154" height="66" rx="8"/>
+<text class="h" x="198" y="823">Hosted model</text>
+<text class="p" x="198" y="845">public content only</text>
+
+<rect class="b" x="20" y="892" width="320" height="66" rx="8"/>
+<text class="h" x="36" y="919">Answer</text>
+<text class="p" x="36" y="941">streamed, sources first, every claim cited</text>
+
+<rect class="b" x="20" y="990" width="320" height="86" rx="8"/>
+<text class="h" x="36" y="1017">Ledger</text>
+<text class="p" x="36" y="1039">every question, model call and rating,</text>
+<text class="p" x="36" y="1058">kept with the answer it was about</text>
+<path class="l" d="M180 446V474"/>
+<path class="l" d="M180 542V570"/>
+<path class="l" d="M180 658V686"/>
+<path class="l" d="M97 754V794"/>
+<path class="l" d="M263 754V794"/>
+<path class="l" d="M97 862V890"/>
+<path class="l" d="M263 862V890"/>
+<path class="l" d="M20 290H9V509H18"/>
+<text class="m" x="20" y="1104">Solid boxes run inside the company.</text>
+<text class="m" x="20" y="1124">The dashed box is outside it: only a question</text>
+<text class="m" x="20" y="1144">and five public passages may reach it.</text>
+</svg>
