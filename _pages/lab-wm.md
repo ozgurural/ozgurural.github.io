@@ -39,7 +39,7 @@ header:
   </div>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
+    <summary>What did you just learn?</summary>
     <p><strong>Tiny secrets in many places can be less conspicuous than one big secret.</strong> A model has many internal numbers. Stamping one large value into a single weight is easy to target and may dent accuracy. Instead, the owner shifts the weights along a <em>secret unit pattern</em> w across k coordinates, each by a tiny ε that is small relative to the assumed noise floor.</p>
     <p><strong>Detection is a matched filter, a one-sided Z-test.</strong> The verifier correlates the leaked weights against the secret pattern, <em>S = ⟨w, θ̂ − θ<sub>ref</sub>⟩</em>. The aligned marks add coherently to amplitude √k·ε, while the fine-tuning noise projects to a flat σ (because ‖w‖ = 1). Normalised, the statistic is N(0,1) for an innocent model and N(d,1) for a watermarked one, with effect size <em>d = √k·ε/σ</em>. Detection power is Φ(d − z<sub>α</sub>) at false-positive rate α.</p>
     <p><strong>The √k can improve detection power without making each mark loud.</strong> Per weight, ε/σ can remain small. In the stated model, the aggregate d = √k·ε/σ can cross a chosen threshold as k grows, and the ROC curve approaches high power (AUC = Φ(d/√2)) when the assumptions hold. This keeps the per-coordinate change fixed, so the total perturbation norm grows with breadth. It is not a free gain at fixed total perturbation budget, or a guarantee in every deployment.</p>
@@ -48,7 +48,7 @@ header:
   </details>
 
   <details class="lab-reveal">
-    <summary>📐 The math, precisely</summary>
+    <summary>The math, precisely</summary>
     <div class="lab-math" data-role="mh-appendix">
       <p>Rendered on load. If equations appear as raw text, reload the page.</p>
     </div>

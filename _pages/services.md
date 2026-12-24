@@ -1,11 +1,10 @@
 ---
 permalink: /services/
 title: "Advisory & Service"
-description: "Technical advisory, ML security and model provenance review, conference speaking, peer review, and program-committee service."
-
+description: "Technical advisory, ML security and model provenance review, conference speaking, peer review, and programme-committee service."
 ---
 
-<p class="ep-lead">I advise engineering teams and technical leadership on <strong>verifiable, trustworthy ML</strong>, model provenance, and high-reliability architecture, the checks AI needs before it goes into safety-critical systems. I also serve the research community as a reviewer and program-committee member. Full publication record on <a href="https://scholar.google.com/citations?user=lYx8fqsAAAAJ&hl=en&sortby=pubdate">Google Scholar</a>. For engagements: <a href="mailto:drozgurural@gmail.com">drozgurural@gmail.com</a>.</p>
+<p class="ep-lead">I advise engineering teams and technical leadership on <strong>verifiable, trustworthy ML</strong>, model provenance, and high-reliability architecture, the checks AI needs before it goes into safety-critical systems. I also serve the research community as a reviewer and programme-committee member. Full publication record on <a href="https://scholar.google.com/citations?user=lYx8fqsAAAAJ&amp;hl=en&amp;sortby=pubdate">Google Scholar</a>. For engagements: <a href="mailto:drozgurural@gmail.com">drozgurural@gmail.com</a>.</p>
 
 ## Advisory & speaking
 
@@ -31,20 +30,20 @@ description: "Technical advisory, ML security and model provenance review, confe
 
 <ul class="ep-cards ep-cards--two">
   <li>
-    <div class="meta">Program Committee · 2026</div>
+    <div class="meta">Programme Committee · 2026</div>
     <h3 class="title"><a href="https://nlpaics2026.gplsi.es/">NLPAICS 2026, University of Alicante</a></h3>
-    <p class="desc">The Second International Conference on Natural Language Processing and Artificial Intelligence for Cyber Security. Programme committee member, listed in the <a href="https://aclanthology.org/2026.nlpaics-1.0/">proceedings</a>.</p>
+    <p class="desc">The Second International Conference on Natural Language Processing and Artificial Intelligence for Cyber Security. I am a member of the programme committee, listed in the <a href="https://aclanthology.org/2026.nlpaics-1.0/">proceedings</a>.</p>
   </li>
-  <li>
+  <li class="ep-cards__tall">
     <div class="meta">Journal Referee · 2024–2026</div>
-    <h3 class="title">Peer-reviewed journals in ML, security &amp; optimization</h3>
+    <h3 class="title">Peer-reviewed journals in ML, security &amp; optimisation</h3>
     <ul class="ep-venues">
       <li><span class="venue">IEEE Access</span> <span class="yr">2024–2025</span></li>
       <li><span class="venue">ACM Transactions on Internet Technology</span> <span class="yr">2026</span></li>
       <li><span class="venue">Arabian Journal for Science and Engineering</span> <span class="yr">2025–2026</span></li>
       <li><span class="venue">Turkish Journal of Electrical Engineering &amp; Computer Sciences</span> <span class="yr">2025</span></li>
     </ul>
-    <p class="desc">Manuscripts span machine-learning security, IoT, blockchain and federated learning, and optimization.</p>
+    <p class="desc">Manuscripts span machine-learning security, IoT, blockchain and federated learning, and optimisation.</p>
   </li>
   <li>
     <div class="meta">Conference Reviewer · 2026</div>

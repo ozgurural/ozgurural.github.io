@@ -42,8 +42,8 @@ header:
   </aside>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
-    <p><strong>The journey is harder to fake than the destination.</strong> A model's final weights are trivially copyable, so ownership can't rest on them. But the <em>path</em> the optimizer took, the sequence of checkpoints W₀…W_T with the exact data batches and hyperparameters that drove each step, took a full training run to produce. Proof-of-Learning records that transcript: <em>P(f) = (W, I, H, A)</em>: checkpoints, batch indices, batch signatures, and auxiliary info.</p>
+    <summary>What did you just learn?</summary>
+    <p><strong>The journey is harder to fake than the destination.</strong> A model's final weights are trivially copyable, so ownership can't rest on them. But the <em>path</em> the optimizer took, the sequence of checkpoints W<sub>0</sub>…W<sub>T</sub> with the exact data batches and hyperparameters that drove each step, took a full training run to produce. Proof-of-Learning records that transcript: <em>P(f) = (W, I, H, A)</em>: checkpoints, batch indices, batch signatures, and auxiliary info.</p>
     <p><strong>Spot-checks have limits.</strong> The original verifier replays the largest updates and compares reconstructed checkpoints within a tolerance δ. Subsequent attacks exploit what this partial verification leaves unchecked; a plausible loss curve alone establishes nothing.</p>
     <p><strong>Cost asymmetry is a design goal.</strong> A useful proof should be cheaper to verify than to create, and no cheaper to forge than honest training.</p>
     <p><strong>SecurePoL adds an ownership signal.</strong> Its verifier requires both a consistent trajectory and a watermark. The <a href="https://commons.erau.edu/edt/905/">dissertation</a> evaluates feature-based, parameter-perturbation, and auxiliary-head variants against specified attacks. This raises the cost of the tested attacks; it does not establish universal unforgeability.</p>
@@ -51,7 +51,7 @@ header:
   </details>
 
   <details class="lab-reveal">
-    <summary>📐 The math, precisely</summary>
+    <summary>The math, precisely</summary>
     <div class="lab-math" data-role="pol-appendix">
       <p>Rendered on load. If equations appear as raw text, reload the page.</p>
     </div>

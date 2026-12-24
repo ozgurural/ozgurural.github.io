@@ -38,7 +38,7 @@ header:
   </div>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
+    <summary>What did you just learn?</summary>
     <p><strong>The ledger records the process, not the data.</strong> ML has three problems a distributed ledger may help address: contributors can poison training data while collecting rewards, models can leak training data, and finished weights carry no native record of how they were produced. Recording transactions tied to training can make later alteration evident. In the federated designs reviewed here, raw data remains with its owner while parameters, transactions and validation results are shared. That limits one direct exposure path; it does not by itself guarantee privacy against model leakage or inference attacks.</p>
     <p><strong>Consensus work can be aimed at a useful artifact.</strong> Proof of Work spends electricity on a puzzle whose answer has no independent utility once found. The proposals reviewed here instead aim consensus work at training: Proof of Learning makes a training run the work, Proof of Deep Learning targets model integrity and authenticity, and Proof of Training Quality asks the network to assess contribution quality. The aim is useful work rather than hash-search alone, but it inherits one hard question: how do you verify the claimed training was really performed?</p>
     <p><strong>Pay for the improvement, not the volume.</strong> In the Sharing Updatable Model framework a smart contract, CollaborativeTrainer, accepts data, runs an incentive mechanism and updates the model in one place. The prediction-market reward moves a contributor's balance by <em>b<sub>t</sub> = b<sub>t−1</sub> + L(h<sub>t−1</sub>, D) − L(h<sub>t</sub>, D)</em>: the loss on a held-out set before your update minus the loss after it. A contribution that increases loss receives a negative balance change; the result depends on the evaluation data and the order of contributions. A separate mechanism (deposit, refund, take) requires a stake when submitting. After a waiting period, model agreement permits a refund; disagreement can cost part of the deposit. Agreement is a rule for settlement, not a guarantee of ground truth. In the reported simulation, honest and dishonest populations separate while accuracy is preserved.</p>
@@ -47,7 +47,7 @@ header:
   </details>
 
   <details class="lab-reveal">
-    <summary>📐 The math, precisely</summary>
+    <summary>The math, precisely</summary>
     <div class="lab-math" data-role="bcml-appendix">
       <p>Rendered on load. If equations appear as raw text, reload the page.</p>
     </div>

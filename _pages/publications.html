@@ -6,7 +6,7 @@ author_profile: true
 excerpt: "Peer-reviewed publications by Dr. Ozgur Ural on proof-of-learning, model watermarking, adversarial robustness, and blockchain-enhanced machine learning."
 ---
 
-<p class="ep-lead">One research program with a single through-line: making machine learning <strong>verifiable and trustworthy</strong>: proof-of-learning protocols, feature-based model watermarking, adversarial defences, and the design space where distributed ledgers meet learning systems. First author on all three journal articles and the ICISSP 2021 conference paper. Live record on <a href="{{site.author.googlescholar}}">Google Scholar</a>; full <a href="/Ozgur_Ural_Academic_CV.pdf">academic CV</a> (PDF).</p>
+<p class="ep-lead">One research programme with a single aim, machine learning that can be <strong>verified and trusted</strong>: proof-of-learning protocols, feature-based model watermarking, adversarial defences, and the design space where distributed ledgers meet learning systems. First author on all three journal articles and the ICISSP 2021 conference paper. Live record on <a href="{{site.author.googlescholar}}">Google Scholar</a>; full <a href="/Ozgur_Ural_Academic_CV.pdf">academic CV</a> (PDF).</p>
 
 <nav class="ep-pub-nav" aria-label="Publication sections">
   <a href="#journal-articles" class="ep-pub-nav__pill">Journal Articles <span class="count">3</span></a>
@@ -27,7 +27,7 @@ excerpt: "Peer-reviewed publications by Dr. Ozgur Ural on proof-of-learning, mod
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2 id="{{ category[1].title | slugify }}">{{ category[1].title }}</h2><hr />
+        <h2 id="{{ category[1].title | slugify }}">{{ category[1].title }}</h2>
         {% assign title_shown = true %}
       {% endunless %}
       {% include publication-entry.html %}

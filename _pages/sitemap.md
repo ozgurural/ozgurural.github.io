@@ -2,6 +2,9 @@
 layout: archive
 title: "Sitemap"
 permalink: /sitemap/
+redirect_from:
+  - /page-archive/
+  - /collection-archive/
 author_profile: true
 description: "A full list of all posts, pages, and publications on ozgurural.github.io."
 
@@ -9,7 +12,7 @@ description: "A full list of all posts, pages, and publications on ozgurural.git
 
 {% include base_path %}
 
-A list of all the posts and pages found on the site. For you robots out there, there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
+Every page, post and publication on this site. There is also an [XML version]({{ base_path }}/sitemap.xml) for search engines.
 
 <h2>Pages</h2>
 {% comment %}site.pages also holds generated assets (main.css, search.json, feed.xml)

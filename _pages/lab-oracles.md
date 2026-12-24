@@ -31,7 +31,7 @@ header:
   </p>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
+    <summary>What did you just learn?</summary>
     <p><strong>The Blockchain is a closed system.</strong> A smart contract cannot make an API call to OpenAI or run a PyTorch script. It only knows what is posted to it. When an agreement requires complex pattern recognition (e.g., "Is this crop damage real?"), the classification <em>y = F_θ(x)</em> must happen off-chain.</p>
     <p><strong>The Verification Trilemma.</strong> We can trust an oracle implicitly (centralized, cheap), we can run the model on-chain (currently impractical for large <em>θ</em>), or we can use cryptographic or economic verification. Each choice moves the trust assumption rather than removing it.</p>
     <p><strong>Zero-Knowledge Inference (zkML).</strong> A prover generates a proof of an encoded computation; a verifier checks it. This verifies execution, not the truth of the input or the quality of the model. <a href="https://docs.ezkl.xyz/">EZKL's documentation</a> describes a concrete model-to-circuit workflow. Proof construction, verification cost, and security depend on the system used. The moving proof in the film is a schematic, not a trace of a specific proving system.</p>
@@ -39,7 +39,7 @@ header:
   </details>
 
   <details class="lab-reveal">
-    <summary>📐 The math, precisely</summary>
+    <summary>The math, precisely</summary>
     <div class="lab-math" data-role="oracles-appendix">
       <p>Rendered on load. If equations appear as raw text, reload the page.</p>
     </div>

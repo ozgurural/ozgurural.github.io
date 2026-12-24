@@ -96,7 +96,7 @@ redirect_from:
 
 <ol class="ep-agenda">
   <li>
-    <span class="ep-agenda__status">Published · IEEE Access 2023–2025 · Ph.D. 2025</span>
+    <span class="ep-agenda__status">Published · IEEE Access 2024 and 2025 · Ph.D. 2025</span>
     <h3>Proving how a model was trained, and who owns it</h3>
     <p>Models are bought, fine-tuned and shipped by people who did not train them. Proof-of-learning lets a trainer show the training was really done; a watermark lets an owner show a model is theirs. Each can be forged on its own.</p>
     <p class="ep-agenda__done">My dissertation and SecurePoL study combine the two, so verification succeeds only when the training record and the watermark agree, and evaluate the result against specified spoofing attacks. <a href="/publication/2024-ieee-access-watermarking">IEEE Access 2024</a> · <a href="/publication/2025-secureproofoflearning">IEEE Access 2025</a> · <a href="/publication/2025-dissertation">the dissertation</a> · <a href="/lab/training-fingerprint/">the film</a> · <a href="/talks/who-trained-this-model/">a talk, with slides</a></p>
@@ -111,7 +111,7 @@ redirect_from:
     <span class="ep-agenda__status">In industry · Avion, 2026</span>
     <h3>Generative AI an engineering company can govern</h3>
     <p>In an engineering company the useful knowledge sits in its own documents and processes, and an AI system has to respect where that data is allowed to go.</p>
-    <p class="ep-agenda__done">I wrote Avion's AI adoption roadmap and a reference architecture spanning on-premises inference, governed cloud APIs and edge workloads, and built, alone, an <a href="/projects/avion-assistant/">engineering-knowledge assistant</a> whose every answer cites its source, in use by colleagues as a proof of concept. The open question is oversight that can be verified: what can be checked about what an agent did. It is the subject of an R&amp;D project I prepared and got approved under WBSO, the Dutch government's R&amp;D tax-credit programme, and I am building its governance service; its outbound data boundary already enforces the assistant's model calls on a lab deployment, though a call still goes ahead, logged, if the boundary cannot be reached. <a href="/projects/">Projects</a> separates what is built from what is proposed.</p>
+    <p class="ep-agenda__done">I wrote Avion's AI adoption roadmap and reference architecture, and built, alone, an <a href="/projects/avion-assistant/">engineering-knowledge assistant</a> whose every answer cites its source, in daily use by colleagues as a proof of concept. The open question is oversight that can be verified: what can be checked afterwards about what an agent did. I am building a governance service to answer it, an R&amp;D project I prepared and got approved under WBSO, the Dutch R&amp;D tax-credit programme. Its outbound boundary already enforces the assistant's model calls on a lab deployment; if it cannot be reached, a call is logged and goes ahead. <a href="/projects/">Projects</a> separates what is built from what is proposed.</p>
   </li>
 </ol>
 
@@ -165,7 +165,7 @@ redirect_from:
   </li>
   <li>
     <span class="when">2010–2014</span>
-    <span class="what"><strong>B.Sc. in Computer Engineering, <a href="https://www.metu.edu.tr/">Middle East Technical University (METU)</a>.</strong> Turkey's most selective computer engineering program (English-medium), entered among roughly the top 1,000 of more than 1.5 million national candidates. Graduated with <strong>1st prize</strong> in the transportation and logistics category of <a href="https://www.tubitak.gov.tr">TÜBİTAK</a>'s undergraduate graduation projects competition and <strong>2nd prize</strong> at the METU CENG graduation Demo Day for <a href="https://senior.ceng.metu.edu.tr/2014/clover/">Clover</a>, an autonomous delivery quadrotor built by a team of four and sponsored by Baykar.</span>
+    <span class="what"><strong>B.Sc. in Computer Engineering, <a href="https://www.metu.edu.tr/">Middle East Technical University (METU)</a>.</strong> Turkey's most selective computer engineering programme (English-medium), entered among roughly the top 1,000 of more than 1.5 million national candidates. Graduated with <strong>1st prize</strong> in the transportation and logistics category of <a href="https://www.tubitak.gov.tr">TÜBİTAK</a>'s undergraduate graduation projects competition and <strong>2nd prize</strong> at the METU CENG graduation Demo Day for <a href="https://senior.ceng.metu.edu.tr/2014/clover/">Clover</a>, an autonomous delivery quadrotor built by a team of four and sponsored by Baykar.</span>
   </li>
 </ol>
 

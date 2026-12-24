@@ -32,13 +32,14 @@ Those early regattas taught me more than boat handling. We planned our own logis
 
 ## Key Roles on a Racing Sailboat
 
-1. On our boat I often trimmed the jib, but rotating through each position taught me how every role matters.
-2. **Helmsman:** Steers the boat and keeps it on course. A calm helm keeps the crew focused during hectic pre-starts.
-3. **Tactician:** Plans the best route based on wind and competitors, often with one eye on the compass and one on the fleet.
-4. **Trimmers:** Adjust sails for speed and balance; I learned to watch the leeward telltales and feather in gusts.
-5. **Bowman:** Manages sails and lines at the front of the boat during maneuvers, leaping like a cat to set or douse the spinnaker.
-6. **Pit:** Coordinates lines and halyards between deck and cockpit, keeping the chaos organized.
-7. **Navigator:** Tracks position and course, especially on longer offshore legs, and keeps a log for later debriefs.
+On our boat I often trimmed the jib, but rotating through each position taught me how every role matters.
+
+1. **Helmsman:** Steers the boat and keeps it on course. A calm helm keeps the crew focused during hectic pre-starts.
+2. **Tactician:** Plans the best route based on wind and competitors, often with one eye on the compass and one on the fleet.
+3. **Trimmers:** Adjust sails for speed and balance; I learned to watch the leeward telltales and feather in gusts.
+4. **Bowman:** Manages sails and lines at the front of the boat during maneuvers, leaping like a cat to set or douse the spinnaker.
+5. **Pit:** Coordinates lines and halyards between deck and cockpit, keeping the chaos organized.
+6. **Navigator:** Tracks position and course, especially on longer offshore legs, and keeps a log for later debriefs.
 
 ## What Stayed with Me
 

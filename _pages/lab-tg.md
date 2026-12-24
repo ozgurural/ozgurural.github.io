@@ -13,7 +13,7 @@ header:
 
 <section class="lab-card lab-experiment" id="lab-tg" style="margin-top: 0;">
   <span class="ep-eyebrow">Blockchain · Nakamoto consensus</span>
-  <p class="lab-card__lead">⛏️ Bitcoin offers probabilistic finality without a trusted central party. Miners race to extend valid chains; nodes follow the chain with the most accumulated proof of work. To reverse a payment, an attacker must catch and overtake the honest chain, and the modeled success probability decays <strong>exponentially</strong> in the number of confirmations while the attacker controls less than half the hash power. This animation derives that probability from the ground up: the gambler's ruin, Satoshi's Poisson head-start, and the punchline that "<em>6 confirmations</em>" hides an assumption about <em>who you're racing</em>.</p>
+  <p class="lab-card__lead">Bitcoin offers probabilistic finality without a trusted central party. Miners race to extend valid chains; nodes follow the chain with the most accumulated proof of work. To reverse a payment, an attacker must catch and overtake the honest chain, and the modeled success probability decays <strong>exponentially</strong> in the number of confirmations while the attacker controls less than half the hash power. This animation derives that probability from the ground up: the gambler's ruin, Satoshi's Poisson head-start, and the punchline that "<em>6 confirmations</em>" hides an assumption about <em>who you're racing</em>.</p>
   <div class="lab-card__usecase">
     <strong>Scientific Reference:</strong>
     <span>The math is Nakamoto's whitepaper §11 (<em>Calculations</em>). For blockchain mechanisms applied to securing distributed ML, see the author's survey: <a href="/publication/2023-ieee-access-survey">"Blockchain-Enhanced Machine Learning"</a> (IEEE Access 2023).</span>
@@ -31,7 +31,7 @@ header:
   </p>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
+    <summary>What did you just learn?</summary>
     <p><strong>Consensus is a race, not a vote.</strong> Bitcoin has no authority that decides which history is true. Nodes follow the valid chain with the most accumulated proof of work. Each block discovery is modeled as a weighted race whose win probability equals a miner's share of total hashrate, so an attacker with fraction <em>q</em> of the network mines the next block with probability <em>q</em>.</p>
     <p><strong>Falling behind is a gambler's ruin.</strong> Model the honest chain's lead over the attacker as a biased random walk: +1 when honest mines (probability <em>p</em>), −1 when the attacker mines (probability <em>q = 1−p</em>). The probability an attacker currently <em>z</em> blocks behind ever catches up is the classic ruin result <em>(q/p)<sup>z</sup></em> for q&lt;p, exact geometric decay, and certainty (=1) once q ≥ p. Honest majority is not a slogan; it is the condition that makes the series converge.</p>
     <p><strong>Satoshi's refinement: the attacker had a head start.</strong> While honest miners publish <em>z</em> blocks, the attacker has been mining privately for the same elapsed time. Because hashing is memoryless, their secret block count is taken to be Poisson with mean <em>λ = zq/p</em>. Condition on that count and sum the gambler's-ruin tails to get the whitepaper's closed form, <em>P(z) = 1 − Σ Poisson(k;λ)·(1 − (q/p)<sup>z−k</sup>)</em>. <strong>This Poisson step is an approximation</strong>, fixing the honest window at its mean, so it slightly <em>understates</em> the true risk (the exact count is Negative-Binomial). The honest framing matters more than a clean number.</p>
@@ -40,7 +40,7 @@ header:
   </details>
 
   <details class="lab-reveal">
-    <summary>📐 The math, precisely</summary>
+    <summary>The math, precisely</summary>
     <div class="lab-math" data-role="br-appendix">
       <p>Rendered on load. If equations appear as raw text, reload the page.</p>
     </div>

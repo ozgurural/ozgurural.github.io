@@ -1,6 +1,5 @@
 ---
 title: "Doctoral Research in Proof-of-Learning Security"
-seo_title: "Reflections on the PhD Journey"
 date: 2025-09-09
 permalink: /posts/2025/09/phd-era-florida-ml-security/
 categories: life

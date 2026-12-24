@@ -1,8 +1,8 @@
 ---
 permalink: /terms/
 title: "Privacy and Site Use"
-modified: 2026-10-02
-description: "How this portfolio handles hosting, external services, and contact messages."
+modified: 2026-12-24
+description: "How this portfolio handles visit statistics, hosting, external services, and contact messages."
 
 ---
 
@@ -10,9 +10,13 @@ description: "How this portfolio handles hosting, external services, and contact
 
 This portfolio is hosted on GitHub Pages. Serving a page involves technical information such as an IP address and browser request details. GitHub describes its handling of this information in its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
+## Visit statistics
+
+Most pages load Google Analytics 4 to count visits, without asking first. Google receives the page address, basic browser and device details and an approximate location, and the tag stores a cookie that tells a returning browser from a new one. The advertising features (Google signals and ad personalisation) are switched off. A content blocker or [Google's opt-out add-on](https://tools.google.com/dlpage/gaoptout) stops it, and the site works the same without it. [Google's privacy policy](https://policies.google.com/privacy) describes what it does with the data.
+
 ## Search, media, and external services
 
-Site search runs in your browser against a downloaded index; search queries are not submitted to a search server. Main site fonts and Research Lab narration are self-hosted. Some features load third-party libraries, including search and equation rendering from jsDelivr, or display externally hosted media. Those providers receive the browser requests needed to load their resources. External links open services governed by their own privacy policies.
+Site search runs in your browser against a downloaded index; search queries are not submitted to a search server. The search library itself comes from jsDelivr the first time you open the search, so that provider receives one browser request. Fonts, films, narration and equations are served from this site. External links open services governed by their own privacy policies.
 
 ## Contact
 

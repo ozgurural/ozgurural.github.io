@@ -3,7 +3,7 @@ title: "Clover: Autonomous Cargo and Mail Delivery"
 collection: publications
 category: conferences
 permalink: /publication/2014-clover-autonomous-delivery
-excerpt: "An autonomous delivery quadrotor, our METU senior project sponsored by Baykar: first prize in the transportation and logistics category of TÜBİTAK's undergraduate graduation projects competition, presented as paper 57 at TORK 2014."
+excerpt: "An autonomous delivery quadrotor, our METU senior project sponsored by Baykar: first prize in transportation and logistics at TÜBİTAK's graduation projects competition."
 date: 2014-11-07
 venue: "Turkish Autonomous Robots Conference (TORK 2014)"
 paperurl: "https://www.researchgate.net/publication/316102288_Clover_Otonom_Kargo_ve_Posta_Dagitimi"

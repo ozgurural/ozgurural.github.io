@@ -2,6 +2,8 @@
 permalink: /projects/avion-assistant/
 title: "Avion Assistant"
 description: "Dr. Ozgur Ural built this RAG assistant alone at Avion: hybrid search, answers cited to their page, release checks that roll back, a governed data boundary."
+header:
+  og_image: "og-avion-assistant.jpg"
 ---
 
 <p class="ep-lead">Engineers at Avion ask the company's own documents a question in plain English and get an answer with its sources one click away: retrieval-augmented generation (RAG), built so that every answer can be checked. I designed and built it alone, from the first commit in September 2026: the ingestion, the search, the answering service, the interface, the deployment and the checks that keep it working. It is a proof of concept, in use by colleagues. It runs only inside the company, so there is no public demo; the slides below show it at work.</p>

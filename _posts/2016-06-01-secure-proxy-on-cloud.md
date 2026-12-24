@@ -18,5 +18,3 @@ permalink: /posts/2016/06/secure-proxy-on-cloud/
 - and surveyed the related literature.
 
 Participants were mostly researchers, practitioners, and industry professionals interested in cloud-based security solutions.
-
-The demonstration is available at the provided link.

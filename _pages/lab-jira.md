@@ -39,7 +39,7 @@ header:
   </details>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
+    <summary>What did you just learn?</summary>
     <p><strong>The Coordination Problem.</strong> Traditional software uses managers to assign tasks and evaluate progress. In a trustless global network, a market can aggregate beliefs and incentives into a public coordination signal. Truth still depends on how the outcome is defined and settled.</p>
     <p><strong>The Ticket is a Proposition.</strong> Instead of "Fix bug X", the ticket becomes a proposition: "Will bug X be fixed and merged by Friday?" People can buy YES or NO shares. The price of YES is a compact summary of the market's belief about completion, not a guarantee.</p>
     <p><strong>The AMM Math.</strong> Using a Constant Product Market Maker ($x \times y = k$) or LMSR, the contract keeps a counterparty available at every price. The sponsor of the bounty seeds the initial liquidity, and each trade nudges the price toward the market's current estimate.</p>
@@ -52,7 +52,7 @@ header:
   </details>
 
   <details class="lab-reveal">
-    <summary>📐 The math, precisely</summary>
+    <summary>The math, precisely</summary>
     <div class="lab-math" data-role="jira-appendix">
       <p>Rendered on load. If equations appear as raw text, reload the page.</p>
     </div>

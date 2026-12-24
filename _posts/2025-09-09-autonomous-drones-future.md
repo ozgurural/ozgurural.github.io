@@ -15,7 +15,7 @@ header:
   og_image: "lab-og/og-mission-control.png"
 ---
 
-From February 2019 to November 2020, I worked as an Expert Software Engineer at STM Defence Technologies on mission-control and ground-control systems for Kargu and Togan. My work included C++ components using Boost and Qt under real-time constraints.
+From May 2019 to December 2020, I worked as an Expert Software Engineer at STM Defence Technologies on mission-control and ground-control systems for Kargu and Togan. My work included C++ components using Boost and Qt under real-time constraints.
 
 ## The engineering boundary around autonomy
 

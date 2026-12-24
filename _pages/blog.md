@@ -5,6 +5,8 @@ author_profile: true
 layout: archive
 redirect_from:
   - /technical-blog/
+  - /year-archive/
+  - /wordpress/blog-posts/
   - /blog.html
   - /posts/2025/09/slowing-time-novelty/
   - /posts/2025/09/metu-ceng-devrim/

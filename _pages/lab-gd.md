@@ -20,7 +20,7 @@ header:
     </div>
 
   <div class="lab-lvd">
-  <p class="lab-card__lead">⛰️ Most modern neural networks (language models, diffusion systems, the autocomplete on your phone) are trained with gradient-based optimization over a high-dimensional <strong>loss landscape</strong>. This animation builds that picture from the gradient up: the <em>learning-rate cliff</em>, the conditional <em>momentum speedup</em>, and the saddle-point geometry that can slow an optimizer in many dimensions.</p>
+  <p class="lab-card__lead">Most modern neural networks (language models, diffusion systems, the autocomplete on your phone) are trained with gradient-based optimization over a high-dimensional <strong>loss landscape</strong>. This animation builds that picture from the gradient up: the <em>learning-rate cliff</em>, the conditional <em>momentum speedup</em>, and the saddle-point geometry that can slow an optimizer in many dimensions.</p>
   <div class="lab-card__usecase">
     <strong>Scientific Reference:</strong>
     <span>The optimization mechanism at the core of the deep neural networks studied in the author's machine-learning security research. Saddle-point prevalence follows Dauphin et al., <em>NeurIPS 2014</em>; momentum analysis follows Polyak (1964) and Nesterov (1983).</span>
@@ -38,7 +38,7 @@ header:
   </div>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
+    <summary>What did you just learn?</summary>
     <p><strong>Learning is descent on a surface you cannot see.</strong> A neural network defines a loss function <em>L(θ)</em> over its parameter vector θ. Training repeatedly takes the step <em>θ ← θ − α∇L(θ)</em>: move opposite the gradient, the direction of steepest local increase. The whole enterprise of modern AI is this single line, iterated billions of times.</p>
     <p><strong>The learning rate α sits on a knife-edge.</strong> Near a minimum the loss looks like a quadratic bowl with curvature set by the Hessian's largest eigenvalue <em>λ</em>. Gradient descent converges only when <em>α &lt; 2/λ</em>; on that single curvature the sweet spot is <em>α = 1/λ</em> (the exact optimum over a full spectrum of curvatures μ … λ is <em>2/(μ+λ)</em>); and above <em>2/λ</em> it doesn't just slow down, it <em>diverges</em>, each step overshooting harder than the last. Too small wastes a training run; one notch too big destroys it.</p>
     <p><strong>Momentum improves the condition-number dependence in the quadratic regime.</strong> Long, narrow valleys are ill-conditioned: the ratio of steepest to flattest curvature is the condition number <em>κ</em>. For a strongly convex quadratic with optimized parameters, plain gradient descent has an iteration scale proportional to <em>κ</em>, while heavy-ball momentum improves that scale to <em>√κ</em>, up to constants and logarithmic accuracy factors. This is a model of one important training geometry, not a universal wall-clock guarantee for deep networks.</p>
@@ -47,7 +47,7 @@ header:
   </details>
 
   <details class="lab-reveal">
-    <summary>📐 The math, precisely</summary>
+    <summary>The math, precisely</summary>
     <div class="lab-math" data-role="gd-appendix">
       <p>Rendered on load. If equations appear as raw text, reload the page.</p>
     </div>

@@ -39,8 +39,8 @@ header:
   </div>
 
   <details class="lab-reveal" open>
-    <summary>🧠 What did you just learn?</summary>
-    <p><strong>The Threat Model Dictates the Defense.</strong> If a thief steals your weights and deploys them publicly, you can download the weights and run a statistical test (White-box). But if they hide the model behind an API, you must prove ownership using only queries and responses (Black-box).</p>
+    <summary>What did you just learn?</summary>
+    <p><strong>The threat model dictates the defence.</strong> If a thief steals your weights and deploys them publicly, you can download the weights and run a statistical test (White-box). But if they hide the model behind an API, you must prove ownership using only queries and responses (Black-box).</p>
     <p><strong>Sparse Parameter Perturbations (White-box).</strong> The verifier needs access to model weights. Robustness depends on the mark, threshold, and attack budget; a statistical test on the weights does not make false positives impossible.</p>
     <p><strong>Feature-Based Triggers (Black-box).</strong> Secret input-label associations provide an ownership signal through model queries. Adi et al. evaluate utility and robustness empirically. A matching label alone is not conclusive evidence of theft.</p>
     <p><strong>Not covered here: watermarking generated text.</strong> Marking what a language model writes (for example a keyed green list of tokens, <a href="https://proceedings.mlr.press/v202/kirchenbauer23a.html">Kirchenbauer et al., 2023</a>) is a separate technique with a separate purpose. This page is about marking the model itself.</p>

@@ -1,6 +1,6 @@
 # Personal Repository: Dr. Ozgur Ural
 
-This is the personal website and portfolio repository of Dr. Ozgur Ural (Senior Software Engineer & ML Researcher).
+This is the personal website and portfolio repository of Dr. Ozgur Ural (AI Research Scientist & Senior Software Engineer).
 
 ## Development
 
@@ -10,4 +10,8 @@ pinned in `.ruby-version`; both lockfiles (`Gemfile.lock`,
 `package-lock.json`) are tracked, so commit their regenerated versions
 alongside any dependency change.
 
-Copyright (c) 2026 Dr. Ozgur Ural. All Rights Reserved.
+## Copyright
+
+Text, films and images: (c) 2026 Dr. Ozgur Ural, all rights reserved. The theme
+grew out of Minimal Mistakes by Michael Rose and academicpages, whose code is
+under the MIT licence in [LICENSE](LICENSE).

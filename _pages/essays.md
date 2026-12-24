@@ -22,7 +22,7 @@ excerpt: "Five fictional parables about making, seeing, trusting, and the emerge
     <li><a href="#watchmakers-trial">The Watchmaker's Trial</a></li>
     <li><a href="#what-the-camera-saw">What the Camera Saw</a></li>
     <li><a href="#a-vault-without-a-door">A Vault Without a Door</a></li>
-    <li><a href="#three-travelers-in-a-desert">Three Travelers in a Desert</a></li>
+    <li><a href="#three-travelers-in-a-desert">Three Travellers in a Desert</a></li>
     <li><a href="#the-library-that-read-itself">The Library That Read Itself</a></li>
   </ol>
 </nav>
@@ -200,16 +200,16 @@ The arrangement does more than hide a key. It lets a group recover what nobody h
 <article class="ep-essay" id="three-travelers-in-a-desert" tabindex="-1" aria-labelledby="three-travelers-in-a-desert-title">
   <header class="ep-essay__header">
     <span class="ep-eyebrow">Distributed systems · Consensus</span>
-    <h2 class="ep-essay__title" id="three-travelers-in-a-desert-title">Three Travelers in a Desert</h2>
+    <h2 class="ep-essay__title" id="three-travelers-in-a-desert-title">Three Travellers in a Desert</h2>
   </header>
   <figure class="ep-essay__figure">
     <img src="/images/essays/desert.jpg" alt="A desert fork at dusk where two faint tracks diverge, with a small camp and a guide silhouetted on a low ridge" width="1280" height="853" loading="lazy" decoding="async">
   </figure>
   <div class="ep-essay__body" markdown="1">
 
-Two travelers and a guide reach a fork at dusk. Each traveler has enough water for another day. Neither has enough for a wrong road and the return.
+Two travellers and a guide reach a fork at dusk. Each traveller has enough water for another day. Neither has enough for a wrong road and the return.
 
-The guide goes up to a ridge, then gives each traveler an instruction in private. One hears left. The other hears right. When they exchange what they heard, each thinks the other has changed the message.
+The guide goes up to a ridge, then gives each traveller an instruction in private. One hears left. The other hears right. When they exchange what they heard, each thinks the other has changed the message.
 
 They knew before leaving that one of their company might lie, contradict an earlier report or refuse to answer. They had agreed to stay together, and to follow the guide when the guide was honest. But following contradictory orders would split them if the guide had lied; ignoring the guide could mislead them if a companion had changed the report. Each possibility fitted what had arrived.
 
@@ -217,19 +217,19 @@ They could always take the left road. That would keep them together. It would al
 
 They sleep at the fork. In the morning their footprints still face both ways.
 
-A third traveler catches up before they leave. This traveler has never crossed the desert.
+A third traveller catches up before they leave. This traveller has never crossed the desert.
 
 *What use is someone else who does not know the road?* the guide asks.
 
-The newcomer does not argue about roads. They draw three spaces in the sand before each traveler: one for the guide's instruction, two for what the companions report hearing.
+The newcomer does not argue about roads. They draw three spaces in the sand before each traveller: one for the guide's instruction, two for what the companions report hearing.
 
 *Let each of us hear what both the others were told.*
 
 The four of them set an end for each round by the shadow of a stone: first the guide's instructions, then the reports. Everyone knows the speaker's voice. They agree that a message which has not arrived by its deadline will be taken to say left. Each will choose the majority of their three entries.
 
-That morning the guide lies: two travelers hear left, the third right. All three relay their instructions honestly. They compare their lists. Every list holds two lefts and a right.
+That morning the guide lies: two travellers hear left, the third right. All three relay their instructions honestly. They compare their lists. Every list holds two lefts and a right.
 
-The third traveler has not discovered a well. They have helped turn separate conversations into a shared decision. The company takes the left road.
+The third traveller has not discovered a well. They have helped turn separate conversations into a shared decision. The company takes the left road.
 
 The first well is dry. They have spent a morning's water finding that out.
 
@@ -241,9 +241,9 @@ A later caravan reads the mark and does not turn down to the dry well.
 
 <div class="ep-essay__rule" aria-hidden="true">⋯</div>
 
-The two rounds in the sand follow OM(1), the one-traitor case of the Byzantine Generals problem. With oral messages, a guide and three travelers can keep every honest traveler on the same road, and on the guide's road whenever the guide is honest. A guide and two travelers cannot guarantee both. In general, oral messages tolerate m traitors only when there are more than 3m participants, the guide included.
+The two rounds in the sand follow OM(1), the one-traitor case of the Byzantine Generals problem. With oral messages, a guide and three travellers can keep every honest traveller on the same road, and on the guide's road whenever the guide is honest. A guide and two travellers cannot guarantee both. In general, oral messages tolerate m traitors only when there are more than 3m participants, the guide included.
 
-The protocol does not make the map accurate. It lets the travelers act together while they still have reasons to doubt one another. The map improves another way: the company goes somewhere, checks, and brings something back. Without a date, a well that has dried and a well that was never there look the same; the month beside the crossed-out symbol is what tells them apart.
+The protocol does not make the map accurate. It lets the travellers act together while they still have reasons to doubt one another. The map improves another way: the company goes somewhere, checks, and brings something back. Without a date, a well that has dried and a well that was never there look the same; the month beside the crossed-out symbol is what tells them apart.
 
 <p class="ep-essay__signoff"><em>On the arithmetic of trust.</em></p>
 <p class="ep-essay__sources">Further reading: <a href="https://doi.org/10.1145/357172.357176">Lamport, L., Shostak, R. and Pease, M., <em>The Byzantine Generals Problem</em> (ACM Transactions on Programming Languages and Systems, 1982)</a>. The result assumes messages that arrive correctly, receivers who know the immediate sender, and rounds in which a missing message can be detected; eventual delivery alone does not meet it. Signed messages make contradictory orders attributable without stopping anyone from signing two, and other communication assumptions call for other protocols.</p>
