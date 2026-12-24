@@ -18,7 +18,7 @@ const puppeteer = require('puppeteer');
 const argv = process.argv.slice(2);
 const arg = (f, d) => { const i = argv.indexOf(f); return i >= 0 ? argv[i + 1] : d; };
 const BASE = arg('--base', process.env.FILM_BASE || 'http://localhost:4001').replace(/\/$/, '');
-const MAX_PAGES = Number(arg('--max', 90));
+const MAX_PAGES = Number(arg('--max', 500));
 const CONCURRENCY = Number(arg('--jobs', 6));
 const TIMEOUT = Number(arg('--timeout', 15000));
 
@@ -50,6 +50,24 @@ async function head(url) {
   }
 }
 
+/* Four posts have an extensionless permalink and a redirect_from alias for the
+   slash form. GitHub Pages serves both. The dev server CI uses answers the bare
+   address with the alias, whose script sends the browser straight back, so the
+   post itself never arrives. Its .html file does, on both servers, and is asked
+   for first; a directory has no .html file and falls through to its address. */
+async function open(page, p) {
+  const tries = /\/$|\.html?$/.test(p) ? [p, p] : [p + '.html', p, p];
+  let why = '';
+  for (const t of tries) {
+    try {
+      const resp = await page.goto(BASE + t, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      if (resp && resp.status() < 400) return { resp };
+      why = resp ? 'HTTP ' + resp.status() : 'no response';
+    } catch (e) { why = String(e.message || e).split('\n')[0].slice(0, 80); }
+  }
+  return { why };
+}
+
 (async () => {
   const browser = await puppeteer.launch({ headless: 'new',
     args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader', '--hide-scrollbars'] : ['--hide-scrollbars'] });
@@ -59,14 +77,14 @@ async function head(url) {
   const seen = new Set(['/']);
   const queue = ['/'];
   const ext = new Map();                    // url -> Set(pages)
+  const from = new Map();                   // internal path -> page that links it
+  const unread = [];                        // pages whose links were never seen
   let crawled = 0;
 
-  while (queue.length && seen.size <= MAX_PAGES) {
+  while (queue.length && crawled < MAX_PAGES) {
     const p = queue.shift();
-    let resp;
-    try { resp = await page.goto(BASE + p, { waitUntil: 'domcontentloaded', timeout: 45000 }); }
-    catch (e) { continue; }
-    if (!resp || resp.status() >= 400) continue;
+    const { resp, why } = await open(page, p);
+    if (!resp) { unread.push({ p, why }); continue; }
     if (!(resp.headers()['content-type'] || '').includes('html')) continue;
 
     crawled++;
@@ -81,19 +99,24 @@ async function head(url) {
       });
       return o;
     });
-    for (const l of found.internal) if (!seen.has(l)) { seen.add(l); queue.push(l); }
+    for (const l of found.internal) {
+      // a PDF, image or feed holds no links to read, and Chrome aborts downloads
+      if (seen.has(l) || /\.(?!html?$)[a-z0-9]{2,5}$/i.test(l)) continue;
+      seen.add(l); from.set(l, p); queue.push(l);
+    }
     for (const u of found.external) {
       if (!ext.has(u)) ext.set(u, new Set());
       ext.get(u).add(p);
     }
   }
   await browser.close();
+  for (const p of queue) unread.push({ p, why: `over the --max of ${MAX_PAGES} pages` });
   // a start page that never loaded used to report "0 dead" and pass, which reads
   // exactly like a clean site; say so and fail instead
   if (!crawled) { console.error(`no page could be read from ${BASE}; is the dev server running there?`); process.exit(2); }
 
   const urls = [...ext.keys()].sort();
-  console.log(`${seen.size} pages, ${urls.length} distinct external links`);
+  console.log(`${crawled} pages read, ${unread.length} unread, ${urls.length} distinct external links`);
 
   const results = [];
   let i = 0;
@@ -133,6 +156,12 @@ async function head(url) {
       console.log(`    ${r.u}  (${r.err || 'HTTP ' + r.status})`);
     }
   }
-  console.log(`\n${ok} ok, ${dead.length} dead, ${unreachable.length} unverified`);
-  process.exitCode = dead.length ? 1 : 0;
+  /* A page that could not be read used to be skipped without a word, which is
+     how a dead repository link in a post passed as "0 dead" (2026-12-24). */
+  if (unread.length) {
+    console.log('\npages not read, so their links were not checked:');
+    for (const r of unread) console.log(`    ${r.p}  (${r.why}), linked from ${from.get(r.p) || 'the start'}`);
+  }
+  console.log(`\n${ok} ok, ${dead.length} dead, ${unreachable.length} unverified, ${unread.length} pages unread`);
+  process.exitCode = dead.length || unread.length ? 1 : 0;
 })().catch(e => { console.error('FAILED:', e.message); process.exit(1); });

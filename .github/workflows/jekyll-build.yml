@@ -102,7 +102,7 @@ jobs:
                 printf '%s\n' "$out"
               else
                 printf '%s\n' "$out"
-                echo "::error title=check:links found dead external links::$(printf '%s' "$out" | tail -c 1500 | tr '\r\n' '  ' | sed 's/%/%25/g')"
+                echo "::error title=check:links found dead links or unread pages::$(printf '%s' "$out" | tail -c 1500 | tr '\r\n' '  ' | sed 's/%/%25/g')"
                 failed=1
               fi
               exit $failed
