@@ -145,7 +145,7 @@ redirect_from:
 <ol class="ep-timeline">
   <li>
     <span class="when">2023–now</span>
-    <span class="what"><strong>Senior Software Engineer, <a href="https://www.aviongroup.aero/">Avion Full Flight Simulators</a>.</strong> Real-time simulation platforms and cloud-native infrastructure for Level D flight simulators: principal developer of the Avion Cloud Environment, builder of the debriefing system. Since 2026 also the company's AI adoption roadmap and enterprise reference architecture, the platform presenting it, an engineering-knowledge assistant offered to staff as a proof of concept, and a prototype agent foundation.</span>
+    <span class="what"><strong>Senior Software Engineer, <a href="https://www.aviongroup.aero/">Avion Full Flight Simulators</a>.</strong> Real-time simulation platforms and cloud-native infrastructure for Level D flight simulators: principal developer of the Avion Cloud Environment, builder of the debriefing system. Since 2026 also the company's AI adoption roadmap and enterprise reference architecture, the platform presenting it, an engineering-knowledge assistant in daily use by colleagues as a proof of concept, and a prototype agent foundation.</span>
   </li>
   <li>
     <span class="when">2021–2025</span>
