@@ -29,6 +29,7 @@ const args = process.argv.slice(2).map(a => a.replace(/^[A-Za-z]:\/Program Files
   const browser = await puppeteer.launch({
     headless: true,
     ...(executablePath ? { executablePath } : {}),
+    args: process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [],
   });
   let pages = args;
   if (!pages.length) {

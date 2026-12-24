@@ -245,7 +245,7 @@ const VIEWPORT_CHECKS = () => {
   const launch = () => puppeteer.launch({
     headless: 'new',
     ...(executablePath ? { executablePath } : {}),
-    args: ['--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'],
+    args: ['--hide-scrollbars', '--autoplay-policy=no-user-gesture-required', ...(process.env.CI ? ['--no-sandbox', '--enable-unsafe-swiftshader'] : [])],
   });
 
   const status = new Map();               // path -> http status

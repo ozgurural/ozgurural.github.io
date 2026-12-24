@@ -729,20 +729,25 @@
   Film.prototype.coords = function (spec) { return new Coords(this, spec); };
   Film.prototype.palette = function () { return PAL; };
   Film.prototype.audioCue = function(id, at) {
-    // Nothing is fetched yet: every visit used to download the whole narration,
-    // up to 700 KB, of a film most visitors had not started.
-    var a = new Audio();
-    a.preload = "none";
-    a.src = "/assets/audio/lab/" + id + ".mp3";
-    this._audioCues.push({id: id, at: at, audio: a});
+    // No address yet, so nothing is fetched: every visit used to download the
+    // whole narration, up to 700 KB, of a film most visitors had not started.
+    this._audioCues.push({id: id, at: at, src: "/assets/audio/lab/" + id + ".mp3", audio: new Audio()});
   };
   // The voice comes when the film is about to be wanted (the pointer, a finger or
-  // the focus reaches it) and at the latest when it plays.
+  // the focus reaches it) and at the latest when it plays. Giving the element its
+  // address then starts one request. Lifting preload from "none" and calling
+  // load() started two, one cancelling the other, and now and then the line that
+  // was left had failed. A line that does not arrive is asked for again, twice.
   Film.prototype.loadVoice = function() {
-    // a line that failed to arrive the first time is asked for again
-    if (this._voiceLoaded) { this._audioCues.forEach(function (c) { if (c.audio.error) c.audio.load(); }); return; }
-    this._voiceLoaded = true;
-    this._audioCues.forEach(function (c) { c.audio.preload = "auto"; c.audio.load(); });
+    this._audioCues.forEach(function (c) {
+      var a = c.audio, tries = 0;
+      if (a.getAttribute("src")) { if (a.error && a.readyState === 0) a.load(); return; }
+      a.addEventListener("error", function () {
+        if (a.readyState === 0 && ++tries <= 2) setTimeout(function () { a.load(); }, 400 * tries);
+      });
+      a.preload = "auto";
+      a.src = c.src;
+    });
   };
 
   // Audio can take time to start even after metadata has loaded. Keep the

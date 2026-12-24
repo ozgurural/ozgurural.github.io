@@ -73,13 +73,11 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
         window.reviewFilm.loadVoice();
         if (firstAudio.readyState < 1) {
           await new Promise((resolve, reject) => {
-            const timer = setTimeout(() => reject(new Error('first narration metadata did not load')), 15000);
+            const timer = setTimeout(() => reject(new Error('first narration metadata did not load; error ' + (firstAudio.error ? firstAudio.error.code + ' ' + firstAudio.error.message : 'none'))), 15000);
             const done = () => { clearTimeout(timer); resolve(); };
+            // the film asks again for a line that fails to arrive, so an error
+            // is only the end when no metadata follows it
             firstAudio.addEventListener('loadedmetadata', done, { once: true });
-            firstAudio.addEventListener('error', () => {
-              clearTimeout(timer);
-              reject(new Error('first narration audio failed to load'));
-            }, { once: true });
           });
         }
         if (slug === 'universal-jira') {
