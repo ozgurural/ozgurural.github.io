@@ -13,6 +13,7 @@ tags:
   - security
 header:
   og_image: "og/two-weights.jpg"
+picture: note-weights
 ---
 
 A trained model is a file of numbers. Copy the file and the copy is exact, so nothing in it says whose work it was. One answer is a watermark: a mark the owner plants during training and can test for later.

@@ -84,7 +84,7 @@ redirect_from:
     <p class="desc">A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same. Every rule is cited from the regulation text.</p>
   </li>
   <li>
-    <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge media__badge--play">Film · 1:54 · Experiment</span></a>
+    <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge media__badge--play">Film · 1:54</span></a>
     <div class="meta">2026 · Design experiment</div>
     <h3 class="title"><a href="/lab/determinism/">AI Meets the Deadline</a></h3>
     <p class="desc">A controller acts sixty times a second and the model it relies on is slow. Run both designs in the browser: one waits for the model, the other never does, drops an answer that is too old and has a backup for when none arrives.</p>

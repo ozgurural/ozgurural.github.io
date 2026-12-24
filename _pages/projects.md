@@ -60,41 +60,49 @@ header:
     <p class="desc">Avion's AI adoption roadmap, and a reference architecture that sets out what runs on company machines, what may use a hosted model and what runs at the edge. I wrote both and built the portal that presents them. The interactive view shows what runs, and names the rest as proposals.</p>
   </li>
   <li>
+    <a class="media" href="/projects/avion-assistant/#governed-autonomy-for-engineering-agents" tabindex="-1" aria-hidden="true"><img src="/images/cards/work-oversight.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></a>
     <div class="meta">2026 · Avion · WBSO R&amp;D, in progress</div>
     <h3 class="title"><a href="/projects/avion-assistant/#governed-autonomy-for-engineering-agents">Verifiable oversight for engineering agents</a></h3>
-    <p class="desc">A governance service for AI agents that change engineering files. It rules on each proposed action, ties every approval to the exact state the reviewer saw, and decides what may leave the company. I prepared and architected the project and got it approved under WBSO, the Dutch R&amp;D tax-credit programme. One part is already at work: on a lab deployment, its outbound boundary checks the assistant's model calls (if it cannot be reached, the call is logged and goes ahead). The rest runs on synthetic data, with no accuracy claimed yet.</p>
+    <p class="desc">A governance service for AI agents that change engineering files. It rules on each proposed action and ties every approval to the exact state the reviewer saw. I prepared and architected the project and got it approved under WBSO, the Dutch R&amp;D tax-credit programme. Its outbound boundary already checks the assistant's model calls on a lab deployment (if it cannot be reached, the call is logged and goes ahead); the rest runs on synthetic data, with no accuracy claimed.</p>
   </li>
   <li>
+    <div class="media"><img src="/images/cards/work-cloud-environment.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></div>
     <div class="meta">2024– · Avion · Full-stack platform</div>
     <h3 class="title">Avion Cloud Environment</h3>
     <p class="desc">The platform that configures, monitors and diagnoses simulator bus systems. I am its principal developer (about 70% of commits): SvelteKit and TypeScript client, Python gRPC backend, Redis and PostgreSQL, with Scala on the side sending the data. Its development was also approved as R&amp;D under WBSO.</p>
   </li>
   <li>
+    <div class="media"><img src="/images/cards/work-real-time.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></div>
     <div class="meta">2023– · Avion · Real-time systems</div>
     <h3 class="title">Software for Level D full-flight simulators</h3>
     <p class="desc">Real-time simulator software in C, C++ and Scala, and a telemetry pipeline built on batching and bounded-queue backpressure, for simulators qualified at the highest level. <a href="/lab/level-d-60hz/">How such a simulator earns that level</a>.</p>
   </li>
   <li>
+    <div class="media"><img src="/images/cards/work-debriefing.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></div>
     <div class="meta">2025– · Avion · Delivered software</div>
     <h3 class="title">Avion Debriefing System</h3>
     <p class="desc">Records a simulator training session (displays, cockpit camera, instructor station, audio), then packages, encrypts and transfers it for replay. C# on .NET 8 with an MSI installer, installed and verified on a simulator.</p>
   </li>
   <li>
+    <div class="media"><img src="/images/cards/work-navdb.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></div>
     <div class="meta">2026 · Avion · Tooling</div>
     <h3 class="title">NavDB Sync</h3>
     <p class="desc">Version control for simulator navigation databases. Operators keep their custom data through 28-day AIRAC updates, and merges run on the server, so a conflict never reaches an instructor at the simulator. Python and GitLab CI/CD.</p>
   </li>
   <li>
+    <div class="media"><img src="/images/cards/work-uav.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></div>
     <div class="meta">2019–2020 · STM · Hard real-time</div>
     <h3 class="title">Mission control for autonomous UAVs</h3>
     <p class="desc">Mission-control and ground-control software for the <a href="https://www.stm.com.tr/en/kargu-autonomous-tactical-multi-rotor-attack-uav">Kargu</a> and <a href="https://www.stm.com.tr/en/togan-multi-rotor-uas">Togan</a> UAVs in C++ with Boost and Qt, including power-on and continuous built-in tests, under hard-real-time, safety-critical constraints.</p>
   </li>
   <li>
+    <div class="media"><img src="/images/cards/work-dlp.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></div>
     <div class="meta">2020–2021 · Havelsan · Security</div>
     <h3 class="title">Havelsan DLP</h3>
     <p class="desc">Team lead for Havelsan's data-leakage-prevention product for defence and government clients, and developer of its endpoint agent in C, C++, Java and Go. The same policy-enforcement problem now applies to prompts, retrieval indexes and agent actions.</p>
   </li>
   <li>
+    <div class="media"><img src="/images/cards/work-gateway.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></div>
     <div class="meta">2014–2019 · Comodo · Security</div>
     <h3 class="title">Secure Web Gateway, Patch Manager and Dragon</h3>
     <p class="desc">Windows services and applications in C++ for Comodo's <a href="https://help.comodo.com/topic-436-1-842-10771-Introduction-to-Comodo-Secure-Web-Gateway.html">Secure Web Gateway</a>, enterprise <a href="https://www.itarian.com/patch-management/">Patch Manager</a> and Chromium-based <a href="https://www.comodo.com/home/browsers-toolbars/browser.php">Dragon browser</a>; I also set up the team's unit testing, code review and Jenkins CI.</p>

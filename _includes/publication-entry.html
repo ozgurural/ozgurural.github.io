@@ -24,7 +24,7 @@
 <article class="pub">
   {% if post.film.image %}
     <a class="pub__media{% if post.preview_video %} pub__media-preview-enabled{% endif %}"{% if post.preview_video %} data-preview="true"{% endif %} href="{{ post.film.url | relative_url }}" tabindex="-1" aria-hidden="true">
-      <img src="{{ '/images/cards/' | append: post.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336" loading="lazy" decoding="async">
+      <img src="{{ '/images/cards/' | append: post.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336"{% unless include.first %} loading="lazy"{% endunless %} decoding="async">
       {% if post.preview_video %}
         <video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true">
           {% if post.preview_video_mp4 %}
@@ -36,7 +36,7 @@
       <span class="media__badge media__badge--play">Film · {{ post.film.length }}</span>
     </a>
   {% elsif post.picture %}
-    <a class="pub__media pub__media--still" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/cards/' | append: post.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336" loading="lazy" decoding="async"></a>
+    <a class="pub__media pub__media--still" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/cards/' | append: post.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336"{% unless include.first %} loading="lazy"{% endunless %} decoding="async"></a>
   {% else %}
     <div class="pub__media pub__media--tile" aria-hidden="true">
       <span class="pub__tile-venue">{{ post.venue_short | default: post.venue }}</span>

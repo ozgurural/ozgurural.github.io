@@ -11,6 +11,7 @@ tags:
   - feedback
 header:
   og_image: "og/twenty-ratings.jpg"
+picture: note-ratings
 ---
 
 The engineering assistant I built at Avion has two buttons under every answer, one for good and one for bad, and a box for a note. The obvious use for them is to let the ratings steer it: collect them, and tune the search until fewer people press the wrong one.

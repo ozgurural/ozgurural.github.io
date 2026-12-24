@@ -97,7 +97,7 @@ const DRAW = {
 /* covers.html draws these: the card on the site (640x336 WebP) and, for a film,
    its share picture (1200x630 JPEG) in the same frame as the other films'. */
 const COVERS = {
-  assistant: { card: 'avion-assistant' },
+  assistant: { card: 'avion-assistant', wide: 'avion-assistant-wide' },   // the wide one opens its own page
   oracles: { card: 'oracles', og: 'og-oracles' },
   market: { card: 'universal-jira', og: 'og-universal-jira' },
   blockrace: { card: 'block-race', og: 'og-block-race' },
@@ -106,16 +106,23 @@ const COVERS = {
   'fig-stream': { card: 'pub-2019-thesis' },
   'fig-clover': { card: 'pub-2014-clover' },
   'fig-proxy': { card: 'pub-2016-proxy' },
+  // /projects/
+  'fig-oversight': { card: 'work-oversight' }, 'fig-ace': { card: 'work-cloud-environment' }, 'fig-frames': { card: 'work-real-time' },
+  'fig-debrief': { card: 'work-debriefing' }, 'fig-navdb': { card: 'work-navdb' }, 'fig-uav': { card: 'work-uav' },
+  'fig-dlp': { card: 'work-dlp' }, 'fig-gateway': { card: 'work-gateway' },
+  // /blog/
+  'note-weights': { card: 'note-weights' }, 'note-ratings': { card: 'note-ratings' }, 'note-passage': { card: 'note-passage' },
+  'note-ekg': { card: 'note-ekg' }, 'note-sailing': { card: 'note-sailing' },
 };
 async function covers(browser) {
   for (const [key, out] of Object.entries(COVERS)) {
     const p = await browser.newPage();
-    for (const [file, type, scale, quality] of [[out.card && `images/cards/${out.card}.webp`, 'webp', 640 / 1200, 84], [out.og && `images/lab-og/${out.og}.jpg`, 'jpeg', 1, 86]]) {
+    for (const [file, type, scale, quality, y = 0, height = 630] of [[out.card && `images/cards/${out.card}.webp`, 'webp', 640 / 1200, 84], [out.og && `images/lab-og/${out.og}.jpg`, 'jpeg', 1, 86], [out.wide && `images/cards/${out.wide}.webp`, 'webp', 1.4, 82, 46, 504]]) {
       if (!file) continue;
       await p.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
       await p.goto('file://' + path.join(__dirname, 'covers.html') + '?c=' + key, { waitUntil: 'load' });
       await p.waitForFunction(() => window.READY === 1);
-      await p.screenshot({ path: path.join(ROOT, file), type, quality, clip: { x: 0, y: 0, width: 1200, height: 630, scale } });
+      await p.screenshot({ path: path.join(ROOT, file), type, quality, clip: { x: 0, y, width: 1200, height, scale } });
       console.log(`${file}  ${Math.round(fs.statSync(path.join(ROOT, file)).size / 1024)} KB`);
     }
     await p.close();

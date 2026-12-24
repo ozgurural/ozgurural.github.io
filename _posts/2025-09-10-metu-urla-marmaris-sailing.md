@@ -12,6 +12,7 @@ tags:
   - Marmaris
   - Urla
 
+picture: note-sailing
 ---
 I joined Middle East Technical University's sailing club around 2019 and raced with it on the Aegean. I'm not a member today, but learning to call sail trim and feeling the hull surge after a clean tack gave me my first taste of real teamwork.
 

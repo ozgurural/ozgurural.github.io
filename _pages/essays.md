@@ -10,6 +10,16 @@ header:
   Slow, indirect writing on the ideas behind my research: how work leaves a history, how perception grows, how separate lives learn to act together. Each piece is a small parable. They argue by example rather than by exposition.
 </p>
 
+<nav id="essay-contents" aria-label="Essay contents" tabindex="-1">
+  <ol class="ep-essays__grid">
+    <li><a href="#watchmakers-trial"><img src="/images/essays/watchmaker-400.webp" srcset="/images/essays/watchmaker-400.webp 480w, /images/essays/watchmaker-800.webp 800w" sizes="(min-width: 1024px) 380px, 46vw" alt="" width="480" height="300" decoding="async"><span>The Watchmaker's Trial</span></a></li>
+    <li><a href="#what-the-camera-saw"><img src="/images/essays/camera-400.webp" srcset="/images/essays/camera-400.webp 480w, /images/essays/camera.webp 570w" sizes="(min-width: 1024px) 380px, 46vw" alt="" width="480" height="300" decoding="async"><span>What the Camera Saw</span></a></li>
+    <li><a href="#a-vault-without-a-door"><img src="/images/essays/vault-400.webp" srcset="/images/essays/vault-400.webp 480w, /images/essays/vault-800.webp 800w" sizes="(min-width: 1024px) 380px, 46vw" alt="" width="480" height="300" decoding="async"><span>A Vault Without a Door</span></a></li>
+    <li><a href="#three-travelers-in-a-desert"><img src="/images/essays/desert-400.webp" srcset="/images/essays/desert-400.webp 480w, /images/essays/desert-800.webp 800w" sizes="(min-width: 1024px) 380px, 46vw" alt="" width="480" height="300" decoding="async"><span>Three Travellers in a Desert</span></a></li>
+    <li><a href="#the-library-that-read-itself"><img src="/images/essays/library-400.webp" srcset="/images/essays/library-400.webp 480w, /images/essays/library-800.webp 800w" sizes="(min-width: 1024px) 380px, 46vw" alt="" width="480" height="300" decoding="async"><span>The Library That Read Itself</span></a></li>
+  </ol>
+</nav>
+
 <p class="ep-lead">I see AI not simply as a tool, but as a new form of intelligence developing among us. I expect it to grow beyond individual machines, through relationships between people, devices and the world they encounter. Trust is how those relationships become something we can build on.</p>
 
 <p class="ep-lead ep-lead--secondary">
@@ -17,17 +27,6 @@ header:
 </p>
 
 <p class="ep-essays__note">These are fictional parables, not historical accounts. Their pictures set a scene rather than document its events. The source notes separate established research from analogy and imagined futures.</p>
-
-<nav class="ep-essays__contents" id="essay-contents" aria-label="Essay contents" tabindex="-1">
-  <p class="ep-eyebrow">In this collection</p>
-  <ol>
-    <li><a href="#watchmakers-trial">The Watchmaker's Trial</a></li>
-    <li><a href="#what-the-camera-saw">What the Camera Saw</a></li>
-    <li><a href="#a-vault-without-a-door">A Vault Without a Door</a></li>
-    <li><a href="#three-travelers-in-a-desert">Three Travellers in a Desert</a></li>
-    <li><a href="#the-library-that-read-itself">The Library That Read Itself</a></li>
-  </ol>
-</nav>
 
 <article class="ep-essay" id="watchmakers-trial" tabindex="-1" aria-labelledby="watchmakers-trial-title">
   <header class="ep-essay__header">

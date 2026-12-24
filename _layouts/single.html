@@ -113,7 +113,7 @@ layout: default
       <h2 class="page__related-title" id="next-reads">{% if kind == "life" %}More personal notes{% else %}More field notes{% endif %}</h2>
       <ul class="next-reads">
         {% for post in next limit: 2 %}
-        <li><a href="{{ post.url | relative_url }}"><span class="next-reads__title">{{ post.title | markdownify | strip_html | strip }}</span><span class="next-reads__desc">{{ post.description | strip_html | normalize_whitespace }}</span></a></li>
+        <li><a href="{{ post.url | relative_url }}">{% if post.picture %}<span class="next-reads__pic"><img src="{{ '/images/cards/' | append: post.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336" loading="lazy" decoding="async"></span>{% endif %}<span class="next-reads__title">{{ post.title | markdownify | strip_html | strip }}</span><span class="next-reads__desc">{{ post.description | strip_html | normalize_whitespace }}</span></a></li>
         {% endfor %}
       </ul>
     </aside>

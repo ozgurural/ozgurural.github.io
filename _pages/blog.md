@@ -19,7 +19,6 @@ header:
 
 <p class="ep-lead">Short notes, each from something I measured: what I expected, what the numbers said, and what I changed. Longer pieces are elsewhere: <a href="/lab/">films</a> on the research, <a href="/essays/">essays</a> in the form of parables, and a <a href="/life/">personal page</a>.</p>
 
-{% include base_path %}
 {% for post in site.categories.technical %}
-  {% include archive-single.html %}
+  {% include note-entry.html %}
 {% endfor %}

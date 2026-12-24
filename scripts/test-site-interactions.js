@@ -188,8 +188,7 @@ const ROOT = path.resolve(__dirname, '..');
       return links.length === 5 && essays.length === 5 && links.every((link, i) =>
         link.hash === '#' + essays[i].id && link.textContent.trim() === essays[i].querySelector('h2').textContent.trim());
     });
-    for (const selector of ['nav[aria-label="Essay contents"] a[href="#what-the-camera-saw"]',
-      '#the-library-that-read-itself .ep-essay__return a']) {
+    for (const selector of ['#the-library-that-read-itself .ep-essay__return a']) {   // the contents are pictures now
       await page.hover(selector);
       await page.waitForFunction(sel => {
         const after = getComputedStyle(document.querySelector(sel), '::after');

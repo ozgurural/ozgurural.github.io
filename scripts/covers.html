@@ -1,7 +1,9 @@
 <!doctype html><meta charset="utf-8">
 <!-- The site's own drawings, for work that has no film to take a frame from: the
      cards of the three older lab films and of the assistant, and a figure for
-     each publication without a film. Drawn on a canvas in the films' light.
+     each publication, project and field note without a film. Drawn on a canvas in
+     the films' light. A project's figure shows the idea of the work, never an
+     employer's real design.
      Open with ?c=<name> to look at one; `npm run build:og -- covers` writes them
      to images/cards/ and images/lab-og/ (the list is in build-og.js). -->
 <style>
@@ -130,6 +132,87 @@ scenes['fig-proxy']=()=>{base();glow(600,315,360,'30,100,190',.30);
   L.forEach((p,i)=>{line([p[0]+52,p[1]],[c[0]-44,c[1]],2.2,WH,.55,5);cube(p[0],p[1],34,'165,212,255',.3,.55,1);pulse(p[0]+150+i*52,p[1]+(c[1]-p[1])*((98+i*52)/(c[0]-44-p[0]-52)),4)});
   Q.forEach((p,i)=>{line([c[0]+44,c[1]],[p[0]-52,p[1]],2.2,'110,231,183',.6,5);cube(p[0],p[1],34,'110,231,183',.3,.55,1)});
   octa(c[0],c[1],62,'56,189,248',.16,.5)};
+
+// ---- figures for /projects/: the idea of each piece of work, never its real design ----
+const GR='110,231,183',RO='251,113,133',CY='56,189,248';
+const doc=(x,y,w,h,{rgb=WH,a=.9,n=5,hl=[],hc=AM,k=1}={})=>{const f=w*.24;g.save();g.globalAlpha=k;
+  g.beginPath();g.moveTo(x,y);g.lineTo(x+w-f,y);g.lineTo(x+w,y+f);g.lineTo(x+w,y+h);g.lineTo(x,y+h);g.closePath();g.fillStyle='#0d1a30';g.fill();g.strokeStyle=`rgba(${rgb},${a})`;g.lineWidth=2.6;g.lineJoin='round';g.stroke();
+  g.beginPath();g.moveTo(x+w-f,y);g.lineTo(x+w-f,y+f);g.lineTo(x+w,y+f);g.stroke();
+  for(let i=0;i<n;i++){const on=hl.includes(i),Y=y+f+16+i*(h-f-30)/(n-1);line([x+w*.16,Y],[x+w*(i===n-1?.56:.84),Y],on?6:4.5,on?hc:'140,165,200',on?1:.55,on?7:0)}g.restore()};
+const mark=(x,y,r,ok)=>{const c=ok?GR:RO;glow(x,y,r*3,c,.5);dot(x,y,r,'6,16,30',1);ring(x,y,r,c,1,3.4);if(ok){line([x-r*.42,y+r*.04],[x-r*.1,y+r*.38],4.6,c,1);line([x-r*.1,y+r*.38],[x+r*.46,y-r*.34],4.6,c,1)}else{line([x-r*.34,y-r*.34],[x+r*.34,y+r*.34],4.6,c,1);line([x+r*.34,y-r*.34],[x-r*.34,y+r*.34],4.6,c,1)}};
+const dash=(pts,rgb,al,w=2.6,d=[13,12])=>{g.save();g.setLineDash(d);g.lineCap='round';g.strokeStyle=`rgba(${rgb},${al})`;g.lineWidth=w;g.beginPath();g.moveTo(...pts[0]);pts.length===4?g.bezierCurveTo(...pts[1],...pts[2],...pts[3]):pts.slice(1).forEach(q=>g.lineTo(...q));g.stroke();g.restore()};
+const curve=(p0,p1,p2,p3,w,rgb,al,gl=0)=>{g.save();if(gl){g.shadowColor=`rgba(${rgb},.95)`;g.shadowBlur=gl*2}g.lineCap='round';g.strokeStyle=`rgba(${rgb},${al})`;g.lineWidth=w;g.beginPath();g.moveTo(...p0);g.bezierCurveTo(...p1,...p2,...p3);g.stroke();g.restore()};
+const box=(x,y,w,h,r,{fill='#0d1a30',rgb=WH,a=.9,lw=2.8}={})=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(a){g.strokeStyle=`rgba(${rgb},${a})`;g.lineWidth=lw;g.stroke()}};
+const shield=(x,y,s,rgb)=>{glow(x,y,s*2.4,rgb,.42);g.save();g.shadowColor=`rgba(${rgb},.9)`;g.shadowBlur=22;g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s*.82,y-s*.66);g.lineTo(x+s*.82,y+s*.08);g.bezierCurveTo(x+s*.82,y+s*.66,x+s*.4,y+s*.98,x,y+s*1.18);g.bezierCurveTo(x-s*.4,y+s*.98,x-s*.82,y+s*.66,x-s*.82,y+s*.08);g.lineTo(x-s*.82,y-s*.66);g.closePath();g.fillStyle='#0a1a30';g.fill();g.strokeStyle=`rgba(${rgb},1)`;g.lineWidth=3.6;g.lineJoin='round';g.stroke();g.restore()};
+// oversight: an agent proposes one change to a file; a gate lets it through or turns it back, and every decision joins the chain
+scenes['fig-oversight']=()=>{base();g.translate(34,0);glow(610,235,330,'30,100,190',.26);
+  orb(165,232,86);line([262,232],[338,232],2.4,WH,.6,5);doc(352,150,122,164,{hl:[2],n:5});line([488,232],[556,232],2.4,WH,.6,5);
+  shield(626,222,64,CY);
+  curve([694,214],[760,204],[790,140],[856,136],2.8,GR,.85,6);curve([694,240],[760,252],[790,322],[856,326],2.8,RO,.8,6);
+  doc(872,58,112,150,{rgb:GR,hl:[2],hc:GR});mark(1000,200,24,true);doc(872,250,112,150,{rgb:'150,165,190',a:.55,k:.75});mark(1000,392,24,false);
+  for(let i=0;i<9;i++){const x=110+i*122;if(i)line([x-89,540],[x-33,540],2.6,BL,.75,5);cube(x,540,27,i===8?GR:'165,212,255',.3,.55,1)}
+  dash([[626,300],[626,470]],BL,.6);pulse(626,470,4)};
+// Cloud Environment: devices on two buses, watched; the one that misbehaves is found by its trace
+scenes['fig-ace']=()=>{base();glow(480,250,380,'30,100,190',.24);const Y=[205,330];Y.forEach(y=>line([70,y],[1130,y],5,BL,.8,8));
+  const X=[130,270,410,550,690,830,970,1090];X.forEach((x,i)=>{const up=i%2===0,y=up?Y[0]:Y[1],n=up?y-88:y+88,bad=i===3;line([x,y],[x,up?n+30:n-30],2.6,bad?AM:WH,.75,4);box(x-42,n-30,84,60,12,{rgb:bad?AM:WH,a:.95});dot(x-18,n,6,bad?AM:GR,1,7);line([x-2,n-8],[x+24,n-8],3.4,'140,165,200',.8);line([x-2,n+8],[x+16,n+8],3.4,'140,165,200',.8);if(bad)glow(x,n,120,AM,.42)});
+  [[200,205],[610,205],[900,205],[340,330],[760,330],[1040,330]].forEach(p=>pulse(p[0],p[1],5));
+  box(150,500,900,92,14,{fill:'rgba(8,18,36,.9)',a:.35});dash([[550,448],[550,500]],AM,.8);g.save();g.beginPath();for(let i=0;i<=860;i+=4){const spike=Math.exp(-Math.pow((i-380)/16,2))*-34+Math.exp(-Math.pow((i-412)/13,2))*24;const y=546+Math.sin(i/17)*5+Math.sin(i/6.3)*2.4+spike;i?g.lineTo(170+i,y):g.moveTo(170,y)}g.shadowColor='rgba(56,189,248,.9)';g.shadowBlur=14;g.strokeStyle='rgba(165,216,255,.95)';g.lineWidth=3;g.stroke();g.restore();ring(558,540,40,AM,1,3.4)};
+// real-time software: a queue with a limit in front, and every frame of the loop finished before its deadline
+scenes['fig-frames']=()=>{base();glow(600,180,360,'30,100,190',.24);
+  for(let r=0;r<3;r++)for(let i=0;i<9;i++){const x=70+i*30+(r%2)*12;dot(x,122+r*52,4.6,WH,.25+.08*i,i>6?5:0)}
+  [122,174,226].forEach(y=>curve([345,y],[390,y],[392,174],[438,174],2.2,BL,.6,4));
+  for(let i=0;i<8;i++){const x=450+i*66;box(x,134,54,80,10,{fill:i<5?'rgba(56,189,248,.34)':'#0b172b',rgb:i<5?CY:BL,a:i<5?1:.45});if(i<5)for(let k=0;k<3;k++)line([x+13,155+k*19],[x+41,155+k*19],4,WH,.85)}
+  line([984,112],[984,236],4,AM,1,8);line([984,174],[1130,174],2.4,WH,.6,4);[1030,1080,1130].forEach(x=>pulse(x,174,4));
+  const B=560,n=34,W=1060/n;for(let i=0;i<n;i++){const h=118+rnd()*62;g.fillStyle=`rgba(${BL},${.5+rnd()*.28})`;g.beginPath();g.roundRect(70+i*W,B-h,W-9,h,4);g.fill()}
+  dash([[70,B-206],[1130,B-206]],AM,.95,3);line([70,B+8],[1130,B+8],1.8,BL,.45)};
+// debriefing: four recordings of one session on one clock, then one sealed package
+scenes['fig-debrief']=()=>{base();const x0=70,x1=900,Y=[80,200,320,440];Y.forEach(y=>box(x0,y,x1-x0,96,12,{fill:'rgba(10,22,42,.92)',a:.22}));
+  for(let i=0;i<7;i++){const x=x0+14+i*116,y=Y[0]+12;box(x,y,104,72,7,{fill:'#13294a',a:.35});const t=(i-3)*.07;g.save();g.beginPath();g.roundRect(x,y,104,72,7);g.clip();g.translate(x+52,y+38);g.rotate(t);g.fillStyle='rgba(94,160,230,.55)';g.fillRect(-90,-90,180,90);g.fillStyle='rgba(56,78,60,.75)';g.fillRect(-90,0,180,90);g.restore();line([x+34,y+36],[x+70,y+36],2.6,AM,.95)}
+  for(let i=0;i<7;i++){const x=x0+14+i*116,y=Y[1]+12;box(x,y,104,72,7,{fill:'#101f38',a:.35});[[34,0],[70,1]].forEach(([d,k])=>{dot(x+d,y+30,9,'170,195,225',.8);g.fillStyle='rgba(170,195,225,.55)';g.beginPath();g.ellipse(x+d,y+62,17,18,0,Math.PI,0);g.fill()})}
+  line([x0+20,Y[2]+48],[x1-20,Y[2]+48],2.4,BL,.55);[60,170,250,420,560,640,770].forEach((d,i)=>{const hot=i===3;g.save();g.translate(x0+d,Y[2]+48);g.rotate(Math.PI/4);g.shadowColor=hot?`rgba(${AM},1)`:`rgba(${CY},.8)`;g.shadowBlur=18;g.fillStyle=hot?`rgb(${AM})`:'rgb(125,211,252)';g.fillRect(-12,-12,24,24);g.restore()});
+  for(let i=0;i<94;i++){const h=(8+rnd()*26)*(.45+.9*Math.abs(Math.sin(i/7.5)));line([x0+22+i*8.5,Y[3]+48-h],[x0+22+i*8.5,Y[3]+48+h],3.6,'125,211,252',.72)}
+  g.save();g.shadowColor='rgba(56,189,248,1)';g.shadowBlur=26;g.strokeStyle='#e8f6ff';g.lineWidth=4;g.beginPath();g.moveTo(490,54);g.lineTo(490,562);g.stroke();g.restore();dot(490,54,10,WH,1,10);
+  curve([912,308],[945,308],[945,308],[968,308],3,WH,.7,5);cube(1050,308,68,'165,212,255',.3,.55,1);box(1024,300,52,42,8,{fill:'#0d1a30',rgb:GR,a:1,lw:3.4});g.strokeStyle=`rgba(${GR},1)`;g.lineWidth=5;g.beginPath();g.arc(1050,299,16,Math.PI,0);g.stroke()};
+// NavDB Sync: each new cycle of the navigation data meets the operator's own changes, and carries them on
+scenes['fig-navdb']=()=>{base();const P=[[90,120],[260,70],[420,150],[610,80],[790,150],[960,75],[1120,150],[180,560],[380,500],[570,575],[760,510],[930,570],[1090,505]];
+  [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[7,8],[8,9],[9,10],[10,11],[11,12],[2,8],[4,10]].forEach(([a,b])=>line(P[a],P[b],1.4,BL,.2));P.forEach(([x,y])=>{g.strokeStyle='rgba(140,185,235,.42)';g.lineWidth=2;g.beginPath();g.moveTo(x,y-11);g.lineTo(x+10,y+7);g.lineTo(x-10,y+7);g.closePath();g.stroke()});
+  const X=[150,400,650,900];line([70,225],[1000,225],4,BL,.85,7);line([70,430],[1000,430],4,AM,.85,7);line([260,328],[1130,328],5,WH,.8,7);
+  X.forEach((x,i)=>{glow(x,225,74,CY,.4);dot(x,225,22,'8,18,36',1);ring(x,225,22,CY,1,4);dot(x,225,8,CY,1,6);dot(x,430,17,'8,18,36',1);ring(x,430,17,AM,1,3.6);if(i%2)dot(x,430,6,AM,1,6);
+    curve([x+20,232],[x+80,250],[x+74,318],[x+128,326],3,CY,.8,5);curve([x+16,424],[x+76,410],[x+74,340],[x+128,331],3,AM,.8,5);
+    const m=x+150;glow(m,328,80,'120,190,250',.4);dot(m,328,25,'8,18,36',1);ring(m,328,25,WH,1,4.4);dot(m,328,11,AM,1,9)})};
+// mission control: the aircraft on its route, the ground station that holds the same picture, and the link between them
+scenes['fig-uav']=()=>{base();contours(820,220,8,62,38);const W=[[470,470],[600,300],[790,205],[985,300],[1095,470]];
+  for(let i=1;i<W.length;i++)i<3?line(W[i-1],W[i],3.6,CY,.95,8):dash([W[i-1],W[i]],CY,.7,3);W.forEach((p,i)=>{dot(p[0],p[1],15,'8,18,36',1);ring(p[0],p[1],15,i<2?CY:WH,.95,3.4);if(i<2)dot(p[0],p[1],6,CY,1,6)});
+  const c=[790,190];glow(c[0],c[1],190,'40,130,235',.5);const Rr=[[-104,-34],[104,-34],[-78,34],[78,34]];Rr.forEach(([x,y])=>line(c,[c[0]+x,c[1]+y],6,WH,.95,6));Rr.forEach(([x,y],i)=>{const X=c[0]+x,Y=c[1]+y-11;g.save();g.shadowColor='rgba(56,189,248,.9)';g.shadowBlur=18;g.strokeStyle='rgba(165,222,255,1)';g.lineWidth=3;g.fillStyle='rgba(56,189,248,.16)';g.beginPath();g.ellipse(X,Y,i>1?54:48,i>1?12:10,0,0,7);g.fill();g.stroke();g.restore();dot(X,Y,4,WH)});box(c[0]-32,c[1]-16,64,34,12,{fill:'#0d1c34',a:1,lw:3});dot(c[0],c[1]+2,6,CY,1,8);
+  box(70,330,300,206,16,{fill:'#0b1730',a:.95,lw:3.4});g.save();g.beginPath();g.roundRect(86,346,268,160,8);g.fillStyle='#081226';g.fill();g.restore();const M=([x,y])=>[108+(x-470)/640*224,372+(y-190)/290*112];for(let i=1;i<W.length;i++)line(M(W[i-1]),M(W[i]),2.6,CY,i<3?1:.5,i<3?4:0);W.forEach(p=>dot(...M(p),5,WH,.95));dot(...M([790,205]),8,AM,1,8);
+  [0,1,2,3,4].forEach(i=>{const x=112+i*30;dot(x,521,5,GR,1,5)});
+  [70,104,138].forEach((r,i)=>{g.strokeStyle=`rgba(${WH},${.75-.2*i})`;g.lineWidth=3;g.beginPath();g.arc(368,318,r,-1.25,-.35);g.stroke()});line([368,330],[368,300],4,WH,.9)};
+// data-leakage prevention: documents may leave, the marked one may not
+scenes['fig-dlp']=()=>{base();glow(640,315,330,'30,100,190',.28);
+  g.save();g.shadowColor='rgba(56,189,248,1)';g.shadowBlur=26;g.strokeStyle='rgba(125,211,252,.95)';g.lineWidth=5;g.beginPath();g.moveTo(640,40);g.lineTo(640,222);g.moveTo(640,424);g.lineTo(640,590);g.stroke();g.restore();shield(640,312,82,CY);
+  [[96,62],[96,410]].forEach(([x,y])=>doc(x,y,118,158));doc(300,238,126,168,{rgb:RO,hl:[1,2],hc:RO});dash([[150,316],[290,316]],RO,.6);mark(508,322,34,false);line([436,322],[466,322],3,RO,.8,5);
+  [[62,140],[410,488]].forEach(([y,m],i)=>{line([228,m],[628,m],2.8,WH,.6,5);line([652,m],[930,m],2.8,GR,.75,5);pulse(400+i*90,m,5);pulse(780+i*60,m,5,GR);doc(948,y,118,158,{rgb:GR});mark(1078,y+150,22,true)})};
+// secure web gateway: every page passes one check on its way from the web to the browser
+scenes['fig-gateway']=()=>{base();glow(560,315,320,'30,100,190',.26);
+  box(64,150,330,330,18,{fill:'#0b1730',a:.95,lw:3.4});line([64,206],[394,206],2.6,WH,.5);[96,122,148].forEach((x,i)=>dot(x,178,7,[RO,AM,GR][i],1));box(178,166,190,24,12,{fill:'#13243f',a:0});[[250,300],[282,260],[314,284],[380,300],[412,190]].forEach(([y,w])=>line([96,y-6],[96+w*.86,y-6],8,'140,170,210',.55));
+  const c=[985,315],r=170;glow(c[0],c[1],300,'40,130,235',.36);g.save();g.shadowColor='rgba(56,189,248,.8)';g.shadowBlur=18;g.strokeStyle='rgba(165,216,255,.95)';g.lineWidth=3;g.beginPath();g.arc(c[0],c[1],r,0,7);g.stroke();g.restore();g.strokeStyle='rgba(125,190,250,.55)';g.lineWidth=2;[.36,.74].forEach(k=>{g.beginPath();g.ellipse(c[0],c[1],r*k,r,0,0,7);g.stroke()});line([c[0]-r,c[1]],[c[0]+r,c[1]],2,BL,.55);line([c[0],c[1]-r],[c[0],c[1]+r],2,BL,.55);[-.5,.5].forEach(k=>{const w=r*Math.sqrt(1-k*k);line([c[0]-w,c[1]+k*r],[c[0]+w,c[1]+k*r],2,BL,.45)});
+  shield(600,304,84,CY);[[232,238],[315,315],[398,392]].forEach(([y0,y1],i)=>{const bad=i===2;line([c[0]-r*(i===1?1:.86),y0],[686,y0],2.8,bad?RO:WH,.7,5);if(!bad){line([514,y0],[406,y0],2.8,GR,.85,5);pulse(460-i*24,y0,5,GR);pulse(760+i*20,y0,5)}else{mark(738,y0,26,false)}});line([562,302],[590,334],9,GR,1,8);line([590,334],[644,268],9,GR,1,8)};
+
+// ---- pictures for the list of field notes: what each one measured ----
+// two weights carried the signature
+scenes['note-weights']=()=>{base();glow(600,315,380,'30,100,190',.28);net(600,315,[5,7,7,4],250,78,{r:15,edge:(c,i,j)=>(c===1&&i===2&&j===4)||(c===1&&i===5&&j===1)?AM:null})};
+// twenty ratings, and the four that came with a reason
+scenes['note-ratings']=()=>{base();const on=new Set([3,7,12,18]);for(let i=0;i<20;i++){const x=158+(i%7)*130,y=96+Math.floor(i/7)*156,k=on.has(i);if(k)glow(x+46,y+58,110,CY,.42);box(x,y,92,116,16,{fill:k?'#10304a':'#0b172b',rgb:k?'125,211,252':BL,a:k?1:.32,lw:k?3.6:2.2});if(k)[30,54,78].forEach((d,j)=>line([x+20,y+d],[x+(j===2?52:72),y+d],7,'214,240,255',.95));else dot(x+46,y+58,9,'90,120,165',.9)}};
+// 700 characters of 1,500: the part of the passage the model had read
+scenes['note-passage']=()=>{base();const L=[.98,.94,1,.9,.96,.62,.99,.92,.97,.93,1,.88,.95,.48],T=L.reduce((a,b)=>a+b),R0=T*700/1500;let u=0;box(170,50,860,530,22,{fill:'rgba(10,22,42,.85)',a:.3});L.forEach((w,i)=>{const y=96+i*34,full=w*770,k=Math.max(0,Math.min(w,R0-u))*770;line([215,y],[215+full,y],13,'70,96,136',.62);if(k>4)line([215,y],[215+k,y],13,'125,211,252',1,9);u+=w})};
+// a caliper on the trace, set once against the paper's own grid
+scenes['note-ekg']=()=>{base();for(let i=0;i<=48;i++)line([24*i+24,40],[24*i+24,590],i%5?.8:1.8,'251,113,133',i%5?.12:.26);for(let i=0;i<=23;i++)line([24,40+i*24],[1176,40+i*24],i%5?.8:1.8,'251,113,133',i%5?.12:.26);
+  g.save();g.beginPath();let x=40,y=330;g.moveTo(x,y);for(let b=0;b<4;b++){const X=x+b*285;g.lineTo(X+52,y);g.quadraticCurveTo(X+74,y-44,X+96,y);g.lineTo(X+122,y);g.lineTo(X+134,y+22);g.lineTo(X+152,y-205);g.lineTo(X+172,y+66);g.lineTo(X+186,y);g.lineTo(X+206,y);g.quadraticCurveTo(X+236,y-72,X+266,y);g.lineTo(X+285,y)}g.shadowColor='rgba(56,189,248,.95)';g.shadowBlur=22;g.strokeStyle='#bfe8ff';g.lineWidth=5.5;g.lineJoin='round';g.stroke();g.restore();
+  line([477,488],[762,488],5,AM,1,8);[477,762].forEach(v=>{line([v,462],[v,514],5,AM,1,8);dash([[v,150],[v,455]],AM,.55,2.4)})};
+// a boat on the wind
+scenes['note-sailing']=()=>{base();glow(640,300,400,'30,110,190',.32);for(let i=0;i<9;i++){g.strokeStyle=`rgba(125,190,250,${.12+.05*i})`;g.lineWidth=2.2;g.beginPath();for(let x=0;x<=1200;x+=12){const y=452+i*22+Math.sin(x/(70+i*9)+i)*(5+i*.7);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  g.save();g.translate(620,452);g.rotate(-.1);g.shadowColor='rgba(56,189,248,.8)';g.shadowBlur=24;g.lineJoin='round';g.strokeStyle='rgba(225,242,255,1)';g.lineWidth=4;g.fillStyle='rgba(56,189,248,.18)';g.beginPath();g.moveTo(8,-14);g.lineTo(8,-372);g.quadraticCurveTo(-120,-170,-168,-30);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(251,191,36,.16)';g.strokeStyle='rgba(251,191,36,.95)';g.beginPath();g.moveTo(22,-330);g.quadraticCurveTo(140,-190,176,-24);g.lineTo(26,-30);g.closePath();g.fill();g.stroke();g.fillStyle='#0d1c34';g.strokeStyle='rgba(225,242,255,1)';g.beginPath();g.moveTo(-190,-10);g.lineTo(214,-10);g.quadraticCurveTo(150,46,60,46);g.lineTo(-130,46);g.quadraticCurveTo(-176,34,-190,-10);g.closePath();g.fill();g.stroke();g.restore();
+  [[90,120,250],[60,190,300],[120,262,220]].forEach(([x,y,w])=>{g.save();g.strokeStyle='rgba(190,225,255,.5)';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+w*.3,y-16,x+w*.6,y+16,x+w,y);g.stroke();g.restore()})};
 
 if(scenes[key])scenes[key]();
 document.fonts.ready.then(()=>{window.READY=1});

@@ -22,6 +22,7 @@ header:
     <p class="desc">Design reviews for systems that have to answer on time and keep working when a part fails. I have built UAV mission control, security products and Level D flight simulator software, and led a team of 14 engineers.</p>
   </li>
   <li>
+    <a class="media" href="/talks/who-trained-this-model/" tabindex="-1" aria-hidden="true"><img src="/images/talks/2026-11-who-trained-this-model.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="media__badge">Slides</span></a>
     <div class="meta">Speaking</div>
     <h3 class="title">Talks &amp; guest lectures</h3>
     <p class="desc">Conference talks and guest lectures on who trained a model, model watermarking, and AI inside real-time systems. Past talks, with their slides, are on <a href="/talks/">Talks</a>.</p>

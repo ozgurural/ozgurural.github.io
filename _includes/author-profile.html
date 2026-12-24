@@ -10,10 +10,10 @@
   <div class="author__avatar">
     {%- comment -%}
       Shown at 64px on a phone and 175px beside the page, so there are two cuts
-      of it. Only the home page has it on a phone's first screen; elsewhere it
-      follows the page, and the lab pages do not show it at all.
+      of it, 6 and 15 KB. Never lazy: beside the page it is on the first screen,
+      and it opened as an empty ring.
     {%- endcomment -%}
-    <img src="{{ base_path }}/images/avatar-350.webp" srcset="{{ base_path }}/images/avatar-192.webp 192w, {{ base_path }}/images/avatar-350.webp 350w" sizes="(min-width: 640px) 175px, 64px" class="author__avatar" alt="{{ author.name }}" width="350" height="350" {% if page.url == "/" %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+    <img src="{{ base_path }}/images/avatar-350.webp" srcset="{{ base_path }}/images/avatar-192.webp 192w, {{ base_path }}/images/avatar-350.webp 350w" sizes="(min-width: 640px) 175px, 64px" class="author__avatar" alt="{{ author.name }}" width="350" height="350" {% if page.url == "/" %}fetchpriority="high"{% endif %} decoding="async">
   </div>
 
   <div class="author__content">

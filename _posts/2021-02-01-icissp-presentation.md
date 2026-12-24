@@ -11,6 +11,7 @@ tags:
 permalink: /posts/2021/02/icissp-presentation/
 header:
   og_image: "og/icissp.jpg"
+picture: pub-2019-thesis
 ---
 
 I gave [this talk](https://www.youtube.com/watch?v=MTFimNPxAKw&t=25s) at the International Conference on Information Systems Security and Privacy, on the paper I wrote with Prof. Cengiz Acartürk. The full record of the work is on its [publication page](/publication/AutomaticDetectionCyberSecurity); this post is about presenting it.

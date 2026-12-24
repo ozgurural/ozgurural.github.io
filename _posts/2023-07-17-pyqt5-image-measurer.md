@@ -12,6 +12,7 @@ tags:
   - computer-vision
 header:
   og_image: "og/ekg-measurement.jpg"
+picture: note-ekg
 ---
 
 An EKG report often reaches a doctor as an image: a scan or a photo of the paper. The paper has a grid, so the eye can estimate an interval, but the image has no scale, and a ruler on a screen measures the wrong thing.

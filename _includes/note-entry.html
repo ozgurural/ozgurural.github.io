@@ -1,0 +1,17 @@
+{%- comment -%}
+  One entry of /blog/, laid out as a publication is: a drawing of what the note
+  measured (picture: in the front matter, drawn in scripts/covers.html), then
+  its title, date, reading time and one line.
+{%- endcomment -%}
+<article class="pub">
+  {% if post.picture %}<a class="pub__media pub__media--still" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/cards/' | append: post.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336"{% unless forloop.first %} loading="lazy"{% endunless %} decoding="async"></a>{% endif %}
+  <div class="pub__body">
+    <h2 class="pub__title"><a href="{{ post.url | relative_url }}" rel="permalink">{{ post.title | markdownify | strip_html | strip }}</a></h2>
+    <p class="page__meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+      {% if post.read_time %} &middot; {% include read-time.html %}{% endif %}
+      {% if site.data.post_audio[post.slug] %} &middot; <span class="archive__listen">Listen {{ site.data.post_audio[post.slug].length }}</span>{% endif %}
+    </p>
+    <p class="pub__desc">{{ post.description | strip_html | normalize_whitespace }}</p>
+  </div>
+</article>
