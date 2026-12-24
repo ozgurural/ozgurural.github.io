@@ -1,0 +1,136 @@
+<!doctype html><meta charset="utf-8">
+<!-- The site's own drawings, for work that has no film to take a frame from: the
+     cards of the three older lab films and of the assistant, and a figure for
+     each publication without a film. Drawn on a canvas in the films' light.
+     Open with ?c=<name> to look at one; `npm run build:og -- covers` writes them
+     to images/cards/ and images/lab-og/ (the list is in build-og.js). -->
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:500 700;src:url("../assets/webfonts/gf/space-grotesk-500-600-700-latin.woff2")}
+@font-face{font-family:"Inter";font-weight:400 700;src:url("../assets/webfonts/gf/inter-400-500-600-700-latin.woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400 500;src:url("../assets/webfonts/gf/jetbrains-mono-400-500-latin.woff2")}
+*{box-sizing:border-box}html,body{margin:0;background:#000}
+#c{position:relative;width:1200px;height:630px;overflow:hidden;background:#010205;color:#f8fafc;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:1200px;height:630px}
+.eb{position:absolute;left:75px;top:32px;font:500 14.5px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:#7dd3fc}
+h1{position:absolute;left:75px;top:97px;margin:0;font:600 50px/1.08 "Space Grotesk";letter-spacing:-.02em;color:#fff}
+h1 b{font-weight:600;color:#7dd3fc}h1 i{font-style:normal;color:#fb7185}
+.sub{position:absolute;left:75px;font:400 22px/1.45 Inter;color:#a8b6cc;max-width:440px}
+.lab{position:absolute;transform:translate(-50%,-50%);font:500 14.5px "JetBrains Mono";color:#cfe3f7;background:rgba(3,8,18,.72);border:1px solid rgba(125,165,215,.28);border-radius:5px;padding:4px 9px;white-space:nowrap}
+</style>
+<div id="c"><canvas width="2400" height="1260"></canvas></div>
+<script>
+const key=new URLSearchParams(location.search).get('c');const root=document.getElementById('c');
+const cv=document.querySelector('canvas'),g=cv.getContext('2d');g.scale(2,2);
+const add=(h)=>root.insertAdjacentHTML('beforeend',h);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function glow(x,y,r,rgb,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${rgb},${a})`);q.addColorStop(.45,`rgba(${rgb},${a*.32})`);q.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function stars(n,x0,x1){for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),y=rnd()*630,s=.4+rnd()*1.1;g.fillStyle=`rgba(200,225,255,${.18+rnd()*.5})`;g.beginPath();g.arc(x,y,s,0,7);g.fill();}}
+function line(a,b,w,rgb,al,gl=0){g.save();g.lineCap='round';if(gl){g.shadowColor=`rgba(${rgb},.95)`;g.shadowBlur=gl*2}g.strokeStyle=`rgba(${rgb},${al})`;g.lineWidth=w;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.restore()}
+const rot=(p,ax,ay)=>{let[x,y,z]=p;let c=Math.cos(ay),s=Math.sin(ay);[x,z]=[c*x+s*z,-s*x+c*z];c=Math.cos(ax);s=Math.sin(ax);[y,z]=[c*y-s*z,s*y+c*z];return[x,y,z]};
+// icosphere, one subdivision: the model in every film of the series
+function ico(){const t=(1+Math.sqrt(5))/2;let v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(p=>{const l=Math.hypot(...p);return p.map(q=>q/l)});
+ let f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+ const m={},mid=(a,b)=>{const k=a<b?a+'-'+b:b+'-'+a;if(m[k]!=null)return m[k];const p=v[a].map((q,i)=>(q+v[b][i])/2),l=Math.hypot(...p);v.push(p.map(q=>q/l));return m[k]=v.length-1};
+ const ff=[];for(const[a,b,c]of f){const x=mid(a,b),y=mid(b,c),z=mid(c,a);ff.push([a,x,z],[b,y,x],[c,z,y],[x,y,z])}
+ const e=new Set();for(const[a,b,c]of ff)for(const[p,q]of[[a,b],[b,c],[c,a]])e.add(p<q?p+','+q:q+','+p);return{v,e:[...e].map(s=>s.split(',').map(Number))}}
+const S=ico();
+function orb(x,y,r,rgb='150,205,255',ax=.35,ay=.6,k=1){g.save();g.globalCompositeOperation='lighter';glow(x,y,r*2.5,'40,130,235',.5*k);glow(x,y,r*1.35,rgb,.32*k);
+ const P=S.v.map(p=>rot(p,ax,ay));for(const[a,b]of S.e){const A=P[a],B=P[b],z=(A[2]+B[2])/2,al=(.28+.62*(z+1)/2)*k;const f=q=>[x+q[0]*r,y-q[1]*r];line(f(A),f(B),Math.max(.7,r/70),'205,232,255',al,z>0?r/16:0)}
+ const q=g.createRadialGradient(x,y,r*.1,x,y,r*.52);q.addColorStop(0,`rgba(${rgb},${.42*k})`);q.addColorStop(.8,`rgba(225,242,255,${.75*k})`);q.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=q;g.beginPath();g.arc(x,y,r*.55,0,7);g.fill();g.restore()}
+function solid(x,y,r,V,E,rgb,ax,ay,k=1,w=1.5){const P=V.map(p=>{const q=rot(p,ax,ay),d=5.5/(5.5-q[2]);return[x+q[0]*r*d,y-q[1]*r*d,q[2]]});g.save();g.globalCompositeOperation='lighter';for(const[a,b]of E){const z=(P[a][2]+P[b][2])/2;line(P[a],P[b],w,rgb,(.38+.5*(z+1)/2)*k,9)}g.restore();return P}
+const CV=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],CE=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+const OV=[[1,0,0],[-1,0,0],[0,1.25,0],[0,-1.25,0],[0,0,1],[0,0,-1]],OE=[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5]];
+const cube=(x,y,r,rgb='165,212,255',ax=.32,ay=.62,k=1)=>solid(x,y,r,CV,CE,rgb,ax,ay,k);
+const octa=(x,y,r,rgb,ax=.18,ay=.55,k=1)=>{glow(x,y,r*3,rgb,.42*k);return solid(x,y,r,OV,OE,rgb,ax,ay,k,2)};
+const pulse=(x,y,r,rgb='225,240,255')=>{g.save();g.globalCompositeOperation='lighter';glow(x,y,r*5,rgb,.5);g.fillStyle=`rgb(${rgb})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()};
+const title=(eb,h,sub,top)=>add(`<div class="eb">${eb}</div><h1>${h}</h1>${sub?`<div class="sub" style="top:${top}px">${sub}</div>`:''}`);
+const lab=(x,y,t)=>add(`<div class="lab" style="left:${x}px;top:${y}px">${t}</div>`);
+const scenes={
+ oracles(){stars(120,560,1200);const y=440;
+  // the chain: three blocks; the contract is the middle one and holds the decision
+  line([600,y],[1160,y],1.4,'120,175,235',.5,4);
+  cube(690,y,44,'140,190,245',.3,.5,.75);cube(880,y,62,'190,222,255',.3,.5,1);cube(1070,y,44,'140,190,245',.3,.5,.75);
+  octa(880,y,26,'251,191,36',.15,.5);
+  orb(880,165,92);line([880,262],[880,372],1.3,'170,215,255',.65,6);pulse(880,322,5);
+  lab(1000,322,'“the crop is damaged”');lab(880,566,'the contract');
+  title('Dr. Ozgur Ural · Open research note','Can a contract<br>trust an <b>AI answer</b>?','A proof shows it was computed correctly, not that it is right.',222)},
+ market(){stars(120,560,1200);const cx=880,cy=315,R=205;const A=[[-.92,-.62],[.92,-.62],[-.98,.6],[.98,.6]];
+  glow(cx,cy,260,'16,120,90',.28);
+  A.forEach(([a,b],i)=>{const x=cx+a*R,y=cy+b*R,bad=i===3,rgb=bad?'251,113,133':'150,205,255';line([x,y],[cx,cy],1.3,rgb,.6,6);const t=[.42,.55,.36,.6][i];pulse(x+(cx-x)*t,y+(cy-y)*t,4,bad?'255,150,165':'225,240,255');orb(x,y,50,rgb,.3+i,.5+i*.7,.9)});
+  octa(cx,cy,54,'74,222,128');lab(cx,cy+100,'the reward');lab(cx+.98*R-6,cy+.6*R+76,'reward hunting');
+  title('Dr. Ozgur Ural · Open research note','Can a market<br>coordinate <b>AI agents</b>?','When agents propose the work they are paid for, which work is useful?',222)},
+ blockrace(){stars(110,560,1200);const row=(y0,n,rgb,k,s)=>{let prev=null;for(let i=0;i<n;i++){const x=640+i*76,y=y0(i);if(prev)line(prev,[x,y],1.3,rgb,.55*k,5);prev=[x,y]}for(let i=0;i<n;i++)cube(640+i*76,y0(i),s,rgb,.32,.55,k)};
+  row(i=>300-Math.min(i,1)*70,7,'150,205,255',1,23);row(i=>i?390:300,5,'251,113,133',.95,23);
+  pulse(640+6*76,230,4);pulse(640+4*76,390,4,'255,150,165');glow(640+6*76,230,90,'40,130,235',.4);
+  lab(880,165,'honest chain');lab(800,456,'an attacker, catching up');
+  title('Dr. Ozgur Ural · After Nakamoto, §11','Six confirmations:<br>a <b>probability</b>,<br>not a promise.','',0)},
+};
+
+// ---- the assistant: an answer whose citation opens the passage it rests on ----
+scenes.assistant=()=>{
+  root.style.background='#04070f';g.save();g.translate(0,-22);root.insertAdjacentHTML('beforeend','<style>.chipup{margin-top:-22px}</style>');glow(1010,315,520,'24,90,160',.30);glow(250,120,420,'20,70,130',.18);
+  const rr=(x,y,w,h,r,fill,st,lw=1.5)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw;g.stroke()}};
+  const bar=(x,y,w,c,h=10)=>rr(x,y,w,h,h/2,c);
+  // question
+  rr(90,92,430,78,20,'#0f2036','rgba(125,211,252,.35)');bar(122,125,300,'#7f93ad',12);
+  // answer: three claims, each ending on its source number
+  rr(90,206,520,330,20,'#0b1424','rgba(125,165,215,.28)');
+  const chip=(x,y,n,on)=>{rr(x,y,40,32,9,on?'#38bdf8':'rgba(56,189,248,.10)',on?'#bfe8ff':'rgba(125,211,252,.55)');add(`<div class="chipup" style="position:absolute;left:${x}px;top:${y}px;width:40px;height:32px;display:grid;place-items:center;font:500 18px 'JetBrains Mono';color:${on?'#04101c':'#9fdcff'}">${n}</div>`)};
+  [[250,430,372,1],[344,408,250,2],[438,440,306,3]].forEach(([y,w1,w2,n])=>{bar(124,y,w1,'#8fa2bb',12);bar(124,y+30,w2,'#8fa2bb',12);chip(124+w2+16,y+20,n,n===1)});
+  // the source page, two more behind it
+  g.save();g.translate(980,320);g.rotate(.11);rr(-150,-228,340,450,10,'#0c1729','rgba(125,165,215,.22)');g.restore();
+  g.save();g.translate(966,318);g.rotate(.055);rr(-158,-230,340,452,10,'#0e1b30','rgba(125,165,215,.28)');g.restore();
+  rr(800,86,340,460,10,'#13233c','rgba(160,200,240,.55)');
+  bar(832,122,170,'#c9d6e8',14);[156,182,208].forEach((y,i)=>bar(832,y,[276,262,188][i],'#4b617f'));
+  rr(816,240,308,104,8,'rgba(56,189,248,.20)','#38bdf8',2);[260,286,312].forEach((y,i)=>bar(832,y,[272,276,196][i],'#e3f3ff'));
+  [368,394,420,446,472,498].forEach((y,i)=>bar(832,y,[276,258,270,160,274,220][i],'#4b617f'));
+  // the link from the citation to the passage
+  g.save();g.shadowColor='rgba(56,189,248,.9)';g.shadowBlur=22;g.strokeStyle='#7dd3fc';g.lineWidth=2.6;g.beginPath();g.moveTo(552+4,286);g.bezierCurveTo(660,286,700,292,812,292);g.stroke();g.restore();pulse(690,290,5);g.restore();
+};
+// ---- figures for /publications/: no words, since the title stands beside them ----
+const AM='251,191,36',BL='125,190,250',WH='205,232,255';
+const dot=(x,y,r,rgb,a=1,gl=0)=>{g.save();if(gl){g.shadowColor=`rgba(${rgb},1)`;g.shadowBlur=gl*2}g.fillStyle=`rgba(${rgb},${a})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()};
+const ring=(x,y,r,rgb,a,w=1.6)=>{g.strokeStyle=`rgba(${rgb},${a})`;g.lineWidth=w;g.beginPath();g.arc(x,y,r,0,7);g.stroke()};
+function net(cx,cy,cols,dx,dy,{node=()=>null,edge=()=>null,r=11}={}){const P=cols.map((n,c)=>Array.from({length:n},(_,i)=>[cx+(c-(cols.length-1)/2)*dx,cy+(i-(n-1)/2)*dy]));
+  for(let c=0;c<P.length-1;c++)P[c].forEach((a,i)=>P[c+1].forEach((b,j)=>{const k=edge(c,i,j);line(a,b,k?2.6:1,k||BL,k?.95:.2,k?7:0)}));
+  P.forEach((col,c)=>col.forEach((p,i)=>{const k=node(c,i);if(k){glow(p[0],p[1],r*3.2,k,.5);dot(p[0],p[1],r,k,1,8)}else{dot(p[0],p[1],r,'11,22,42',1);ring(p[0],p[1],r,WH,.8,2)}}));return P}
+const contours=(cx,cy,n,rx,ry,rgb=BL)=>{for(let i=1;i<=n;i++){g.strokeStyle=`rgba(${rgb},${.26-.018*i})`;g.lineWidth=1.2;g.beginPath();for(let a=0;a<=6.3;a+=.05){const w=1+.10*Math.sin(3*a+i*.35)+.07*Math.cos(2*a-i*.5),x=cx+Math.cos(a)*rx*i*w,y=cy+Math.sin(a)*ry*i*w;a?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}};
+const base=()=>{root.style.background='linear-gradient(135deg,#0a1426,#03060d 70%)'};
+// 2024: the mark is learned in the features while the training record is kept
+scenes['fig-features']=()=>{base();contours(610,420,9,70,44);
+  const T=[[96,120],[176,214],[262,196],[330,292],[420,276],[486,372],[566,372],[618,424]];
+  for(let i=1;i<T.length;i++)line(T[i-1],T[i],3,WH,.75,7);
+  T.forEach((p,i)=>{const k=i/(T.length-1);dot(p[0],p[1],15,'8,16,32',1);ring(p[0],p[1],15,WH,.9,2.4);if(i)dot(p[0],p[1],3+7*k,AM,.35+.65*k,10*k)});
+  line(T[7],[800,330],1.6,BL,.5,4);glow(935,315,260,'30,100,190',.32);
+  net(935,315,[4,6,3],128,78,{r:17,node:(c,i)=>c===1&&[1,2,4].includes(i)?AM:null})};
+// dissertation: one training record, three places to put the mark
+scenes['fig-three']=()=>{base();const y=112;line([90,y],[1110,y],3,WH,.7,6);for(let i=0;i<13;i++){const x=90+i*85;dot(x,y,11,'8,16,32',1);ring(x,y,11,WH,.9,2.2)}
+  const X=[235,600,965];X.forEach(x=>{line([x,y+18],[x,212],1.6,BL,.45,3);glow(x,385,210,'30,100,190',.24)});
+  net(X[0],385,[3,4,3],98,78,{r:15,node:(c,i)=>c===1&&(i===0||i===2)?AM:null});
+  net(X[1],385,[3,4,3],98,78,{r:15,edge:(c,i,j)=>[[0,0,1],[0,2,2],[1,1,0],[1,3,2]].some(e=>e[0]===c&&e[1]===i&&e[2]===j)?AM:null});
+  const P=net(X[2]-26,385,[3,4,3],98,78,{r:15});const H=[[X[2]+150,520],[X[2]+150,566]];P[1].slice(2).forEach(a=>H.forEach(b=>line(a,b,2,AM,.65,5)));H.forEach(p=>{glow(p[0],p[1],44,AM,.5);dot(p[0],p[1],13,AM,1,8)})};
+// M.Sc. thesis: a stream of posts, and one target that is suddenly talked about
+scenes['fig-stream']=()=>{base();const rr=(x,y,w,h,f)=>{g.beginPath();g.roundRect(x,y,w,h,h/2);g.fillStyle=f;g.fill()};
+  const lit=new Set(['1-5','3-3','4-7','0-8','2-8']);
+  for(let r=0;r<6;r++){let x=70+(r%2)*38,i=0;while(x<1120){const w=46+rnd()*96;const on=lit.has(r+'-'+i);if(on){g.save();g.shadowColor=`rgba(${AM},.9)`;g.shadowBlur=22;rr(x,66+r*36,w,12,`rgb(${AM})`);g.restore()}else rr(x,66+r*36,w,12,`rgba(120,150,190,${.16+rnd()*.2})`);x+=w+18;i++}}
+  const B=560,n=30,W=1060/n;for(let i=0;i<n;i++){const h=i===21?214:i===22?128:i===20?84:22+rnd()*44,on=i===21;g.save();if(on){g.shadowColor='rgba(251,113,133,.9)';g.shadowBlur=30}g.fillStyle=on?'rgb(251,113,133)':`rgba(${BL},${i===22||i===20?.7:.42})`;g.beginPath();g.roundRect(70+i*W,B-h,W-11,h,4);g.fill();g.restore()}
+  g.save();g.setLineDash([12,10]);g.strokeStyle='rgba(226,236,250,.75)';g.lineWidth=2.4;g.beginPath();g.moveTo(70,B-150);g.lineTo(1130,B-150);g.stroke();g.restore();line([70,B+8],[1130,B+8],1.6,BL,.4)};
+// Clover: a quadrotor carrying a parcel to a named destination
+scenes['fig-clover']=()=>{base();contours(980,560,5,70,15);dot(980,560,7,WH,1,10);dot(150,560,7,WH,.8,6);ring(150,560,26,BL,.5,2);
+  g.save();g.setLineDash([14,13]);g.strokeStyle='rgba(125,211,252,.7)';g.lineWidth=3;g.beginPath();g.moveTo(150,545);g.bezierCurveTo(190,250,360,190,470,205);g.stroke();g.beginPath();g.moveTo(760,232);g.bezierCurveTo(900,262,965,390,980,540);g.stroke();g.restore();
+  const c=[615,215];glow(c[0],c[1],330,'30,110,200',.34);const R=[[-215,-46],[215,-46],[-150,58],[150,58]];
+  R.forEach(([x,y])=>line([c[0],c[1]],[c[0]+x,c[1]+y],7,WH,.85,6));
+  R.forEach(([x,y],i)=>{const X=c[0]+x,Y=c[1]+y-16,big=i>1?1.12:1;line([X,Y+16],[X,Y],5,WH,.9);g.save();g.shadowColor='rgba(56,189,248,.9)';g.shadowBlur=24;g.strokeStyle='rgba(125,211,252,.95)';g.lineWidth=3.2;g.fillStyle='rgba(56,189,248,.13)';g.beginPath();g.ellipse(X,Y,104*big,21*big,0,0,7);g.fill();g.stroke();g.restore();dot(X,Y,5,WH)});
+  g.fillStyle='#0d1c34';g.strokeStyle='rgba(205,232,255,.95)';g.lineWidth=3;g.beginPath();g.roundRect(c[0]-58,c[1]-26,116,52,18);g.fill();g.stroke();
+  line([c[0]-34,c[1]+26],[c[0]-34,c[1]+66],2.4,WH,.7);line([c[0]+34,c[1]+26],[c[0]+34,c[1]+66],2.4,WH,.7);solid(c[0],c[1]+116,46,CV,CE,AM,.30,.62,1,2.6)};
+// Secure Proxy on Cloud: every request passes one gate that lives in the cloud
+scenes['fig-proxy']=()=>{base();glow(600,315,360,'30,100,190',.30);
+  g.save();g.shadowColor='rgba(56,189,248,.7)';g.shadowBlur=26;g.strokeStyle='rgba(125,211,252,.95)';g.lineWidth=3.4;g.fillStyle='rgba(20,44,80,.38)';g.beginPath();g.moveTo(420,470);g.bezierCurveTo(318,470,300,340,404,322);g.bezierCurveTo(398,204,540,158,604,234);g.bezierCurveTo(662,150,812,192,802,312);g.bezierCurveTo(908,328,896,470,786,470);g.closePath();g.fill();g.stroke();g.restore();
+  const L=[[130,170],[130,315],[130,460]],Q=[[1070,170],[1070,315],[1070,460]],c=[600,345];
+  L.forEach((p,i)=>{line([p[0]+52,p[1]],[c[0]-44,c[1]],2.2,WH,.55,5);cube(p[0],p[1],34,'165,212,255',.3,.55,1);pulse(p[0]+150+i*52,p[1]+(c[1]-p[1])*((98+i*52)/(c[0]-44-p[0]-52)),4)});
+  Q.forEach((p,i)=>{line([c[0]+44,c[1]],[p[0]-52,p[1]],2.2,'110,231,183',.6,5);cube(p[0],p[1],34,'110,231,183',.3,.55,1)});
+  octa(c[0],c[1],62,'56,189,248',.16,.5)};
+
+if(scenes[key])scenes[key]();
+document.fonts.ready.then(()=>{window.READY=1});
+</script>
