@@ -14,8 +14,11 @@
  *     collimated display (App. C, Att. 2, 18.a); onset and nose-up tilt for
  *     sustained acceleration (App. A, Att. 2); objective tests against
  *     validation data within tolerances, run by a driver program at C and D;
- *     the 150 ms transport delay at C and D; all objective tests each year and
- *     a functional preflight check within 24 hours (60.19(a));
+ *     all objective tests each year and a functional preflight check within
+ *     24 hours (60.19(a));
+ *   - EASA CS-FSTD(A): the 150 ms transport delay at C and D. Avion works
+ *     under the European rules, so this is the limit the film quotes; Part 60
+ *     has its own figures and must not be cited for this one;
  *   - 14 CFR Part 121, Appendix H: at C and D, all pilot flight training and
  *     checking except operating experience, the line check and the walk-round;
  *   - EASA CS-FSTD Issue 1 (ED Decision 2026/008/R, test 6.a.1): 100 ms at
@@ -586,7 +589,7 @@ const film = {
     foot(T.yearly + 0.4, T.delay - 0.3, '<i>14 CFR 60.19</i>');
     kick(T.delay, T.why - 0.1, '<b>3</b> &middot; The clock');
     say(T.delay, T.chain - gone, 'A hundred and fifty milliseconds', { wide: true });
-    foot(T.delay + 0.5, T.chain - 0.3, 'Transport delay, Level C and D: <i>14 CFR Part 60</i>');
+    foot(T.delay + 0.5, T.chain - 0.3, 'Transport delay, Level C and D: <i>EASA CS-FSTD(A)</i>');
     say(T.chain, T.tighter - gone, 'A chain of computers', { wide: true });
     foot(T.chain + 0.5, T.tighter - 0.3, 'Stage times illustrative');
     say(T.tighter, T.frames - gone, 'The blink gets shorter', { wide: true });

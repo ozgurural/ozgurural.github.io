@@ -734,7 +734,7 @@
   }
 
   function build() {
-    var film = window.LabAnim.create("#cyb-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#cyb-film", { width: 960, height: 540, cover: 133 });
     sceneRarity(film);
     sceneVector(film);
     sceneMorphology(film);

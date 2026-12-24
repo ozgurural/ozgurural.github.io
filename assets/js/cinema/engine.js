@@ -452,6 +452,29 @@ export function createCinema(film) {
   const total = mmss(film.duration);
   const playBtn = wrap.querySelector('[data-act="play"]');
   const soundBtn = wrap.querySelector('.cin-controls [data-act="sound"]');
+  const controls = wrap.querySelector('.cin-controls');
+
+  /* The controls show while the film is paused, for a moment after the pointer
+     moves or a finger touches, and for as long as the keyboard is on them. While
+     they show, the captions stand above them: on a phone the two used to share
+     the same place, and every caption of the film was behind the buttons. */
+  let awakeUntil = 0, sleepTimer = 0;
+  const onKeyboard = () => { try { return !!wrap.querySelector('.cin-controls :focus-visible, .cin-links :focus-visible'); } catch (e) { return false; } };
+  function liftCaptions(on) {
+    const clear = on && controls ? (controls.offsetHeight + 6) / (fit || 1) : 0;
+    cap.style.bottom = Math.max(92, clear).toFixed(0) + 'px';
+  }
+  function refreshControls() {
+    const awake = !playing || onKeyboard() || performance.now() < awakeUntil;
+    wrap.classList.toggle('is-awake', awake);
+    if (!renderMode) liftCaptions(awake);
+  }
+  function wake(ms) {
+    awakeUntil = performance.now() + (ms || 2600);
+    refreshControls();
+    clearTimeout(sleepTimer);
+    sleepTimer = setTimeout(refreshControls, (ms || 2600) + 30);
+  }
 
   // The soundtrack is the master clock while it plays, so a long film cannot
   // drift off its narration. Browsers refuse sound before a gesture, so an
@@ -512,7 +535,7 @@ export function createCinema(film) {
     if (!audio) return;
     audio.muted = !on;
     wrap.classList.toggle('is-muted', !on);
-    if (soundBtn) { soundBtn.innerHTML = on ? '&#128266;' : '&#128263;'; soundBtn.setAttribute('aria-label', on ? 'Mute' : 'Sound on'); }
+    if (soundBtn) { soundBtn.setAttribute('aria-label', on ? 'Mute' : 'Sound on'); }
     showCaption();
   }
   const cues = renderMode && params.get('captions') !== '1' ? [] : (film.captions || []);
@@ -565,7 +588,8 @@ export function createCinema(film) {
     if (t >= film.duration - 0.01) t = 0;
     playing = true;
     wrap.classList.remove('is-paused');
-    if (playBtn) { playBtn.innerHTML = '&#10074;&#10074;'; playBtn.setAttribute('aria-label', 'Pause'); }
+    if (playBtn) playBtn.setAttribute('aria-label', 'Pause');
+    wake(1600);
     t0 = t; wall0 = performance.now();
     const request = ++playRequest;
     if (audio) {
@@ -592,7 +616,8 @@ export function createCinema(film) {
     cancelAnimationFrame(raf);
     if (audio) audio.pause();
     wrap.classList.add('is-paused');
-    if (playBtn) { playBtn.innerHTML = '&#9654;'; playBtn.setAttribute('aria-label', 'Play'); }
+    if (playBtn) playBtn.setAttribute('aria-label', 'Play');
+    refreshControls();
   }
   function jump(to) {
     seek(to);
@@ -646,13 +671,47 @@ export function createCinema(film) {
   }
   function fsChanged() {
     if (fsBtn) fsBtn.setAttribute('aria-label', fsOn() ? 'Exit full screen' : 'Full screen');
+    refreshControls();
     if (!fsOn() && screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch (e) {}
     layout(); seek(t);
   }
   document.addEventListener('fullscreenchange', fsChanged);
   document.addEventListener('webkitfullscreenchange', fsChanged);
 
+  // Which way the last press came, and whether the controls were showing when it
+  // did: a tap on a sleeping player only wakes it.
+  let lastPointer = '', wasAsleep = false;
   if (!renderMode) {
+    wrap.addEventListener('pointerdown', e => {
+      lastPointer = e.pointerType;
+      wasAsleep = !wrap.classList.contains('is-awake');
+      wake(e.pointerType === 'touch' ? 3200 : 2600);
+    }, true);
+    wrap.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') wake(); });
+    wrap.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') wake(250); });
+    wrap.addEventListener('focusin', () => wake());
+    wrap.addEventListener('focusout', () => setTimeout(refreshControls, 0));
+    // Press anywhere on the line and drag. The film follows the finger; the sound
+    // follows when it is let go.
+    if (bar) {
+      const at = e => { const r = bar.getBoundingClientRect(); return film.duration * clamp01((e.clientX - r.left) / r.width); };
+      let dragging = false;
+      bar.addEventListener('pointerdown', e => {
+        dragging = true;
+        try { bar.setPointerCapture(e.pointerId); } catch (x) {}
+        cancelAnimationFrame(raf);
+        seek(at(e));
+      });
+      bar.addEventListener('pointermove', e => { if (dragging) { wake(); seek(at(e)); } });
+      const drop = e => {
+        if (!dragging) return;
+        dragging = false;
+        jump(e.type === 'pointerup' ? at(e) : t);
+        if (playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+      };
+      bar.addEventListener('pointerup', drop);
+      bar.addEventListener('pointercancel', drop);
+    }
     wrap.addEventListener('click', e => {
       const act = e.target.closest('[data-act]');
       if (act && act.dataset.act === 'replay') { seek(0); pause(); play(true); return; }
@@ -673,12 +732,10 @@ export function createCinema(film) {
         showCaption();
         return;
       }
-      if (act && act.dataset.act === 'seek') {
-        const r = bar.getBoundingClientRect();
-        jump(film.duration * clamp01((e.clientX - r.left) / r.width));
-        return;
-      }
+      if (act && act.dataset.act === 'seek') return;      // the drag below has done it
       if (e.target.closest('a')) return;
+      // a finger that finds the controls hidden is asking for them, not for a pause
+      if (lastPointer === 'touch' && wasAsleep && playing && !(audio && audio.muted && !soundChosen)) return;
       // the first click on a muted autoplay means "let me hear it", not "stop";
       // in the opening seconds it starts again, so the hook is heard as made
       if (playing && audio && audio.muted && !soundChosen) { if (t < 12) jump(0); setSound(true); return; }
@@ -688,6 +745,7 @@ export function createCinema(film) {
       // Native controls own Space/Enter. Intercepting Space here activated
       // playback instead of the focused caption, sound or fullscreen button.
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      wake();
       if (e.target.closest('input, select, textarea, [contenteditable]:not([contenteditable="false"])')) return;
       if (e.code === 'Space' && e.target.closest('button, a')) return;
       if (e.target.closest('[data-act="seek"]') && (e.code === 'Home' || e.code === 'End')) {
@@ -700,7 +758,7 @@ export function createCinema(film) {
       else if (e.code === 'ArrowLeft') { e.preventDefault(); jump(t - 5); }
       else if (e.code === 'KeyF') toggleFullscreen();
     });
-    addEventListener('resize', () => { layout(); seek(t); });
+    addEventListener('resize', () => { layout(); refreshControls(); seek(t); });
   }
 
   layout();
@@ -710,7 +768,10 @@ export function createCinema(film) {
     const startAt = parseFloat(params.get('t'));
     seek(isFinite(startAt) && !renderMode ? startAt : 0);
     if (audio) setSound(false);
-    if (!renderMode && params.get('autoplay') !== '0') setTimeout(() => play(false), 500);
+    refreshControls();
+    // a film does not start by itself for someone who has asked for less motion
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!renderMode && !still && params.get('autoplay') !== '0') setTimeout(() => play(false), 500);
   });
 
   window.CINEMA = { get t() { return t; }, duration: film.duration, aspect, W, H, warp,

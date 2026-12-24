@@ -708,6 +708,8 @@
     this.container = container;
     this.W = num(opts.width, 960);
     this.H = num(opts.height, 540);
+    this.cover = num(opts.cover, 0);   // the moment shown until somebody presses play
+    this._coverOn = false;
     this.scenes = [];
     this._audioCues = [];
     this.duration = 0;
@@ -727,9 +729,20 @@
   Film.prototype.coords = function (spec) { return new Coords(this, spec); };
   Film.prototype.palette = function () { return PAL; };
   Film.prototype.audioCue = function(id, at) {
-    var a = new Audio("/assets/audio/lab/" + id + ".mp3");
-    a.preload = "auto";
+    // Nothing is fetched yet: every visit used to download the whole narration,
+    // up to 700 KB, of a film most visitors had not started.
+    var a = new Audio();
+    a.preload = "none";
+    a.src = "/assets/audio/lab/" + id + ".mp3";
     this._audioCues.push({id: id, at: at, audio: a});
+  };
+  // The voice comes when the film is about to be wanted (the pointer, a finger or
+  // the focus reaches it) and at the latest when it plays.
+  Film.prototype.loadVoice = function() {
+    // a line that failed to arrive the first time is asked for again
+    if (this._voiceLoaded) { this._audioCues.forEach(function (c) { if (c.audio.error) c.audio.load(); }); return; }
+    this._voiceLoaded = true;
+    this._audioCues.forEach(function (c) { c.audio.preload = "auto"; c.audio.load(); });
   };
 
   // Audio can take time to start even after metadata has loaded. Keep the
@@ -918,6 +931,9 @@
     stage.appendChild(poster);
     this.poster = poster;
     var self = this;
+    ["pointerenter", "touchstart", "focusin"].forEach(function (type) {
+      c.addEventListener(type, function () { self.loadVoice(); }, { once: true, passive: true });
+    });
     poster.addEventListener("click", function (e) { e.stopPropagation(); self._userPaused = false; self.restart(); });
 
     // transport
@@ -925,8 +941,11 @@
     tr.className = "labf__transport";
     tr.innerHTML =
       '<button type="button" class="labf__btn" data-role="play" aria-label="Play">▶</button>' +
-      '<div class="labf__scrub" data-role="scrub" role="slider" aria-label="Timeline" tabindex="0" ' +
-        'aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00" aria-orientation="horizontal">' +
+      // The slider is its own element: the scene buttons beside it would not exist
+      // for a screen reader inside one, whose children are never announced.
+      '<div class="labf__scrub" data-role="scrub">' +
+        '<div class="labf__scrub-track" data-role="slider" role="slider" aria-label="Timeline" tabindex="0" ' +
+        'aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00" aria-orientation="horizontal"></div>' +
         '<div class="labf__scrub-fill" data-role="fill"></div>' +
         '<div class="labf__scrub-dots" data-role="dots"></div>' +
         '<div class="labf__scrub-head" data-role="head"></div>' +
@@ -940,6 +959,7 @@
     this.transport = tr;
     this.playBtn = tr.querySelector('[data-role="play"]');
     this.scrub = tr.querySelector('[data-role="scrub"]');
+    this.slider = tr.querySelector('[data-role="slider"]');
     this.scrubFill = tr.querySelector('[data-role="fill"]');
     this.scrubHead = tr.querySelector('[data-role="head"]');
     this.scrubDots = tr.querySelector('[data-role="dots"]');
@@ -1169,7 +1189,7 @@
     this.scrub.addEventListener("touchstart", function (e) { dragging = true; setFromEvent(e); }, { passive: true });
     this.scrub.addEventListener("touchmove", function (e) { if (dragging) setFromEvent(e); }, { passive: true });
     this.scrub.addEventListener("touchend", function () { dragging = false; });
-    this.scrub.addEventListener("keydown", function (e) {
+    this.slider.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") { self._userPaused = true; self.pause(); self.seek(Math.min(self.duration, self.t + 1)); e.preventDefault(); }
       else if (e.key === "ArrowLeft") { self._userPaused = true; self.pause(); self.seek(Math.max(0, self.t - 1)); e.preventDefault(); }
       else if (e.key === "PageUp") { self._userPaused = true; self.pause(); self.seek(Math.min(self.duration, self.t + 10)); e.preventDefault(); }
@@ -1363,10 +1383,24 @@
     } else if (this.reduced) {
       // Reduced motion: no autoplay. Park on a representative first-scene frame
       // and keep the Play affordance so motion stays strictly user-initiated.
-      this.seek(this.scenes.length ? this.scenes[0].dur * 0.55 : 0);
+      if (!this.cover) this.seek(this.scenes.length ? this.scenes[0].dur * 0.55 : 0);
       this.poster.classList.remove("is-hidden");
     }
+    // The first frame of a film is empty, so a page opened on a black box. Until
+    // it is played or moved it shows one of its own later frames, with the bar at
+    // the beginning, where Play starts.
+    if (this.cover) {
+      this._coverOn = true;
+      this.stage.classList.add("is-cover");
+      this.render();
+    }
     return this;
+  };
+
+  Film.prototype._dropCover = function () {
+    if (!this._coverOn) return;
+    this._coverOn = false;
+    this.stage.classList.remove("is-cover");
   };
 
   Film.prototype._activeScene = function (t) {
@@ -1377,12 +1411,12 @@
   };
 
   Film.prototype.render = function () {
-    var t = this.t, i, sc;
+    var t = this._coverOn ? Math.min(this.cover, this.duration) : this.t, i, sc;
     var ai = this._activeScene(t);
     var TR = 0.42; // crossfade window (s)
     
     var self = this;
-    if (this._audioCues && window.globalLabVoice) {
+    if (this._audioCues && window.globalLabVoice && !this._coverOn) {
       var expectedCue = null;
       for (i = 0; i < this._audioCues.length; i++) {
         if (t >= this._audioCues[i].at) expectedCue = this._audioCues[i];
@@ -1457,6 +1491,7 @@
     this._drawCanvas(ai, t);
 
     // chrome
+    if (this._coverOn) { t = 0; ai = 0; }
     var as = this.scenes[ai];
     this.chapterEl.textContent = (ai + 1) + " / " + this.scenes.length + "  |  " + (as.name || "");
     this.subEl.innerHTML = as.subtitle || "";
@@ -1466,9 +1501,9 @@
     this.scrubFill.style.width = (frac * 100) + "%";
     this.scrubHead.style.left = (frac * 100) + "%";
     this.timeEl.textContent = fmtTime(t) + " / " + fmtTime(this.duration);
-    this.scrub.setAttribute("aria-valuemax", Math.round(this.duration));
-    this.scrub.setAttribute("aria-valuenow", Math.round(t));
-    this.scrub.setAttribute("aria-valuetext", fmtTime(t) + " of " + fmtTime(this.duration) + ", " + (as.name || ""));
+    this.slider.setAttribute("aria-valuemax", Math.round(this.duration));
+    this.slider.setAttribute("aria-valuenow", Math.round(t));
+    this.slider.setAttribute("aria-valuetext", fmtTime(t) + " of " + fmtTime(this.duration) + ", " + (as.name || ""));
     Array.prototype.forEach.call(this.scrubDots.children, function (d, k) {
       d.classList.toggle("is-active", k === ai);
     });
@@ -1522,6 +1557,7 @@
 
   /* ----------------------------- transport ----------------------------- */
   Film.prototype.seek = function (t) {
+    this._dropCover();
     this.t = clamp01(t / this.duration) * this.duration;
     this._lastT = this.t;
     // Force audio resync on jump
@@ -1539,6 +1575,8 @@
 
   Film.prototype.play = function () {
     if (this.playing) return this;
+    this.loadVoice();
+    if (this._coverOn) this.seek(0);
     if (this.t >= this.duration - 1e-3) this.t = 0;
     this.playing = true;
     if (this._resetIdle) this._resetIdle();
@@ -1684,6 +1722,9 @@
     if (e.defaultPrevented) return;
     // Ignore if user is typing in an input field
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable) return;
+    // Space belongs to the control that has the focus: with a film in view it
+    // played the film instead of opening the section somebody had tabbed to.
+    if ((e.key === " " || e.key === "Spacebar") && e.target.closest && e.target.closest("a, button, summary, select")) return;
 
     var activeFilm = null;
     if (LabAnim.films) {

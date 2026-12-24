@@ -14,8 +14,10 @@
        (the exact β-factor is ρq+(1−ρq)P_ind(N,(1−ρ)q)); both share the floor ρq.
      • N→∞ limit P_sys→ρq requires q<½ (stated). Gain = 1/(3q−2q²); 1/(3q) is the
        q→0 limit (labelled q→0, not N=3). "Unbounded gain" is independent-model-only.
-     • Ariane: backup SRI 1 failed, then active SRI 2 ~72 ms later (72 ms apart,
-       not "one cycle"); self-destruct ~39 s after H0 (=30 s after lift-off), ~4 km.
+     • Ariane (Inquiry Board, sec. 2.1): backup SRI 1 failed at about H0+36.7 s,
+       active SRI 2 approx. 0.05 s later. The board's 72 ms is the length of a
+       data cycle: the backup had stopped during the previous one. Break-up at
+       about H0+39 s, about 3.7 km up.
      • ρq is a mission probability; ρ=β∈[0,1] dimensionless.
    ============================================================================= */
 (function () {
@@ -51,7 +53,7 @@
   function diamond(ctx, cx, cy, r) { ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); ctx.closePath(); }
 
   function build() {
-    var film = window.LabAnim.create("#tmr-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#tmr-film", { width: 960, height: 540, cover: 58 });
     hook(film); mechanism(film); superlinear(film); correlation(film); ariane(film); diversity(film);
     film.build();
     if (window.__LABDEBUG) window.__tmrFilm = film;
@@ -405,7 +407,7 @@
         }
         panel(120, 300, "SRI 1 (backup)", 6.6); panel(120, 366, "SRI 2 (active)", 6.75);
 
-        /* The narrated fact is that both units failed 72 ms apart and then voted
+        /* The narrated fact is that both units failed 50 ms apart and then voted
            unanimously for the same wrong answer, and neither the interval nor
            the voter was ever on screen: the scene stopped moving at 14.4 and
            held for its last nine seconds. Both are now drawn, because the vote
@@ -421,7 +423,7 @@
           ctx.fillText("0 ms", 400, 318); ctx.fillText("100 ms", 704, 318);
 
           var reveal = clamp01((lt - 15.4) / 2.4);
-          [[0, "SRI 2 fails"], [72, "SRI 1 fails"]].forEach(function (ev, k) {
+          [[0, "SRI 1 fails"], [50, "SRI 2 fails"]].forEach(function (ev, k) {
             if (reveal < (k ? 0.72 : 0.05)) return;
             var ex = xOf(ev[0]);
             ctx.strokeStyle = h.rgba(RED, 0.95); ctx.lineWidth = 2;
@@ -431,9 +433,9 @@
           });
           if (reveal > 0.98) {
             ctx.strokeStyle = h.rgba(AMB, 0.8); ctx.lineWidth = 1.2;
-            ctx.beginPath(); ctx.moveTo(xOf(0), 332); ctx.lineTo(xOf(72), 332); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(xOf(0), 332); ctx.lineTo(xOf(50), 332); ctx.stroke();
             ctx.fillStyle = h.rgba(AMB, 1); ctx.font = "600 12px 'JetBrains Mono',monospace";
-            ctx.fillText("72 ms apart", xOf(24), 348);
+            ctx.fillText("about 50 ms apart", xOf(6), 348);
           }
 
           if (lt > 18.6) {
@@ -515,7 +517,7 @@
       ["Correlation floor", "P_{\\text{sys}} \\approx (1-\\rho)P_{\\text{ind}} + \\rho q \\;\\ge\\; \\rho q",
         "A first-order approximation (the exact Fleming β-factor is \\(\\rho q+(1-\\rho q)P_{\\text{ind}}(N,(1-\\rho)q)\\); both share the floor). The ρq term is independent of N, so for \\(q\\lt \\tfrac12\\), \\(\\lim_{N\\to\\infty}P_{\\text{sys}}=\\rho q\\) and the safety multiplier saturates at \\(1/\\rho\\). Here \\(\\rho q\\) is a mission probability; \\(\\rho=\\beta\\in[0,1]\\)."],
       ["Ariane 5", "\\rho \\approx 1 \\;\\Rightarrow\\; P_{\\text{sys}} \\approx q",
-        "Flight 501 (4 Jun 1996): two SRI units, identical software, hit the same int16 overflow of BH: backup SRI 1 first, active SRI 2 ~72 ms later. Self-destruct ~39 s after H0 (30 s after lift-off), ~4 km. Identical software means ρ≈1, so N was irrelevant."]
+        "Flight 501 (4 Jun 1996): two SRI units, identical software, hit the same int16 overflow of BH: backup SRI 1 first, active SRI 2 about 0.05 s later. Break-up about 39 s after H0 (main-engine ignition), some 3.7 km up. Identical software means ρ≈1, so N was irrelevant."]
     ];
     var html = '<div class="lab-math__grid">';
     blocks.forEach(function (b) {

@@ -42,7 +42,7 @@
   }
 
   function build() {
-    var film = window.LabAnim.create("#wm-compare-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#wm-compare-film", { width: 960, height: 540, cover: 37 });
     sceneWhitebox(film);
     sceneBlackbox(film);
     sceneGenerative(film);

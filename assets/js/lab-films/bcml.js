@@ -768,7 +768,7 @@
 
   /* -------------------------------------------------------------------- build */
   function build() {
-    var film = window.LabAnim.create("#bcml-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#bcml-film", { width: 960, height: 540, cover: 32 });
     sceneIntegrity(film);
     sceneConsensus(film);
     sceneIncentives(film);
@@ -788,7 +788,7 @@
         h: "What the chain carries, and what it does not",
         tex: "\\text{on-chain: } \\{\\theta_t,\\ \\text{tx},\\ \\text{validation}\\}\\qquad \\text{off-chain: raw data } D_k \\ \\text{(stays with its owner)}",
         note:
-          "Blockchain contributes six properties the survey enumerates (distributed ledger, immutability, cryptography, consensus, transparency, irreversibility), and they apply to the record of training, not to the training set. Model parameters and validation results are shared and updated on chain while raw data remains on the contributors' devices, which is what makes the arrangement privacy-preserving instead of merely public. The record is evidence of process; it is not a judgement of data quality."
+          "Blockchain contributes six properties the survey enumerates (distributed ledger, immutability, cryptography, consensus, transparency, irreversibility), and they apply to the record of training, not to the training set. Model parameters and validation results are shared and updated on chain while raw data remains on the contributors' devices. That avoids publishing the data; shared parameters can still leak it, so privacy needs protection of its own. The record is evidence of process; it is not a judgement of data quality."
       },
       {
         h: "Consensus that produces something",

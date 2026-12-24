@@ -42,30 +42,49 @@
     .cin-controls { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center;
                     gap: 14px; padding: 14px 18px; opacity: 0; transition: opacity .25s;
                     background: linear-gradient(to top, rgba(3,5,10,.85), rgba(3,5,10,0)); }
-    .cin-wrap:hover .cin-controls, .cin-wrap:focus-within .cin-controls, .cin-wrap.is-paused .cin-controls { opacity: 1; }
+    /* The engine decides when the controls show (.is-awake): while paused, while
+       a pointer moves or a finger has just touched, while the keyboard is on
+       them. :hover and :focus-within used to, and both stick after a tap, so on
+       a phone the controls sat on the captions for the whole film. */
+    .cin-wrap.is-awake .cin-controls { opacity: 1; }
+    .cin-wrap:not(.is-awake) .cin-controls { pointer-events: none; }
+    .cin-wrap:not(.is-awake):not(.is-paused) { cursor: none; }
+    @media (prefers-reduced-motion: reduce) { .cin-controls, .cin-links { transition: none !important; } }
     .cin-btn { appearance: none; border: 1px solid rgba(160,200,255,.35); background: rgba(10,16,28,.7);
                color: #e8eef7; border-radius: 999px; width: 40px; height: 40px; font-size: 15px;
                cursor: pointer; display: grid; place-items: center; }
     .cin-btn:focus-visible { outline: 2px solid #6fd3ff; outline-offset: 2px; }
     .cin-btn[hidden] { display: none; }
-    /* The sound glyphs are emoji, which Apple devices draw in colour (a red
-       slash over the film). They stay as the text; what is seen is one colour. */
-    .cin-btn[data-act="sound"] { font-size: 0; place-content: center; }
-    .cin-btn[data-act="sound"]::before, .cin-hint::before {
+    /* One set of drawn icons. The glyphs they replace came from whatever font the
+       machine had: an emoji speaker in colour, two bars of another height. */
+    .cin-btn[data-act]:not(.cin-btn--cc) { font-size: 0; place-content: center; }
+    .cin-btn[data-act]:not(.cin-btn--cc)::before, .cin-hint::before {
       content: ""; display: inline-block; width: 18px; height: 18px; background: currentColor;
-      -webkit-mask: var(--sound) center / contain no-repeat; mask: var(--sound) center / contain no-repeat; }
-    .cin-btn[data-act="sound"], .cin-hint { --sound: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E"); }
-    .cin-btn[data-act="sound"][aria-label="Sound on"] { --sound: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='m16 9 6 6m0-6-6 6'/%3E%3C/svg%3E"); }
+      -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+    .cin-btn[data-act="play"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z'/%3E%3C/svg%3E"); }
+    .cin-btn[data-act="play"][aria-label="Pause"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='4' width='5' height='16' rx='1'/%3E%3Crect x='14' y='4' width='5' height='16' rx='1'/%3E%3C/svg%3E"); }
+    .cin-btn[data-act="sound"], .cin-hint { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E"); }
+    .cin-btn[data-act="sound"][aria-label="Sound on"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z' fill='%23000'/%3E%3Cpath d='m16 9 6 6m0-6-6 6'/%3E%3C/svg%3E"); }
+    .cin-btn[data-act="fullscreen"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E"); }
+    .cin-btn[data-act="fullscreen"][aria-label="Exit full screen"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5'/%3E%3C/svg%3E"); }
+    .cin-btn[data-act="replay"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v5h5'/%3E%3Cpath d='M4.6 9A8 8 0 1 1 4 13'/%3E%3C/svg%3E"); }
     .cin-hint::before { width: 15px; height: 15px; margin-right: 6px; vertical-align: -3px; }
     .cin-btn--cc { font: 700 12px/1 "Inter", sans-serif; letter-spacing: .04em; }
     .cin-btn--cc[aria-pressed="true"] { background: rgba(111,211,255,.25); border-color: #6fd3ff; }
-    .cin-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(160,200,255,.18); cursor: pointer; position: relative; }
-    .cin-bar__fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #6fd3ff; border-radius: 2px; }
+    /* 4px of line in 32px of target: a near miss used to pause the film */
+    .cin-bar { flex: 1; height: 32px; cursor: pointer; position: relative; touch-action: none; }
+    .cin-bar::before, .cin-bar__fill { content: ""; position: absolute; left: 0; top: 14px; height: 4px; border-radius: 2px; }
+    .cin-bar::before { right: 0; background: rgba(160,200,255,.28); }
+    .cin-bar__fill { width: 0; background: #6fd3ff; }
+    .cin-bar__fill::after { content: ""; position: absolute; right: -7px; top: -5px; width: 14px; height: 14px; border-radius: 50%;
+                            background: #e8f6ff; box-shadow: 0 0 0 3px rgba(111,211,255,.3); }
+    .cin-bar:focus-visible { outline: 2px solid #6fd3ff; outline-offset: 2px; border-radius: 6px; }
     .cin-time { font: 500 13px/1 "JetBrains Mono", monospace; color: #c9d4e3; letter-spacing: .02em; white-space: nowrap;
                 font-variant-numeric: tabular-nums; min-width: 9ch; text-align: center; }
     .cin-links { position: absolute; top: 6px; right: 12px; font: 500 12px/1.4 "JetBrains Mono", monospace;
                  letter-spacing: .06em; opacity: 0; transition: opacity .25s; }
-    .cin-wrap:hover .cin-links, .cin-wrap:focus-within .cin-links, .cin-wrap.is-paused .cin-links { opacity: .85; }
+    .cin-wrap.is-awake .cin-links { opacity: .85; }
+    .cin-wrap:not(.is-awake) .cin-links { pointer-events: none; }
     .cin-links a { color: #9fd8ff; text-decoration: none; margin-left: 6px; display: inline-block; padding: 6px 4px; } /* 28px tap target, text where it was */
     .cin-hint { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: none;
                 font: 600 14px/1 "Inter", sans-serif; letter-spacing: .02em; color: #e8eef7; cursor: pointer;
@@ -86,8 +105,9 @@
        Smaller, but every target stays above 24px. */
     @media (max-height: 480px), (max-width: 480px) {
       .cin-controls { gap: 8px; padding: 6px 8px; }
-      .cin-btn { width: 30px; height: 30px; font-size: 12px; }
-      .cin-btn[data-act="sound"]::before { width: 15px; height: 15px; }
+      .cin-btn { width: 32px; height: 32px; }
+      .cin-btn[data-act]:not(.cin-btn--cc)::before { width: 15px; height: 15px; }
+      .cin-btn--cc { font-size: 11px; }
       .cin-links { top: 2px; right: 6px; font-size: 10px; letter-spacing: .03em; }
       .cin-links a { margin-left: 2px; padding: 6px 3px; }
       .cin-hint { top: 6px; font-size: 11px; padding: 6px 10px; }
@@ -98,6 +118,13 @@
     { "imports": { "three": "{{ '/assets/vendor/three/build/three.module.js' | relative_url }}",
                    "three/addons/": "{{ '/assets/vendor/three/addons/' | relative_url }}" } }
   </script>
+  <!-- The film's imports are four deep (film, engine, three.module, three.core)
+       and each level was found only when the one before had arrived, a second in
+       all on a phone. After the import map, which has to come first. -->
+  {% assign modules = "js/cinema/engine.js,vendor/three/build/three.module.js,vendor/three/build/three.core.js,vendor/three/addons/postprocessing/EffectComposer.js,vendor/three/addons/postprocessing/RenderPass.js,vendor/three/addons/postprocessing/UnrealBloomPass.js,vendor/three/addons/postprocessing/ShaderPass.js,vendor/three/addons/postprocessing/OutputPass.js,vendor/three/addons/postprocessing/MaskPass.js,vendor/three/addons/postprocessing/Pass.js,vendor/three/addons/shaders/CopyShader.js,vendor/three/addons/shaders/LuminosityHighPassShader.js,vendor/three/addons/shaders/OutputShader.js" | split: "," %}
+  {% for m in modules %}<link rel="modulepreload" href="{{ '/assets/' | append: m | relative_url }}">
+  {% endfor %}<link rel="preload" as="fetch" crossorigin href="{{ '/assets/audio/cinema/' | append: page.film_module | append: '/timeline.json' | relative_url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/webfonts/gf/space-grotesk-500-600-700-latin.woff2' | relative_url }}">
 </head>
 <body>
   <main class="cin-wrap is-paused" id="cin-wrap">
@@ -113,7 +140,7 @@
       <button class="cin-btn" type="button" data-act="sound" aria-label="Sound on">&#128263;</button>
       <div class="cin-bar" data-act="seek" role="slider" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="cin-bar__fill"></div></div>
       <span class="cin-time" aria-hidden="true">0:00 / 0:00</span>
-      <button class="cin-btn cin-btn--cc" type="button" data-act="cc" aria-label="Captions" aria-pressed="false">CC</button>
+      <button class="cin-btn cin-btn--cc" type="button" data-act="cc" aria-label="Captions CC" aria-pressed="false">CC</button>
       <button class="cin-btn" type="button" data-act="fullscreen" aria-label="Full screen">&#9974;</button>
       <button class="cin-btn" type="button" data-act="replay" aria-label="Replay">&#8634;</button>
     </div>

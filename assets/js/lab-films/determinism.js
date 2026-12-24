@@ -55,7 +55,7 @@
     text(ctx,'Cyan: on time | Red: late | Amber: fallback',48,399,13,C.muted);
   }
   function build() {
-    var film=window.LabAnim.create('#det-film',{width:960,height:540});
+    var film=window.LabAnim.create('#det-film',{width:960,height:540,cover:46});
     var normal=window.DeadlineModel.run({delay:80,ttl:150});
     film.scene('The model can wait. Can the system?',28,function(s){
       /* Two clocks on one time axis, read from the same model the page runs:
@@ -205,6 +205,25 @@
     var host=document.getElementById('deadline-experiment');if(!host)return;
     var delay=host.querySelector('#deadline-delay'),ttl=host.querySelector('#deadline-ttl');
     var outage=host.querySelector('#deadline-outage'),shared=host.querySelector('#deadline-shared');
+    // Side by side where there is room; one above the other on a phone, where the
+    // two at a third of their size had labels of six pixels. Sharp on any screen.
+    var narrow=null;
+    function trace(canvas,r) {
+      narrow=host.clientWidth<560;
+      var w=narrow?460:960,h=narrow?424:250,k=Math.max(1,Math.min(3,(window.devicePixelRatio||1)*(canvas.clientWidth||w)/w));
+      canvas.width=Math.round(w*k);canvas.height=Math.round(h*k);
+      var ctx=canvas.getContext('2d');ctx.setTransform(k,0,0,k,0,0);
+      if(narrow){
+        text(ctx,'Blocking inference',15,32,20,C.red);grid(ctx,r.direct,360,15,48,430,130);
+        text(ctx,'Async + admission',15,220,20,C.blue);grid(ctx,r.async,360,15,236,430,130);
+        text(ctx,'Each square is one controller job.',15,402,17,C.muted);
+      }else{
+        text(ctx,'Blocking inference',30,35,20,C.red);text(ctx,'Async + admission',500,35,20,C.blue);
+        grid(ctx,r.direct,360,30,55,430,130);grid(ctx,r.async,360,500,55,430,130);
+        text(ctx,'Each square is one controller job.',30,223,17,C.muted);
+      }
+    }
+    window.addEventListener('resize',function(){if(narrow!==(host.clientWidth<560)&&window.__deadlineExperiment)trace(host.querySelector('canvas'),window.__deadlineExperiment);});
     function update() {
       var r=window.DeadlineModel.run({delay:Number(delay.value),ttl:Number(ttl.value),outage:outage.checked,shared:shared.checked});
       host.querySelector('#deadline-delay-value').textContent=delay.value+' ms';
@@ -213,11 +232,8 @@
       host.querySelector('#deadline-async').textContent=r.asyncStats.misses+' / 360';
       host.querySelector('#deadline-fresh').textContent=(100*r.asyncStats.fresh/360).toFixed(1)+'%';
       host.querySelector('#deadline-peak').textContent=r.directStats.peak.toFixed(1)+' / '+r.asyncStats.peak.toFixed(1)+' ms';
-      var canvas=host.querySelector('canvas'),ctx=canvas.getContext('2d');
-      ctx.clearRect(0,0,960,250);
-      text(ctx,'Blocking inference',30,35,20,C.red);text(ctx,'Async + admission',500,35,20,C.blue);
-      grid(ctx,r.direct,360,30,55,430,130);grid(ctx,r.async,360,500,55,430,130);
-      text(ctx,'Each square is one controller job.',30,223,17,C.muted);
+      var canvas=host.querySelector('canvas');
+      trace(canvas,r);
       canvas.setAttribute('aria-label','360 jobs: blocking '+r.directStats.misses+' deadline misses; asynchronous '+r.asyncStats.misses+' misses. Fresh AI used for '+r.asyncStats.fresh+' jobs.');
       host.querySelector('#deadline-interpretation').textContent=shared.checked?
         'Shared stalls cause asynchronous deadline misses too. Moving inference to another worker is not resource isolation.':

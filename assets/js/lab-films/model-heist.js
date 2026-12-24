@@ -83,7 +83,7 @@
   }
 
   function build() {
-    var film = window.LabAnim.create("#mh-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#mh-film", { width: 960, height: 540, cover: 55 });
     hook(film); fragile(film); spread(film); ztest(film); roc(film); scrub(film); stakes(film);
     film.build();
     if (window.__LABDEBUG) window.__mhFilm = film;

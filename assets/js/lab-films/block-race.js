@@ -73,7 +73,7 @@
 
 
   function build() {
-    var film = window.LabAnim.create("#br-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#br-film", { width: 960, height: 540, cover: 11 });
     hook(film); bernoulli(film); ruin(film); poisson(film); consequence(film); stakes(film);
     film.build();
     if (window.__LABDEBUG) window.__brFilm = film;
@@ -602,7 +602,7 @@
       s.write(form, { at: 22, dur: 2.7 });
 
       lower(s, "Satoshi models the attacker's block count as Poisson with mean λ = zq/p, then sums gambler's-ruin tails.", 9.0, { maxWidth: "92%", px: 60, out: 24.75 });
-      var caveat = s.caption("<span style='color:" + AMB + "'>approximation:</span> Satoshi fixes the honest window at its mean. The exact count is Negative-Binomial, so this slightly understates risk.", { px: 60, py: 60, anchor: "top-left" });
+      var caveat = s.caption("<span style='color:" + AMB + "'>approximation:</span> Satoshi fixes the honest window at its mean. The exact count is Negative-Binomial and gives more than twice the risk here.", { px: 60, py: 60, anchor: "top-left" });
       caveat.el.style.maxWidth = "88%"; caveat.el.style.whiteSpace = "normal"; caveat.el.style.textAlign = "left";
       caveat.el.classList.add("labf__lower");
       caveat._ax = "left"; caveat._ay = "bottom"; caveat._anchorPx = [60, 520];
@@ -794,11 +794,11 @@
     if (!host || !window.katex) return;
     var blocks = [
       ["Gambler's ruin", "q_z = (q/p)^{z}\\quad (q<p), \\qquad q_z = 1\\ (q\\ge p)",
-        "First-step analysis of the biased walk gives \\(a_z = p\\,a_{z+1}+q\\,a_{z-1},\\ a_0=1\\); the bounded solution for \\(q<p\\) is exactly \\((q/p)^z\\). Below half the hashrate, catch-up decays geometrically."],
+        "First-step analysis of the biased walk gives \\(a_z = p\\,a_{z+1}+q\\,a_{z-1},\\ a_0=1\\); the bounded solution for \\(q\\lt p\\) is exactly \\((q/p)^z\\). Below half the hashrate, catch-up decays geometrically."],
       ["Satoshi §11", "P(z) = 1 - \\sum_{k=0}^{z}\\frac{\\lambda^{k}e^{-\\lambda}}{k!}\\bigl(1-(q/p)^{z-k}\\bigr),\\ \\lambda=z\\tfrac{q}{p}",
         "The attacker mines secretly during the same window; their count is taken Poisson with mean \\(\\lambda=zq/p\\). This is the whitepaper's <em>AttackerSuccessProbability</em> routine verbatim."],
       ["The approximation", "k \\sim \\mathrm{NB}(z,p)\\ \\text{(exact)} \\;\\ne\\; \\mathrm{Poisson}(zq/p)",
-        "Satoshi fixes the honest window at its <em>mean</em>; the exact count given z honest blocks is Negative-Binomial. The Poisson form therefore <em>understates</em> risk, e.g. \\(0.000591\\) exact vs \\(0.000243\\) at \\(q{=}0.1,z{=}6\\) (Grunspan–Pérez-Marco 2017)."],
+        "Satoshi fixes the honest window at its <em>mean</em>; the exact count given z honest blocks is Negative-Binomial. The Poisson form therefore <em>understates</em> risk: \\(0.000591\\) exact against \\(0.000243\\) at \\(q{=}0.1,z{=}6\\), 2.4 times as much. For a risk under 0.1% the exact count asks for 6 confirmations against a 10% attacker and 32 against a 30% one, where the whitepaper's formula gives 5 and 24 (Grunspan and Pérez-Marco, 2017)."],
       ["The punchline", "P_{0.1}(6)=0.024\\%,\\quad P_{0.3}(6)=13.2\\%",
         "At six confirmations, moving the adversary from 10% to 30% of hashrate raises reversal probability ~544× under the Poisson formula (~264× under exact NB). Security is exponential in z; its base is q/p."]
     ];

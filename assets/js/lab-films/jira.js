@@ -39,7 +39,7 @@
   }
 
   function build() {
-    var film = window.LabAnim.create("#jira-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#jira-film", { width: 960, height: 540, cover: 102 });
     sceneCoordination(film);
     sceneAMM(film);
     sceneInsiderTrading(film);

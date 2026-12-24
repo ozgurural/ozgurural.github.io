@@ -103,7 +103,7 @@
   {
    "id": "delay",
    "at": 148.7,
-   "source": "Part 60 Table A2A, transport delay: 150 ms for Level C and D, measured from the control input through the host computer to the motion, instrument and visual response (Attachment 2, paragraph 15); a blink lasts roughly 100 to 400 ms",
+   "source": "EASA CS-FSTD(A), transport delay test: 150 ms or less for Level C and D, measured from the control input through the host computer to the motion, instrument and visual response; a blink lasts roughly 100 to 400 ms",
    "text": "When the pilot moves the controls, the simulator has a hundred and fifty milliseconds to answer. That's about the blink of an eye. Any slower, and it fails."
   },
   {

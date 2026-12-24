@@ -7,7 +7,6 @@
   function boot() {
     if (!window.LabAnim) return setTimeout(boot, 60);
     if (!document.getElementById("oracles-film")) return;
-    if (!window.katex && (boot._t = (boot._t || 0) + 1) < 25) return setTimeout(boot, 80);
     build();
   }
 
@@ -39,7 +38,7 @@
   }
 
   function build() {
-    var film = window.LabAnim.create("#oracles-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#oracles-film", { width: 960, height: 540, cover: 9 });
     sceneBlind(film);
     sceneZK(film);
     sceneOptimistic(film);

@@ -5,10 +5,10 @@
    Four scenes. Every number on stage is either a published qualification
    requirement or arithmetic derived from one:
 
-     1. contract    The 150 ms transport-delay gate (FAA 14 CFR Part 60 /
-                    EASA CS-FSTD(A)); EASA CS-FSTD Issue 1 (ED Decision
-                    2026/008/R) sets 100 ms at fidelity level S for new
-                    devices, motion, instruments and visual alike (p. 467)
+     1. contract    The 150 ms transport-delay gate (EASA CS-FSTD(A));
+                    EASA CS-FSTD Issue 1 (ED Decision 2026/008/R) sets
+                    100 ms at fidelity level S for new devices, motion,
+                    instruments and visual alike (p. 467)
      2. tail        16.67 ms per frame at 60 Hz — and why the mean is the
                     wrong statistic: E[overruns] = N·p over a session
      3. composition Distributed sim: the frame ends when the LAST host
@@ -19,9 +19,10 @@
    Deliberate honesty constraints:
      • 150 ms is a REGULATORY CEILING on total transport delay, not a frame
        budget and not a target to design to.
-     • E[K] = N·p assumes independence between frames. Real overruns cluster
-       (a GC pause or a network stall spans frames), so independence is the
-       OPTIMISTIC case — stated on stage.
+     • E[K] = N·p needs only the same miss probability on every frame, not
+       independence. Real overruns cluster (a GC pause or a network stall
+       spans frames), which changes how they fall, not their expected count:
+       stated on stage.
      • No employer architecture is shown. The topology is the generic
        multi-host layout every Level D device uses, and the numbers are
        illustrative unless cited.
@@ -483,7 +484,7 @@
           ctx.globalAlpha = op * nIn;
           ctx.fillStyle = h.rgba(AMB, nIn);
           ctx.font = "13px " + MONO;
-          ctx.fillText("assumes independent frames: real overruns cluster, so this is the optimistic case", 90, 400);
+          ctx.fillText("the average holds even when frames are not independent, but real overruns come in clusters", 90, 400);
           ctx.globalAlpha = op;
         }
 
@@ -689,7 +690,7 @@
           ctx.fillText("=  99.1%", 716, 248);
           ctx.fillStyle = h.rgba(MUTED, rIn);
           ctx.font = "13px " + MONO;
-          ctx.fillText("≈ 7,800 bad frames in a session", 640, 276);
+          ctx.fillText("≈ 7,700 bad frames in a session", 640, 276);
           ctx.globalAlpha = op;
         }
 
@@ -1039,7 +1040,7 @@
   }
 
   function build() {
-    var film = window.LabAnim.create("#lvd-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#lvd-film", { width: 960, height: 540, cover: 14 });
     sceneContract(film);
     sceneTail(film);
     sceneComposition(film);
@@ -1059,21 +1060,21 @@
         tex:
           "T_{\\text{transport}}=\\sum_i t_i \\;\\le\\; 150\\,\\text{ms}\\quad(\\text{Level C/D, qualified devices});\\qquad \\le 100\\,\\text{ms}\\ (\\text{new, fidelity S, 2026})",
         note:
-          "Transport delay is the total system processing time from a pilot primary-flight-control input until the motion, visual or instrument systems respond. Devices qualified under FAA 14 CFR Part 60 or EASA CS-FSTD(A) are held to 150 ms at Level C/D. EASA CS-FSTD Issue 1 (July 2026), the standard for initial qualification of new devices, sets 100 ms for motion, instruments and visual at its highest fidelity level. This is a gate, not a target: a device over the ceiling does not qualify, and hours flown on it do not count toward a type rating."
+          "Transport delay is the total system processing time from a pilot primary-flight-control input until the motion, visual or instrument systems respond. Devices qualified under EASA CS-FSTD(A) are held to 150 ms at Level C and D. EASA CS-FSTD Issue 1 (July 2026, applicable from 30 April 2028), the standard for initial qualification of new devices, sets 100 ms for motion, instruments and visual at its highest fidelity level. This is a gate, not a target: a device over the ceiling does not qualify, and hours flown on it do not count toward a type rating."
       },
       {
         h: "Why the mean is the wrong statistic",
         tex:
           "N=f\\cdot T_{\\text{session}}=60\\,\\text{Hz}\\times 4\\,\\text{h}=864{,}000\\ \\text{frames};\\qquad \\mathbb{E}[K]=N\\,p",
         note:
-          "A deadline is met or missed per frame, so the quantity that matters is the tail mass beyond the budget, not the average. At p = 10⁻⁵ a four-hour session still expects ~8.6 overruns; at p = 10⁻³ (a 99.9% success rate) it expects ~864. The independence assumption behind E[K] = Np is optimistic: GC pauses and network stalls take out consecutive frames, so real sessions cluster their failures."
+          "A deadline is met or missed per frame, so the quantity that matters is the tail mass beyond the budget, not the average. At p = 10⁻⁵ a four-hour session still expects ~8.6 overruns; at p = 10⁻³ (a 99.9% success rate) it expects ~864. E[K] = Np needs only that every frame has the same chance of missing its deadline, not independence. GC pauses and network stalls take out consecutive frames, so real sessions cluster their failures."
       },
       {
         h: "Composition across hosts",
         tex:
           "T_{\\text{frame}}=\\max_{i\\le n} T_i,\\qquad \\Pr[\\text{frame ok}]=\\prod_{i\\le n}\\Pr[T_i\\le \\tau]=0.999^{9}\\approx 0.991",
         note:
-          "A full-flight simulator is a distributed system: the frame closes when the slowest participant publishes, so latency composes as a maximum and reliability as a product. Nine hosts at three nines each yield ~99.1% clean frames, roughly 7,800 bad frames per four-hour session. This is why the deadline budget has to be allocated and enforced per host; a system-wide average is not something an engineer can design against."
+          "A full-flight simulator is a distributed system: the frame closes when the slowest participant publishes, so latency composes as a maximum and reliability as a product. Nine hosts at three nines each yield ~99.1% clean frames, roughly 7,700 bad frames per four-hour session. This is why the deadline budget has to be allocated and enforced per host; a system-wide average is not something an engineer can design against."
       },
       {
         h: "What to instrument",

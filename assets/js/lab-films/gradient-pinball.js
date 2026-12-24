@@ -88,7 +88,7 @@
 
   /* =============================== BUILD ============================== */
   function build(mount) {
-    var film = window.LabAnim.create(mount, { width: 960, height: 540 });
+    var film = window.LabAnim.create(mount, { width: 960, height: 540, cover: 81 });
 
     sceneHook(film);
     sceneUpdate(film);

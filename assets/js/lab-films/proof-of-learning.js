@@ -79,7 +79,7 @@
   }
 
   function build() {
-    var film = window.LabAnim.create("#pol-film", { width: 960, height: 540 });
+    var film = window.LabAnim.create("#pol-film", { width: 960, height: 540, cover: 12 });
     hook(film); pathPoint(film); proofObj(film); replay(film); asymmetry(film); securepol(film); signature(film);
     film.build();
     if (window.__LABDEBUG) window.__polFilm = film;
