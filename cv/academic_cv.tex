@@ -45,11 +45,13 @@
 
 \setlist[itemize]{itemsep=3pt, parsep=0pt, topsep=3pt, leftmargin=*}
 \setlist[enumerate]{itemsep=4pt, parsep=0pt, topsep=3pt, leftmargin=*, before=\raggedright}
-\definecolor{light}{gray}{0.55}
+\definecolor{light}{gray}{0.4}
 \newcommand{\spacedhrule}[2]{\vspace{#1}\hrule\vspace{#2}}
-\newcommand{\cvsection}[1]{\par\needspace{7\baselineskip}\vspace{0.45em}{\large\textbf{#1}}\par\vspace{0.1em}\hrule\vspace{0.35em}}
+% \addvspace: the same gap above a heading after a list and after a plain line.
+\newcommand{\cvsection}[1]{\par\addvspace{0.9em}\needspace{7\baselineskip}{\large\textbf{#1}}\par\vspace{0.35em}\hrule\vspace{0.35em}}
 \newcommand{\cvsub}[1]{\par\needspace{3\baselineskip}\vspace{0.2em}\textit{#1}\par}
-\long\def\entry#1#2#3#4{\par\needspace{4\baselineskip}\noindent\textbf{#1}\hfill{#2}\par\nopagebreak\noindent{#3}\par\nopagebreak#4\par\vspace{0.25em}}
+% \vspace{-\parskip} keeps title, institution and bullets together as one block.
+\long\def\entry#1#2#3#4{\par\needspace{4\baselineskip}\noindent\textbf{#1}\hfill{#2}\par\nopagebreak\vspace{-\parskip}\noindent{#3}\par\nopagebreak\vspace{-\parskip}#4\par\vspace{0.35em}}
 
 \begin{document}
 \sloppy
@@ -152,6 +154,8 @@ Researcher in AI and cyber security, working on \textbf{trustworthy AI for missi
   \item Second Prize, METU Computer Engineering graduation Demo Day (2014), for Clover.
 \end{itemize}
 
+% The current role on one page, under its heading.
+\needspace{22\baselineskip}
 \cvsection{INDUSTRY EXPERIENCE}
 
 \entry{Senior Software Engineer}{Oct 2023 -- Present}{Avion Full Flight Simulators, Nieuw-Vennep, Netherlands}{%
@@ -160,7 +164,7 @@ Researcher in AI and cyber security, working on \textbf{trustworthy AI for missi
   \item Principal developer of the Avion Cloud Environment, a platform to configure, monitor and diagnose simulator bus systems (SvelteKit, TypeScript, Python, gRPC, Redis, PostgreSQL).
   \item Built the Avion Debriefing System, which records a simulator training session (displays, cockpit camera, instructor station, audio) and then packages, encrypts and transfers it, and NavDB Sync, version control for simulator navigation databases.
   \item Lead the company's AI research and development: wrote the reference architecture (air-gapped on-prem LLMs, a governed cloud tier, edge deployment) and built Avion Assistant, an engineering-knowledge assistant in use by colleagues as a proof of concept, in which every answer is cited to its source page.
-  \item Building the governance service for the assistant's agents: approvals bound to the reviewed state, an outbound data boundary and a tamper-evident audit chain.
+  \item Building a governance service for engineering agents, a prototype on synthetic data so far: approvals bound to the state the reviewer saw and a tamper-evident audit chain. On a lab deployment, its outbound boundary decides which of the assistant's model calls may leave the company (if it cannot be reached, the call is logged and goes ahead).
 \end{itemize}}
 
 \entry{Software Team Lead}{Dec 2020 -- Jul 2021}{Havelsan, Ankara, Türkiye}{%
