@@ -34,7 +34,7 @@ sitemap: false
 - Peer reviewer for IEEE Access (2024–2025), ACM Transactions on Internet Technology (2026), the Arabian Journal for Science and Engineering (2025–2026) and the Turkish Journal of Electrical Engineering & Computer Sciences (2025), and reviewer for ICECI 2026 (International Conference on Emerging Computational Intelligence); programme committee member for NLPAICS 2026, the Second International Conference on Natural Language Processing and Artificial Intelligence for Cyber Security (University of Alicante).
 - Led a team of 14 engineers (development, QA, DevOps, support) delivering enterprise endpoint security software at Havelsan.
 - Built mission-control and ground-control software under hard-real-time, safety-critical constraints at STM Defence Technologies, after security software engineering at Comodo Cybersecurity from 2014 to 2019.
-- Made twelve animated explainers ({{ '/lab/' | absolute_url }}) of this research and of classic results in consensus, fault tolerance and optimisation. Each page names its sources.
+- Made twelve animated explainers ({{ '/lab/' | absolute_url }}) of this research and of classic results in consensus, fault tolerance and optimisation. Each page says what it rests on.
 
 ## Expertise
 
@@ -77,7 +77,7 @@ sitemap: false
 
 ## Research Lab
 
-Short narrated films. Each page says what the film shows (published research, engineering practice, an open question or other people's results) and lists its sources.
+Short narrated films. Each page says what the film shows (published research, engineering practice, an open question or other people's results) and what it rests on.
 {% assign lab = site.pages | sort: "url" %}
 {%- for pg in lab %}
 {%- if pg.url contains "/lab/" and pg.url != "/lab/" %}{% unless pg.url contains "embed" %}
@@ -94,7 +94,7 @@ Short narrated films. Each page says what the film shows (published research, en
 ## Optional
 
 - [Projects]({{ '/projects/' | absolute_url }}): Engineering and research projects.
-- [Avion Assistant]({{ '/projects/avion-assistant/' | absolute_url }}): case study of a retrieval-augmented engineering assistant the author designed and built alone, and the governance service for its agents; slides with company details removed.
+- [Avion Assistant]({{ '/projects/avion-assistant/' | absolute_url }}): case study of a retrieval-augmented engineering assistant the author designed and built alone, and the governance service for engineering agents; slides with company details removed.
 - [Talks]({{ '/talks/' | absolute_url }}): talks with their slides, starting with the 17 November 2026 talk on SecurePoL at the Department of Computer Engineering, Izmir Institute of Technology.
 - [Advisory & Service]({{ '/services/' | absolute_url }}): Technical advisory, speaking and research collaboration.
 - [Essays]({{ '/essays/' | absolute_url }}): Longer-form writing.

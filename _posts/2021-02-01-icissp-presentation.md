@@ -1,7 +1,7 @@
 ---
 title: "Presenting at ICISSP 2021: rare-event detection in a low-resource language"
 seo_title: "Presenting at ICISSP 2021"
-date: 2021-02-01
+date: 2021-02-13
 description: "The talk behind the ICISSP 2021 paper: what an agglutinative language does to keyword detection, and why false alarms decide whether a detector is used."
 categories: technical
 tags:
@@ -22,4 +22,4 @@ The first was that the hard part is not the detection step. Turkish is agglutina
 
 <figure class="note-figure"><img src="/images/cards/pub-2019-thesis-large.webp" alt="A stream of posts with a few words lit, above a bar for each day. One bar stands far over a dashed line." width="1200" height="630" loading="lazy" decoding="async"><figcaption>A drawing of the idea: words that name a target in a stream of posts, and the day it is named far more often than usual.</figcaption></figure>
 
-The second was which number to optimise. In a stream where genuine security events are rare, the false-positive term is multiplied by an enormous negative class, so it, rather than recall, decides whether anyone keeps using the system. We stated both criteria up front: detect the reference incident on the day it happened, and stay under thirty percent false positives across the fortnight that followed.
+The second was which number to optimise. Genuine security events are rare and ordinary posts are many, so even a small false-alarm rate fills the analyst's queue. That rate, more than the number of events found, decides whether anyone keeps using the system. We stated both criteria up front: detect the reference incident on the day it happened, and stay under thirty percent false positives across the fortnight that followed.

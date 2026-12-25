@@ -1058,9 +1058,9 @@
       {
         h: "The qualification ceiling",
         tex:
-          "T_{\\text{transport}}=\\sum_i t_i \\;\\le\\; 150\\,\\text{ms}\\quad(\\text{Level C/D, qualified devices});\\qquad \\le 100\\,\\text{ms}\\ (\\text{new, fidelity S, 2026})",
+          "T_{\\text{transport}}=\\sum_i t_i \\;\\le\\; 150\\,\\text{ms}\\quad(\\text{Level C/D, qualified devices});\\qquad \\le 100\\,\\text{ms}\\ (\\text{new devices, fidelity S, from 2028})",
         note:
-          "Transport delay is the total system processing time from a pilot primary-flight-control input until the motion, visual or instrument systems respond. Devices qualified under EASA CS-FSTD(A) are held to 150 ms at Level C and D. EASA CS-FSTD Issue 1 (July 2026, applicable from 30 April 2028), the standard for initial qualification of new devices, sets 100 ms for motion, instruments and visual at its highest fidelity level. This is a gate, not a target: a device over the ceiling does not qualify, and hours flown on it do not count toward a type rating."
+          "Transport delay is the total system processing time from a pilot primary-flight-control input until the motion, visual or instrument systems respond. Devices qualified under EASA CS-FSTD(A) are held to 150 ms at Level C and D. EASA CS-FSTD Issue 1 (July 2026, applicable from 30 April 2028), the standard for initial qualification of new devices, sets 100 ms for motion, instruments and visual at its highest fidelity level. This is a gate, not a target: a device over the ceiling does not qualify at that level."
       },
       {
         h: "Why the mean is the wrong statistic",

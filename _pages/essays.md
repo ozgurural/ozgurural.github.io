@@ -68,7 +68,7 @@ The watchmaker leaves with the box under his arm. In the square, the clerk catch
 
 <div class="ep-essay__rule" aria-hidden="true">⋯</div>
 
-A trained model also arrives without its workshop. The same weights can come from a long training run or a short download. Proof-of-learning tests whether recorded stretches of training can be reproduced within a protocol's tolerances. A watermark checks a different association: whether the model carries an embedded ownership mark. One is not a substitute for the other.
+A trained model also arrives without its workshop. The same weights can come from a long training run or a short download. Proof-of-Learning tests whether recorded stretches of training can be reproduced within a protocol's tolerances. A watermark checks a different association: whether the model carries an embedded ownership mark. One is not a substitute for the other.
 
 Our SecurePoL work brings those checks together against specified spoofing attacks. It does not make every history unforgeable or every mark impossible to remove. The useful question is which account survives a check the claimant cannot simply narrate around.
 
@@ -260,7 +260,7 @@ The protocol does not make the map accurate. It lets the travellers act together
     <h2 class="ep-essay__title" id="the-library-that-read-itself-title">The Library That Read Itself</h2>
   </header>
   <figure class="ep-essay__figure">
-    <img src="/images/essays/library.webp" srcset="/images/essays/library-800.webp 800w, /images/essays/library.webp 1280w" sizes="(min-width: 1024px) 784px, 92vw" alt="An old library reading room at night, an open ledger catalog covered in handwritten marginal notes under a green lamp" width="1280" height="853" loading="lazy" decoding="async">
+    <img src="/images/essays/library.webp" srcset="/images/essays/library-800.webp 800w, /images/essays/library.webp 1280w" sizes="(min-width: 1024px) 784px, 92vw" alt="An old library reading room at night, an open ledger catalogue covered in handwritten marginal notes under a green lamp" width="1280" height="853" loading="lazy" decoding="async">
   </figure>
   <div class="ep-essay__body" markdown="1">
 

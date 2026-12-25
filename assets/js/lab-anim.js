@@ -1279,7 +1279,7 @@
 
     // the author's open questions, not yet published
     "oracles-film":    "Open research direction of the author &middot; not yet published &middot; verifiable ML inference for decentralized oracles",
-    "jira-film":       "Open research direction of the author &middot; not yet published &middot; incentive-compatible coordination without a central planner"
+    "jira-film":       "Open research direction of the author &middot; not yet published &middot; can a market coordinate AI agents without a central planner?"
   };
 
   Film.prototype.build = function () {

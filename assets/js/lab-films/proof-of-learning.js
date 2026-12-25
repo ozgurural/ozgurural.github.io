@@ -230,7 +230,7 @@
       var eq = s.tex2("\\text{Each step: a small nudge from the data}", { px: 360, py: 92, size: "1.3rem", color: "#e8eef9" });
       s.write(eq, { at: 1.5, dur: 2.1 });
       lower(s, "A model is not born at the finish line. It walks there step by step. The path is the asset, not the endpoint.", 2.6, { maxWidth: "92%", px: 60 });
-    }, { subtitle: "PoL records the optimization transcript, not the result." });
+    }, { subtitle: "PoL records the optimisation transcript, not the result." });
   }
 
   /* ============== 3 — THE PROOF OBJECT ============== */
@@ -677,13 +677,13 @@
     if (!host || !window.katex) return;
     var blocks = [
       ["The proof", "\\mathcal{P}(f_{W_T}) = (\\mathbb{W},\\, \\mathbb{I},\\, \\mathbb{H},\\, \\mathbb{A})",
-        "Checkpoints, batch indices, batch signatures, and auxiliary info (hyperparameters, optimizer, architecture). A PoL is the <em>transcript</em> of SGD, not its endpoint (Jia et al., S&amp;P 2021)."],
+        "Checkpoints, batch indices, batch signatures, and auxiliary info (hyperparameters, optimiser, architecture). A PoL is the <em>transcript</em> of SGD, not its endpoint (Jia et al., S&amp;P 2021)."],
       ["Verification", "d_2(W'_{t+k},\\, W_{t+k}) \\le \\delta \\ \\wedge\\ Tr_{e,(q),k}",
         "Replay only the top-Q largest-magnitude updates per epoch: a reproduction-error check \\(d_2\\le\\delta\\) AND the reachability event \\(Tr\\) that the k forward steps actually land there. The slack \\(\\delta\\) absorbs hardware/software/optimizer nondeterminism."],
       ["Security", "\\mathbb{E}[C_{\\mathcal{A}}] \\ge \\mathbb{E}[C_{\\mathcal{T}}]\\ \\text{(design property)}",
         "Entropy of the process grows linearly in T, so \\(\\#\\text{paths}\\sim e^{\\Theta(T)}\\). This cost asymmetry is a <em>desideratum</em> (Jia 2021, Property 2), not a theorem, and was later shown bypassable (Zhang et al. 2022; Fang et al. 2023)."],
       ["SecurePoL", "\\text{Accept} \\iff (d_2\\le\\delta)\\ \\wedge\\ (\\mathcal{W}(f)=\\sigma)",
-        "The author combines a trajectory check with a watermark trained in during the logged run (feature triggers, sparse parameter perturbation, or an auxiliary head). A forger must address both checks; this is not a claim that every possible forgery requires genuine training (Ural &amp; Yoshigoe, IEEE Access 2025)."]
+        "SecurePoL combines a trajectory check with a watermark trained in during the logged run (feature triggers, sparse parameter perturbation, or an auxiliary head). A forger must address both checks; this is not a claim that every possible forgery requires genuine training (Ural &amp; Yoshigoe, IEEE Access 2025)."]
     ];
     var html = '<div class="lab-math__grid">';
     blocks.forEach(function (b) {

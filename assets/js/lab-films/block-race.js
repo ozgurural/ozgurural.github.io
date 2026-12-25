@@ -807,7 +807,7 @@
       html += '<div class="lab-math__item"><div class="lab-math__name">' + b[0] + '</div><div class="lab-math__eq">' +
         window.katex.renderToString(b[1], { throwOnError: false, displayMode: true }) + '</div><p class="lab-math__note">' + b[2] + '</p></div>';
     });
-    html += '</div><p class="lab-math__refs">Nakamoto (2008) §11 · Rosenfeld (2014) · Grunspan &amp; Pérez-Marco (2017) · Ural, <em>IEEE Access</em> 2023.</p>';
+    html += '</div><p class="lab-math__refs">Nakamoto (2008) §11 · Rosenfeld (2014) · Grunspan &amp; Pérez-Marco (2017) · Ural &amp; Yoshigoe, <em>IEEE Access</em> 2023.</p>';
     host.innerHTML = html;
     host.querySelectorAll(".lab-math__note").forEach(function (el) {
       el.innerHTML = el.innerHTML.replace(/\\\((.+?)\\\)/g, function (_, t) { try { return window.katex.renderToString(t, { throwOnError: false }); } catch (e) { return t; } });

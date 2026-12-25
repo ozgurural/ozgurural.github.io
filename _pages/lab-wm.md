@@ -3,7 +3,7 @@ permalink: /lab/model-heist/
 oembed: "/lab/model-heist/oembed.json"
 title: "Could This AI Be a Copy? Model Watermarks"
 description: "How a watermark too faint to see in any single weight can become detectable across thousands of them under an explicit statistical model. A cinematic Z-test explainer."
-excerpt: "Spread a faint statistical signature across k weights, read it back through fine-tuning noise with a matched filter, and watch detection power rise as √k."
+excerpt: "Spread a faint statistical signature across k weights, read it back through fine-tuning noise with a matched filter, and watch the effect size grow as √k."
 eyebrow: "ML security · Model provenance"
 sitemap: true
 header:

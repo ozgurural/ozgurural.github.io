@@ -23,7 +23,7 @@ header:
   <p class="lab-card__lead">A stolen model runs inside someone else&rsquo;s product. How does its owner show it is theirs? This film compares three kinds of <strong>model watermark</strong>, where the signature is trained into the model itself: <strong>black-box</strong> (answers to a set of secret inputs), <strong>white-box</strong> (a sparse pattern in the weights), and <strong>architecture-level</strong> (a non-intrusive auxiliary head). It ends on the weakness they share, and on tying the mark to the training record. A companion to <a href="/lab/model-heist/"><em>Could this AI be a copy?</em></a></p>
   <div class="lab-card__usecase">
     <strong>Sources:</strong>
-    <span>The author&rsquo;s <a href="/publication/2025-secureproofoflearning">SecurePoL paper</a> (Ural &amp; Yoshigoe, IEEE Access 2025) and <a href="https://commons.erau.edu/edt/905/">dissertation</a>, which train one design from each of the three watermark families under one regime and compare them; trigger sets follow <a href="https://www.usenix.org/conference/usenixsecurity18/presentation/adi">Adi et al. (2018)</a>. The examples in the film are illustrations, not a shared benchmark.</span>
+    <span>My <a href="/publication/2025-secureproofoflearning">SecurePoL paper</a> (Ural &amp; Yoshigoe, IEEE Access 2025) and <a href="https://commons.erau.edu/edt/905/">dissertation</a>, which train one design from each of the three watermark families under one regime and compare them; trigger sets follow <a href="https://www.usenix.org/conference/usenixsecurity18/presentation/adi">Adi et al. (2018)</a>. The examples in the film are illustrations, not a shared benchmark.</span>
   </div>
   <p class="lab-film__alt">Part of the model-ownership series. Start with <a href="/lab/training-fingerprint/">SecurePoL</a>, the research it comes from.</p>
   <aside class="lab-lvd__facts" aria-label="At a glance">
@@ -31,7 +31,7 @@ header:
     <dl>
       <div><dt>3</dt><dd>Watermark families compared, one design each, trained under one regime.</dd></div>
       <div><dt>0.00 / 0.58 / 0.03</dt><dd>Points of accuracy lost by the black-box, white-box and auxiliary-head designs.</dd></div>
-      <div><dt>17.3 / 0.6 / 11%</dt><dd>Extra training time of the same three.</dd></div>
+      <div><dt>17.3 / 0.6 / 10.7%</dt><dd>Extra training time of the same three.</dd></div>
       <div><dt>Black-box</dt><dd>Secret trigger inputs: needs only queries and answers.</dd></div>
       <div><dt>White-box</dt><dd>A sparse pattern in the weights: needs the weights.</dd></div>
       <div><dt>Auxiliary head</dt><dd>Can be pruned; SecurePoL pairs it with a training-record check.</dd></div>

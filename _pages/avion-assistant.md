@@ -24,7 +24,7 @@ The answer to most engineering questions is already written down, spread over fi
 - **Reranking to the five passages that answer.** A cross-encoder reads each candidate against the question and keeps five. For the questions everyone tries first, passages checked by hand are placed first and marked as verified.
 - **Sources before the answer.** The five source cards appear before the first word of the answer; the answer streams in with numbered citations, and a click opens the original page beside the conversation with the passage highlighted. A "not indexed" list names every file left out, and why.
 - **A second model in reserve.** When one model is busy or out of quota, the next one answers.
-- **What leaves the building.** Documents, the index, search and reranking stay on company machines. Files that contain credentials have them removed before indexing, or are held back. Only a question and five passages may go to a hosted model. On the lab deployment the outbound boundary, described below, decides whether they may, and restricted content is answered by a local model and marked as such.
+- **What leaves the building.** Documents, the index, search and reranking stay on company machines. Files that contain credentials have them removed before indexing, or are held back. Only a question and five passages may go to a hosted model. On the lab deployment the outbound boundary, described below, decides whether they may, and restricted content is answered by a local model and marked as such; if the boundary cannot be reached, the call is logged and goes ahead.
 
 The stack: Python, FastAPI and an embedded Qdrant index on the server, embeddings and reranking on CPU through ONNX Runtime, BM25, a SQLite ledger, and a SvelteKit and TypeScript interface served from the same port, so there is nothing to install.
 
@@ -32,9 +32,9 @@ The stack: Python, FastAPI and an embedded Qdrant index on the server, embedding
 
 Most of what made the retrieval good came from measuring things that looked fine. Nothing below was visible as an error.
 
-- **The embedding model was reading less than half of every passage.** Embedding a long passage, then only its first *n* characters, shows where the two vectors become identical: everything after that point is ignored. The first model stopped at about 700 characters, and passages were 1,500. Semantic search had only ever seen the opening of each passage; the keyword search, which reads all of it, had been covering for it. The fix was a model that reads about 3,100 characters, at a third of the size and with the same vector length, so the index kept its shape. <a href="/posts/2026/12/embedding-model-half-a-passage/">The full story, with a check you can run on your own model</a>.
+- **The embedding model was reading less than half of every passage.** Embedding a long passage, then only its first *n* characters, shows where the two vectors become identical: everything after that point is ignored. The first model stopped at about 700 characters, and passages were then 1,500. Semantic search had only ever seen the opening of each passage; the keyword search, which reads all of it, had been covering for it. The fix was a model that reads about 3,100 characters, at a third of the size and with the same vector length, so the index kept its shape. <a href="/posts/2026/12/embedding-model-half-a-passage/">The full story, with a check you can run on your own model</a>.
 - **Parallel embedding had never run.** The setting meant "all cores" when it was 0, and the code tested it as true or false, so every ingestion the project had run was single-process. A benchmark had reported a 1.75 times speed-up for that setting, but its input was smaller than one batch, so there was nothing to split: it was measuring nothing. Re-measured on real passages, multiprocessing lost outright, and the gain that held up was threading inside one process.
-- **A fixed set of questions scores each release.** Every question names the document that must come first. The release that added reranking put the right document first for 12 of 12 questions; the run before it managed 9 of 12, against easier expectations.
+- **A fixed set of questions scores each release.** Every question names the document that must come first. The release that added reranking put the right document first for 12 of 12 questions; the run before it managed 9 of 12, and the targets were easier then.
 
 ## Shipping without breaking it
 
@@ -42,7 +42,7 @@ Colleagues use it every day, so the live service has to keep working through eve
 
 ## What happens to feedback
 
-Of the first twenty ratings, four came with a note, and every fix that survived review came from one of those four; two ratings contradicted each other on the same answer. A loop tuned to agree with the ratings would have learned the noise and reported that it was improving. So every reported answer is asked again on each new build. If the source someone complained about comes back, the question shows as regressed and the check fails.
+Of the first twenty ratings, four came with a note, and every fix that survived review came from one of those four; two ratings contradicted each other on the same answer. A loop tuned to agree with the ratings would have learned the noise and reported that it was improving. So the question behind every reported answer is asked again on each new build. If the source someone complained about comes back, the question shows as regressed and the check fails.
 
 When a rating comes with a note, a model judges the complaint from the retrieved passages alone. It has to quote the sentence its verdict rests on, and the quote is checked against the retrieved text, because a model asked to copy a sentence will sometimes invent one. On the real reports the judge was wrong once: the answer and the judge had each picked one row of a spreadsheet that could not answer the question. So the tools sort, replay and propose, and a person decides what is merged. The interface says "addressed", never "fixed". <a href="/posts/2026/12/twenty-ratings/">More on what twenty ratings were worth</a>.
 
@@ -56,7 +56,7 @@ The next step is assistants that act: agents that propose changes to engineering
 - **Restore and impact.** When a file version is replaced or restored, the service lists which test results and approvals no longer apply.
 - **A record that shows tampering.** Proposals, reviews, checks, approvals and outbound decisions are kept in a hash chain that can be verified.
 
-The data is synthetic and the rules are first research designs, not reviewed decisions; no accuracy is claimed yet. Measuring the admissibility decisions needs reference decisions from an engineer who knows simulator qualification, and that review is the next step.
+Apart from the outbound boundary, the service runs on synthetic data, and its rules are first research designs, not reviewed decisions; no accuracy is claimed yet. Measuring the admissibility decisions needs reference decisions from an engineer who knows simulator qualification, and that review is the next step.
 
 ## Related
 

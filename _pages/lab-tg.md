@@ -2,7 +2,7 @@
 permalink: /lab/block-race/
 oembed: "/lab/block-race/oembed.json"
 title: "Block Race: Nakamoto Consensus"
-description: "Why '6 confirmations' is a probability, not a promise. A walk through the double-spend math of Bitcoin's whitepaper §11."
+description: "Why '6 confirmations' is a probability, not a promise. A walk through the double-spend maths of Bitcoin's whitepaper §11."
 excerpt: "Consensus is a race, not a vote. Watch the gambler's-ruin core, Satoshi's Poisson head-start, and why the attacker's size, not your patience, sets your risk."
 eyebrow: "Blockchain · Nakamoto consensus"
 sitemap: true
@@ -33,7 +33,7 @@ header:
   <details class="lab-reveal" open>
     <summary>The idea, in detail</summary>
     <p><strong>Consensus is a race, not a vote.</strong> Bitcoin has no authority that decides which history is true. Nodes follow the valid chain with the most accumulated proof of work. Each block discovery is modelled as a weighted race whose win probability equals a miner's share of total hashrate, so an attacker with fraction <em>q</em> of the network mines the next block with probability <em>q</em>.</p>
-    <p><strong>Falling behind is a gambler's ruin.</strong> Model the honest chain's lead over the attacker as a biased random walk: +1 when honest mines (probability <em>p</em>), −1 when the attacker mines (probability <em>q = 1−p</em>). The probability an attacker currently <em>z</em> blocks behind ever catches up is the classic ruin result <em>(q/p)<sup>z</sup></em> for q&lt;p, exact geometric decay, and certainty (=1) once q ≥ p. Honest majority is not a slogan; it is the condition that makes the series converge.</p>
+    <p><strong>Falling behind is a gambler's ruin.</strong> Model the honest chain's lead over the attacker as a biased random walk: +1 when an honest miner mines (probability <em>p</em>), −1 when the attacker mines (probability <em>q = 1−p</em>). The probability an attacker currently <em>z</em> blocks behind ever catches up is the classic ruin result <em>(q/p)<sup>z</sup></em> for q&lt;p, exact geometric decay, and certainty (=1) once q ≥ p. Honest majority is not a slogan; it is the condition that makes the series converge.</p>
     <p><strong>Satoshi's refinement: the attacker had a head start.</strong> While honest miners publish <em>z</em> blocks, the attacker has been mining privately for the same elapsed time. Because hashing is memoryless, their secret block count is taken to be Poisson with mean <em>λ = zq/p</em>. Condition on that count and sum the gambler's-ruin tails to get the whitepaper's closed form, <em>P(z) = 1 − Σ Poisson(k;λ)·(1 − (q/p)<sup>z−k</sup>)</em>. <strong>This Poisson step is an approximation</strong>, fixing the honest window at its mean, so it <em>understates</em> the true risk: against a 10% attacker at six blocks, 0.024% where the exact count (Negative-Binomial) gives 0.059% (Grunspan and Pérez-Marco, 2017).</p>
     <p><strong>The exponent's base is the adversary, not your patience.</strong> At z = 6, the reversal probability is 0.024% against a 10% attacker but 13.2% against a 30% attacker, a ~544× jump for a 3× change in adversary size. For a risk under 0.1%, the whitepaper's formula asks for 5 confirmations against a 10% miner and 24 against a 30% one; the exact count asks for 6 and 32. Security grows exponentially in z, but the base q/p is set by who you're racing, and finality is forever probabilistic, never absolute.</p>
   </details>

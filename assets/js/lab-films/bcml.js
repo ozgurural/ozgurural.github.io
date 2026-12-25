@@ -800,7 +800,7 @@
         h: "Rewarding the improvement you caused",
         tex: "b_t = b_{t-1} + L\\big(h_{t-1},D\\big) - L\\big(h_t,D\\big)",
         note:
-          "From the Sharing Updatable Model framework's prediction-market incentive: a contributor's balance moves by how much their update reduced the loss on a held-out set D. Volume earns nothing; noise earns a negative term. A second mechanism (deposit, refund, take) requires a stake d when submitting data, refunds it after a waiting period (t ≥ 7 days) if the data holds up, and forfeits it when the model's prediction disagrees with the submitted label. In simulation the good and bad populations separate: honest balances grow, dishonest ones drain to zero, and model accuracy is preserved."
+          "From the Sharing Updatable Model framework's prediction-market incentive: a contributor's balance moves by how much their update reduced the loss on a held-out set D. Volume earns nothing; noise earns a negative term. A second mechanism (deposit, refund, take) requires a stake d when submitting data, refunds it after a waiting period (t ≥ 7 days) if the data holds up, and can take part of it when the model's prediction disagrees with the submitted label. In simulation the good and bad populations separate: honest balances grow, dishonest ones drain to zero, and model accuracy is preserved."
       },
       {
         h: "The measured limits",
