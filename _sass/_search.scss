@@ -145,8 +145,6 @@
 
 .search-results__item--suggestion a {
   border-top: 0;
-  border-left: 3px solid var(--global-link-color);
-  padding-left: calc(1rem - 3px);
   position: relative;
 
   &::after {

@@ -101,7 +101,7 @@
         ctx.shadowBlur = 0;
         
         ctx.fillStyle = RED; ctx.font = "bold 16px 'JetBrains Mono'";
-        ctx.fillText("CONSENSUS WALL", 475, 405);
+        ctx.fillText("CONSENSUS WALL", 520, 118);
 
         // Advanced API Packets (Glowing streaks bouncing)
         if (lt > 5) {

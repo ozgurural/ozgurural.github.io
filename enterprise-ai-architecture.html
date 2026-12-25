@@ -9206,10 +9206,11 @@ body.stack-focus #stack-view {
   padding: .7rem 1.4rem; background: rgba(8,12,20,.86); backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255,255,255,.08); font-family: 'Inter', system-ui, sans-serif; }
 .demo-bar a.demo-home { color: #e6edf6; text-decoration: none; font-weight: 600; font-size: .92rem;
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 24px; }
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 24px; white-space: nowrap; }
 .demo-bar a.demo-home:hover { color: #22d3ee; }
 .demo-bar .demo-tag { margin-left: auto; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
   color: #93a4b8; }
+@media (max-width: 360px) { .demo-bar .demo-tag { display: none; } }
 body.architecture-focus { overflow-x: hidden; }
 .arch-note { max-width: 62rem; margin: 1.1rem auto 0; padding: 0 1.4rem; color: #93a4b8;
   font: 400 .9rem/1.55 'Inter', system-ui, sans-serif; }
@@ -9330,14 +9331,35 @@ body.architecture-focus { overflow-x: hidden; }
   body.architecture-focus #architecture-view .arch-diagram-wrap { height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 10px 16px 14px !important; }
   body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical { width: 100% !important; min-width: 0 !important; height: var(--arch-v-h, 640px) !important; min-height: 0 !important; }
   body.architecture-focus #architecture-view .arch-diagram-wrap.is-vertical .arch-diagram-hint { display: none !important; }
-  #architecture-view .arch-drawer .arch-drawer-icon { display: none !important; }
-  #architecture-view .arch-drawer .arch-drawer-desc { font-family: 'Inter', system-ui, sans-serif !important; font-style: normal !important; font-size: 0.95rem !important; line-height: 1.5 !important; }
-  #architecture-view .arch-drawer .arch-drawer-header { padding-left: 18px !important; padding-right: 52px !important; }
   body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .zone-label-svg { font-size: 10px !important; letter-spacing: 0.8px !important; }
   body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .arch-node { width: 230px !important; max-width: 74% !important; min-width: 0 !important; }
   body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .arch-node[data-arch-node="local-llm"],
   body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .arch-node[data-arch-node="api-llm"] { width: 48% !important; max-width: 48% !important; }
 }
+/* The drawer reads the same at every width: upright type, and no column given to an icon. */
+#architecture-view .arch-drawer .arch-drawer-icon { display: none !important; }
+#architecture-view .arch-drawer .arch-drawer-desc { font-family: 'Inter', system-ui, sans-serif !important; font-style: normal !important; font-size: 0.95rem !important; line-height: 1.5 !important; }
+#architecture-view .arch-drawer .arch-drawer-header { padding-left: 18px !important; padding-right: 52px !important; }
+/* Between a phone and a laptop the boxes do not fit side by side (at 768 they
+   covered each other by 78px), so a tablet gets the phone's diagram: one lane,
+   top to bottom. ARCH_VERTICAL_QUERY in the script carries the same width. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  body.architecture-focus #architecture-view .arch-diagram-wrap { height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 10px 16px 14px !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical { width: min(100%, 640px) !important; min-width: 0 !important; margin-inline: auto !important; height: var(--arch-v-h, 640px) !important; min-height: 0 !important; }
+  body.architecture-focus #architecture-view .arch-diagram-wrap.is-vertical .arch-diagram-hint { display: none !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .zone-label-svg { font-size: 11px !important; letter-spacing: 0.8px !important; }
+  body.architecture-focus #architecture-view .arch-diagram-canvas.is-vertical .arch-node { width: 230px !important; max-width: 74% !important; min-width: 0 !important; }
+}
+/* On a small laptop the boxes touched. */
+@media (min-width: 1101px) and (max-width: 1365px) {
+  #architecture-view .arch-node, #arch-nodes-layer .arch-node { max-width: 144px !important; }
+}
+/* The step being shown is the brightest of the five, not the one behind a glow. */
+#architecture-view .arch-phase-bar--slim .arch-phase::after { content: none !important; }
+#architecture-view .arch-phase-bar--slim .arch-phase.is-active,
+#architecture-view .arch-phase-bar--slim .arch-phase.is-tour-active { background: rgba(34, 211, 238, 0.1) !important; box-shadow: inset 0 -2px 0 #22d3ee !important; }
+#architecture-view .arch-phase-bar--slim .arch-phase.is-active .arch-phase__title,
+#architecture-view .arch-phase-bar--slim .arch-phase.is-tour-active .arch-phase__title { color: #fff !important; }
 </style>
 </head>
 <body>
@@ -9349,9 +9371,6 @@ body.architecture-focus { overflow-x: hidden; }
 <section id="architecture-view">
 <div class="arch-hero arch-hero--restrained">
     <div class="arch-hero__row">
-        <button aria-label="Back to Home" class="detail-back-inline" onclick="location.href='/'" title="Back to Home" type="button">
-            <i aria-hidden="true" class="fa-solid fa-arrow-left"></i>
-        </button>
         <span class="arch-hero__eyebrow">AI strategy and reference architecture · Avion</span>
     </div>
     <h1 class="arch-hero__title arch-hero__title--serif">
@@ -9440,7 +9459,7 @@ body.architecture-focus { overflow-x: hidden; }
         </article>
     </div>
 </section>
-<p class="arch-note">The diagram above shows only what is built. <a href="/projects/#proposed-applied-ai-workflows">Projects</a> documents the evidence and the proposed workflows.</p>
+<p class="arch-note">The diagram above shows only what is built. <a href="/projects/#proposed-ai-workflows">Projects</a> documents the evidence and the proposed workflows.</p>
 <div class="arch-step-nav" id="arch-step-nav" style="display:none">
 <button aria-label="Previous step" class="arch-step-btn" id="arch-prev-btn" onclick="archStepNav(-1)" title="Previous step" type="button">
 <i aria-hidden="true" class="fa-solid fa-chevron-left"></i>
@@ -9549,10 +9568,10 @@ body.architecture-focus { overflow-x: hidden; }
             'agents':    { x: 0, y: 64, w: 100, h: 34, label: 'Agent changes · governance service, built on synthetic data' }
         };
 
-        // Phones draw the diagram top to bottom, one lane at a time (the lane of
+        // Phones and tablets draw the diagram top to bottom, one lane at a time (the lane of
         // the selected scenario), in canvas pixels so nothing is stretched.
         // [column as a share of the width, row]
-        const ARCH_VERTICAL_QUERY = window.matchMedia('(max-width: 720px)');
+        const ARCH_VERTICAL_QUERY = window.matchMedia('(max-width: 1100px)');
         const ARCH_LAYOUT_V = {
             'task-agent':    [0.5, 0], 'rag-db': [0.5, 1], 'sanitizer': [0.5, 2],
             'local-llm':     [0.26, 3], 'api-llm': [0.74, 3],
@@ -9606,9 +9625,9 @@ body.architecture-focus { overflow-x: hidden; }
                   dataIn: ['The question and five passages'], dataOut: ['Allow, or refuse and send the call to the local model', 'Its decision, into the record'],
                   controls: ['Fail-open if it cannot be reached: the call is logged and goes ahead, a proof-of-concept choice a production deployment would reverse'] },
                 { id: 'api-llm', title: 'Hosted model', zone: 'questions', status: 'use', tier: 'tier2', color: '#4facfe', icon: 'fa-cloud-arrow-up', scenarios: ['ask-public'],
-                  desc: 'Only a question and five public passages may leave the company, and nothing else: no document, no index. Which provider is used is not stated here.',
+                  desc: 'Only a question and five passages may leave the company, and nothing else: no document, no index. On the lab deployment the boundary first checks that they are public. Which provider is used is not stated here.',
                   responsibilities: ['Write the answer from the five passages', 'Cite each claim to a passage'],
-                  dataIn: ['A question and five public passages'], dataOut: ['An answer with numbered citations'],
+                  dataIn: ['A question and five passages'], dataOut: ['An answer with numbered citations'],
                   controls: ['Allowed by the outbound boundary first', 'When one model is busy or out of quota, the next answers'] },
                 { id: 'local-llm', title: 'Local model', zone: 'questions', status: 'lab', tier: 'tier1', color: '#06d6a0', icon: 'fa-server', scenarios: ['ask-restricted'],
                   desc: 'Restricted content is answered by a model on company machines, and the answer says so. On the lab deployment this is where the boundary sends what it refuses to let leave.',
@@ -9680,7 +9699,7 @@ body.architecture-focus { overflow-x: hidden; }
         };
         const ARCH_TIER_LONG = {
             tier1: 'Stays on company machines',
-            tier2: 'Leaves the company: a question and five public passages only',
+            tier2: 'Leaves the company: a question and five passages, nothing else',
             cross: 'Control and record'
         };
 
@@ -9700,7 +9719,7 @@ body.architecture-focus { overflow-x: hidden; }
                 title: 'Restricted sources stay inside',
                 accent: '#06d6a0',
                 modeLabel: 'At work on the lab deployment since November 2026',
-                businessStory: 'The same question, but one of the five passages is restricted. The boundary refuses the hosted call, and a model on company machines answers instead, marked as such. The question and its passages stay inside.',
+                businessStory: 'The same question, but one of the five passages is restricted. The boundary refuses the hosted call, and a model on company machines answers instead, marked as such. The question and its passages stay inside, unless the boundary cannot be reached: then the call is logged and goes ahead.',
                 story: 'Assistant -> hybrid search and reranking -> outbound boundary (a restricted source) -> local model -> engineer checks the cited pages -> ledger.'
             },
             'agent-change': {
@@ -9746,7 +9765,7 @@ body.architecture-focus { overflow-x: hidden; }
             'task-agent': 'An engineer asks in plain English. Sources come first, the answer streams in with citations.',
             'rag-db': 'Meaning search and keyword search, fused by rank; a cross-encoder keeps five passages.',
             'sanitizer': 'Reads the restriction on every source and refuses a hosted call for anything not public.',
-            'api-llm': 'Only a question and five public passages leave the company.',
+            'api-llm': 'Only a question and five passages leave the company.',
             'local-llm': 'Restricted content is answered on company machines, and the answer says so.',
             'reviewer': 'Every answer can be checked against its page, one click away.',
             'audit-log': 'Every question, model call and rating is kept; reported answers are replayed on each build.',
@@ -10706,6 +10725,8 @@ body.architecture-focus { overflow-x: hidden; }
             }
             updateDrawer();
             positionDrawer();
+            // a keyboard goes into the drawer; a pointer's focus stays where it clicked
+            if (drawer && !wasOpen && drawerOpener?.matches?.(':focus-visible')) drawer.querySelector('.arch-drawer-close')?.focus({ preventScroll: true });
         }
 
         function closeDrawer() {

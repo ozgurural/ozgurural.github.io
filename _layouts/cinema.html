@@ -113,6 +113,9 @@
       .cin-hint { top: 6px; font-size: 11px; padding: 6px 10px; }
       .cin-time { font-size: 10px; min-width: 8ch; }
     }
+    /* On an upright phone the bar to drag was 83px wide, 28 at 320. Play starts
+       a finished film again, so the replay button gives its place to the bar. */
+    @media (max-width: 480px) { .cin-btn[data-act="replay"] { display: none; } }
   </style>
   <script type="importmap">
     { "imports": { "three": "{{ '/assets/vendor/three/build/three.module.js' | relative_url }}",
