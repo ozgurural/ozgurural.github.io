@@ -6,13 +6,20 @@ author_profile: true
 description: "Field notes and personal posts by Dr. Ozgur Ural, grouped by tag."
 ---
 
-{% include base_path %}
-{% include group-by-array collection=site.posts field="tags" %}
+{% capture names %}{% for t in site.tags %}{{ t[0] | downcase }}#{{ t[0] }}|{% endfor %}{% endcapture %}
+{% assign names = names | split: "|" | sort %}
 
-{% for tag in group_names %}
-  {% assign posts = group_items[forloop.index0] %}
-  <h2 id="{{ tag | slugify }}" class="archive__subtitle">{{ tag }}</h2>
-  {% for post in posts %}
-    {% include archive-single.html %}
+<nav class="ep-pub-nav" aria-label="Tags">
+  {% for n in names %}{% assign tag = n | split: "#" | last %}<a href="#{{ tag | slugify }}" class="ep-pub-nav__pill">{{ tag }} <span class="count">{{ site.tags[tag].size }}</span></a>
   {% endfor %}
+</nav>
+
+{% for n in names %}{% assign tag = n | split: "#" | last %}
+<section class="ep-tag" id="{{ tag | slugify }}">
+  <h2>{{ tag }}</h2>
+  <ul>
+    {% for post in site.tags[tag] %}<li><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | strip_html | strip }}</a> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %Y" }}</time></li>
+    {% endfor %}
+  </ul>
+</section>
 {% endfor %}

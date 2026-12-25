@@ -7,10 +7,6 @@ permalink: /posts/2025/09/metu-urla-marmaris-sailing/
 categories: life
 tags:
   - sailing
-  - race
-  - METU
-  - Marmaris
-  - Urla
 
 picture: note-sailing
 ---
