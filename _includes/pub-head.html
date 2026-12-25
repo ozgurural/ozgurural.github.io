@@ -1,9 +1,11 @@
 {%- comment -%}
   The top of a publication's own page: who wrote it, where it appeared, and the
   ways to it. Someone arriving from a search or a CV met the venue and nothing
-  else, with the paper, code and film links at the foot of the page.
+  else, with the paper, code and film links at the foot of the page. Its film,
+  or the drawing of its idea, stands beside them.
 {%- endcomment -%}
-<div class="pub-head">
+<div class="pub-head{% if page.film.image or page.picture %} pub-head--pictured{% endif %}">
+  <div>
   {% if page.author_list %}
   <p class="pub__authors">
     {%- for a in page.author_list -%}
@@ -21,4 +23,7 @@
     {%- if page.slides -%}<a href="{{ page.slides | relative_url }}">Slides</a>{%- endif -%}
     {%- if page.bibkey -%}<a href="#cite-this-work">Cite</a>{%- endif -%}
   </p>
+  </div>
+  {% if page.film.image %}<a class="pub__media" href="{{ page.film.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/cards/' | append: page.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async"><span class="media__badge media__badge--play">Film · {{ page.film.length }}</span></a>
+  {% elsif page.picture %}<div class="pub__media"><img src="{{ '/images/cards/' | append: page.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async"></div>{% endif %}
 </div>

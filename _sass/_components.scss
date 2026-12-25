@@ -674,6 +674,10 @@ a.pub__media--still { cursor: pointer; }
 /* The same facts at the top of a publication's own page (_includes/pub-head.html) */
 .pub-head { margin: -0.4rem 0 2rem; }
 .pub-head .pub__authors, .pub-head .pub__venue { font-size: 1rem; }
+.pub-head--pictured { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.25rem 2rem; align-items: start; }
+.pub-head--pictured .pub__media::after { content: none; }
+.pub-head--pictured .pub__links { margin-top: 0.75rem; }
+@media (max-width: 640px) { .pub-head--pictured { grid-template-columns: minmax(0, 1fr); } }
 
 /* --------------------------------------------------------------------------
    Publications category jump bar
