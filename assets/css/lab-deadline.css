@@ -30,3 +30,12 @@
 .deadline-table td:nth-child(2)::before{content:"Potential gain"}
 .deadline-table td:nth-child(3)::before{content:"Evidence needed"}
 }
+/* On a wide page the experiment is an instrument as wide as the film: two dials,
+   two switches and four readings in a row, over a trace that uses the room. */
+@media(min-width:1180px){
+.page__content .lab-card.lab-experiment>.deadline-lab{max-width:none}
+.deadline-lab{padding:1.6rem 1.8rem}
+.deadline-lab>p{max-width:75ch}
+.deadline-controls{grid-template-columns:1.1fr 1.1fr 1fr 1fr;gap:1.2rem 2rem;align-items:center}
+.deadline-metrics{grid-template-columns:repeat(4,1fr);gap:1.2rem 2rem}
+}
