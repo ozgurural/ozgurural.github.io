@@ -40,6 +40,8 @@
     "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/main.min.js\" -- npm run build:js",
     "build:js": "npm run uglify",
     "build:og": "node scripts/build-og.js",
+    "build:previews": "node scripts/build-previews.js",
+    "build:deck-pdf": "node scripts/build-deck-pdf.js",
     "build:narration": "node scripts/extract-narration.js && python scripts/generate-narration.py",
     "build:film-video": "node scripts/build-film-video.js",
     "render:cinema": "node scripts/render-cinema.js",

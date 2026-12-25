@@ -272,6 +272,8 @@ html.print .deck-exit, .overview .deck-exit { display: none; }
 	.deck-exit { opacity: 1; }
 	.hint { opacity: 1; top: calc(50% + 28.125vw + 18px); bottom: auto; width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 }
+@media (orientation: landscape) { .hint__turn { display: none; } }
+@media (orientation: landscape) and (max-height: 500px) { .hint { top: auto; bottom: 12px; } }
 /* Less motion: a slide arrives as its press leaves it. */
 html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
 html.still [data-anim] { opacity: 1; }
@@ -1000,7 +1002,7 @@ html.print .slide [style] .pic{ animation: none; }
 	<div class="part-tag crumbs"><span>Question</span><span>Background</span><span>Problem</span><span>Method</span><span class="on">Evidence</span><span>Limits</span></div>
 	<div class="head">
 		<div class="kicker" data-anim="left">Results · does it stop attacks?</div>
-		<h2 class="h2" data-anim="up" style="--d:.15s">Attacks that passed one check<br><span class="grad">were stopped by the other</span></h2>
+		<h2 class="h2" data-anim="up" style="--d:.15s">Attacks that passed one check<br><span class="grad">failed the other, or lost accuracy</span></h2>
 	</div>
 	<table class="atk" data-anim="up" style="--d:.35s">
 		<thead><tr><th>What the attacker tried</th><th>Stopped by</th><th>What happened</th></tr></thead>
@@ -1022,7 +1024,7 @@ html.print .slide [style] .pic{ animation: none; }
 	<div class="part-tag crumbs"><span>Question</span><span>Background</span><span>Problem</span><span>Method</span><span class="on">Evidence</span><span>Limits</span></div>
 	<div class="head">
 		<div class="kicker" data-anim="left">Results · what the protection costs</div>
-		<h2 class="h2" data-anim="up" style="--d:.15s">All three stayed well inside<br><span class="grad">the budgets set in advance</span></h2>
+		<h2 class="h2" data-anim="up" style="--d:.15s">All three stayed inside<br><span class="grad">the budgets set in advance</span></h2>
 	</div>
 	<div class="charts">
 		<div class="chart" data-anim="up" style="--d:.35s">
@@ -1065,7 +1067,7 @@ html.print .slide [style] .pic{ animation: none; }
 		</tbody>
 	</table>
 	<div class="answers">
-		<div class="card"><span class="pill ok"><svg class="i"><use href="#i-check"/></svg>H1 supported</span><p>Each check caught what the other missed, and an attack on both broke the trail first.</p></div>
+		<div class="card"><span class="pill ok"><svg class="i"><use href="#i-check"/></svg>H1 supported</span><p>Each check caught what the other missed. Under an attack on both, either the secret held or the trail broke first.</p></div>
 		<div class="card"><span class="pill ok"><svg class="i"><use href="#i-check"/></svg>H2 supported</span><p>Worst case 0.58 points of accuracy and 17% more training time; the honest owner always passed; the proof stayed under 12 MB.</p></div>
 	</div>
 	<p class="src note"><sup>*</sup> Against an attacker without the owner's key. On one benchmark (CIFAR-10, ResNet-20), for the attacks tested. Five seeds per configuration: the mark did not change where training ends up.</p>
@@ -1255,7 +1257,7 @@ html.print .slide [style] .pic{ animation: none; }
 	const notes = el('div', 'notes');
 	document.body.append(notes);
 	const hint = el('div', 'hint');
-	hint.innerHTML = matchMedia('(pointer: coarse)').matches ? 'Tap for the next step, swipe right to go back.<br>Turn the phone sideways for a larger slide.' : '<kbd>→</kbd> next <kbd>←</kbd> back <kbd>F</kbd> full screen <kbd>O</kbd> overview, or click';
+	hint.innerHTML = matchMedia('(pointer: coarse)').matches ? 'Tap for the next step, swipe right to go back.<span class="hint__turn"><br>Turn the phone sideways for a larger slide.</span>' : '<kbd>→</kbd> next <kbd>←</kbd> back <kbd>F</kbd> full screen <kbd>O</kbd> overview, or click';
 	document.body.append(hint);
 	setTimeout(() => hint.classList.add('show'), 600);
 	setTimeout(() => hint.classList.remove('show'), 6000);
