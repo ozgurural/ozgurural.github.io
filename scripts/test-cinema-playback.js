@@ -174,11 +174,25 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
     await page.tap('.cin-controls [data-act="play"]');
     await page.waitForFunction(() => !document.querySelector('.cin-wrap').classList.contains('is-awake'), { timeout: 8000 });
     assert.equal((await state()).paused, false, 'the controls hide while the film plays');
-    await page.touchscreen.tap(180, 90);
-    assert.equal(await page.$eval('.cin-wrap', el => el.classList.contains('is-awake')), true, 'a tap brings the controls back');
-    assert.equal((await state()).paused, false, 'and does not pause the film');
-    await page.touchscreen.tap(180, 90);
-    assert.equal((await state()).paused, true, 'the next tap pauses it');
+    // Each tap is judged by what it found. The controls stay three seconds, and on
+    // a slow machine they can be gone again before the second tap lands; then it
+    // only wakes them too, which is the rule and not a failure.
+    await page.evaluate(() => document.addEventListener('pointerdown', () => {
+      const awake = () => document.querySelector('.cin-wrap').classList.contains('is-awake');
+      window.__tap = { found: awake() };
+      setTimeout(() => { window.__tap.left = awake(); }, 0);
+    }, true));
+    let foundAwake = false, wokeOnly = 0;
+    for (let i = 0; i < 8 && !foundAwake; i++) {
+      await page.touchscreen.tap(180, 90);
+      await page.waitForFunction(() => window.__tap && 'left' in window.__tap);
+      const tap = await page.evaluate(() => { const t = window.__tap; window.__tap = null; return t; });
+      assert.equal(tap.left, true, 'a tap brings the controls back');
+      foundAwake = tap.found;
+      if (!foundAwake) wokeOnly++;
+      assert.equal((await state()).paused, foundAwake, foundAwake ? 'a tap on the awake player pauses it' : 'a tap on a sleeping player does not pause it');
+    }
+    assert.ok(wokeOnly >= 1 && foundAwake, 'both kinds of tap were seen');
     const bar = await page.$eval('[data-act="seek"]', el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + r.height / 2, w: r.width, h: r.height }; });
     assert.ok(bar.h >= 24, 'the seek bar can be hit with a finger');
     await page.touchscreen.tap(bar.x + bar.w / 2, bar.y);
