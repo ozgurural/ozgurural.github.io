@@ -145,12 +145,17 @@
     if (main) main.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   });
+  // Beside the text on a wide screen, the button is always there once the top is
+  // far. On a narrower one it stands over the text, so it comes only when the
+  // page is scrolled back up, and at the foot of the page.
+  var beside = window.matchMedia('(min-width: 1280px)'), lastY = 0, goingUp = false;
   var queued = false;
   function scrolled() {
     queued = false;
     var y = window.scrollY, height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     if (reading) reading.style.transform = 'scaleX(' + (height > 0 ? Math.min(1, Math.max(0, y / height)) : 0) + ')';
-    var far = y > 600;
+    if (Math.abs(y - lastY) > 4) { goingUp = y < lastY; lastY = y; }
+    var far = y > 600 && (beside.matches || goingUp || y >= height - 40);
     toTop.classList.toggle('visible', far);
     toTop.tabIndex = far ? 0 : -1;
     toTop.setAttribute('aria-hidden', String(!far));
