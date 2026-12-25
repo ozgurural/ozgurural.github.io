@@ -36,8 +36,8 @@ const ROOT = path.resolve(__dirname, '..');
         throw e;
       }
     };
-    const check = async (label, probe) => {
-      assert.ok(await page.evaluate(probe), label);
+    const check = async (label, probe, ...args) => {
+      assert.ok(await page.evaluate(probe, ...args), label);
       checked++;
       console.log('PASS: ' + label);
     };
@@ -180,6 +180,21 @@ const ROOT = path.resolve(__dirname, '..');
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await go('/');
     await check('off-screen back-to-top is not a tab stop', () => document.querySelector('.ep-back-to-top').tabIndex === -1);
+
+    // Every picture of a film plays its clip under a pointer. Three of twelve did
+    // once, and a visitor noticed; a clip that is missing is as quiet as none.
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+    await page.setViewport({ width: 1280, height: 900 });
+    for (const [url, least] of [['/', 3], ['/lab/', 12], ['/projects/', 1], ['/publications/', 3], ['/publication/2025-secureproofoflearning', 1]]) {
+      await go(url);
+      await check(`every film picture on ${url} has its clip`, async least => {
+        const films = [...document.querySelectorAll('.media__badge--play')].map(badge => badge.closest('a'));
+        const clips = [...new Set([...document.querySelectorAll('[data-preview] source')].map(source => source.src))];
+        const there = await Promise.all(clips.map(clip => fetch(clip, { method: 'HEAD' }).then(answer => answer.ok)));
+        return films.length >= least && films.every(link => link.matches('[data-preview]')) && there.every(Boolean);
+      }, least);
+    }
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
 
     await go('/essays/');
     await check('essay contents links reach all five essays', () => {

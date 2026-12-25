@@ -27,11 +27,11 @@ header:
   og_image: "og/msc-thesis.jpg"
 ---
 
-Master's thesis in Cyber Security at Middle East Technical University, advised by [Prof. Cengiz Acartürk](https://acarturk.net/). It builds a system that detects cyber-security events from two live Turkish sources, a Twitter stream and newspaper data, and it is the work later extended into the co-authored [ICISSP 2021 paper](/publication/AutomaticDetectionCyberSecurity).
+Master's thesis in Cyber Security at Middle East Technical University, advised by [Prof. Cengiz Acartürk](https://acarturk.net/). It builds a system that detects cyber-security events from two Turkish sources, a Twitter stream and newspaper data, and it is the work later extended into the co-authored [ICISSP 2021 paper](/publication/AutomaticDetectionCyberSecurity).
 
 ## The problem it takes on
 
-Security incidents are discussed publicly before they are announced officially, so an open stream carries the signal early. The obstacle is that genuine events are a handful in a thousand posts, and Turkish has no large annotated security corpus to train on. The thesis therefore learns its vocabulary from an incident whose ground truth is already known, then treats the size of that keyword set as a tuning problem between missing events and flooding the queue with false ones.
+Security incidents are often discussed publicly before they are announced officially, so an open stream can carry the signal early. The obstacle is that genuine events are a handful in a thousand posts, and Turkish has no large annotated security corpus to train on. The thesis therefore learns its vocabulary from an incident whose ground truth is already known, then treats the size of that keyword set as a tuning problem between missing events and flooding the queue with false ones.
 
 ## Why the language matters
 

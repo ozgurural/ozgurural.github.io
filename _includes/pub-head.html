@@ -14,7 +14,7 @@
     {%- endfor -%}
   </p>
   {% endif %}
-  <p class="pub__venue"><i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}{% if page.open_access %} &middot; <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
+  <p class="pub__venue"><span><i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</span>{% if page.open_access %} <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
   <p class="pub__links">
     {%- if page.paperurl -%}<a href="{{ page.paperurl }}">{% if page.pub_type == "thesis" %}Full text{% elsif page.pub_type == "report" %}Report{% else %}Paper{% endif %}</a>{%- endif -%}
     {%- if page.pdf -%}<a href="{{ page.pdf }}">PDF</a>{%- endif -%}
@@ -24,6 +24,6 @@
     {%- if page.bibkey -%}<a href="#cite-this-work">Cite</a>{%- endif -%}
   </p>
   </div>
-  {% if page.film.image %}<a class="pub__media" href="{{ page.film.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ '/images/cards/' | append: page.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async"><span class="media__badge media__badge--play">Film · {{ page.film.length }}</span></a>
+  {% if page.film.image %}<a class="pub__media" href="{{ page.film.url | relative_url }}" tabindex="-1" aria-hidden="true" data-preview="true"><img src="{{ '/images/cards/' | append: page.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async">{% include film-preview.html film=page.film.image %}<span class="media__badge media__badge--play">Film · {{ page.film.length }}</span></a>
   {% elsif page.picture %}<div class="pub__media"><img src="{{ '/images/cards/' | append: page.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async"></div>{% endif %}
 </div>

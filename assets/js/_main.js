@@ -69,30 +69,48 @@
   }
 
   /* ----------------------------------------------------------- film previews
-     A silent three-second clip, fetched only while a pointer rests on its card,
-     and only for a visitor who has not asked for less motion or less data. */
+     A silent clip of a few seconds, for a visitor who has not asked for less motion
+     or less data. A card plays it wherever the pointer rests on it, or while the
+     keyboard is on its link; in the list of papers only the picture does, so that
+     nothing moves beside a paragraph being read. A pointer passing over fetches
+     nothing: it has to stay for a moment. */
   var saveData = navigator.connection && navigator.connection.saveData;
   if (!reducedMotion.matches && !saveData && window.matchMedia('(hover: hover)').matches) {
     all('[data-preview]').forEach(function (media) {
       var video = media.querySelector('.media__preview');
       if (!video) return;
-      var over = false;
+      var over = false, wait;
       var start = function () {
+        if (over) return;
         over = true;
-        video.play().then(function () { if (over) media.classList.add('is-previewing'); }, function () {});
+        wait = setTimeout(function () {
+          video.play().then(function () { if (over) media.classList.add('is-previewing'); }, function () {});
+        }, 120);
       };
       var stop = function () {
         over = false;
+        clearTimeout(wait);
         video.pause();
         media.classList.remove('is-previewing');
         try { video.currentTime = 0; } catch (error) {}
       };
-      media.addEventListener('mouseenter', start);
-      media.addEventListener('mouseleave', stop);
-      media.addEventListener('focus', start);
-      media.addEventListener('blur', stop);
+      var card = media.closest('.ep-cards > li') || media;
+      card.addEventListener('mouseenter', start);
+      card.addEventListener('mouseleave', stop);
+      card.addEventListener('focusin', start);
+      card.addEventListener('focusout', function (event) { if (!card.contains(event.relatedTarget)) stop(); });
     });
   }
+
+  /* ------------------------------------------- tables, row by row on a phone */
+  all('.page__content > table').forEach(function (table) {
+    var names = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (names.length < 3) return;
+    table.classList.add('is-stacked');
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      Array.prototype.forEach.call(row.cells, function (cell, i) { cell.setAttribute('data-column', names[i] || ''); });
+    });
+  });
 
   /* ------------------------------------------------- copy a listing or BibTeX */
   all('div.highlighter-rouge, .cite-block__code').forEach(function (block) {

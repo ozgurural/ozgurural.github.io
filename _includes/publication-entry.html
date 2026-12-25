@@ -23,16 +23,9 @@
 {% endif %}
 <article class="pub">
   {% if post.film.image %}
-    <a class="pub__media{% if post.preview_video %} pub__media-preview-enabled{% endif %}"{% if post.preview_video %} data-preview="true"{% endif %} href="{{ post.film.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <a class="pub__media" href="{{ post.film.url | relative_url }}" tabindex="-1" aria-hidden="true" data-preview="true">
       <img src="{{ '/images/cards/' | append: post.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336"{% unless include.first %} loading="lazy"{% endunless %} decoding="async">
-      {% if post.preview_video %}
-        <video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true">
-          {% if post.preview_video_mp4 %}
-            <source src="{{ post.preview_video_mp4 | relative_url }}" type="video/mp4">
-          {% endif %}
-          <source src="{{ post.preview_video | relative_url }}" type="video/webm">
-        </video>
-      {% endif %}
+      {% include film-preview.html film=post.film.image %}
       <span class="media__badge media__badge--play">Film · {{ post.film.length }}</span>
     </a>
   {% elsif post.picture %}
@@ -53,7 +46,7 @@
         {%- endfor -%}
       </p>
     {% endif %}
-    <p class="pub__venue"><i>{{ post.venue }}</i>, {{ year }}{% if is_first_author and post.pub_type != "thesis" %} &middot; <span class="pub__badge-fa">First Author</span>{% endif %}{% if post.open_access %} &middot; <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
+    <p class="pub__venue"><span><i>{{ post.venue }}</i>, {{ year }}</span>{% if is_first_author and post.pub_type != "thesis" %} <span class="pub__badge-fa">First Author</span>{% endif %}{% if post.open_access %} <span class="pub__badge-oa">Open Access</span>{% endif %}</p>
     <p class="pub__desc">{{ pub_excerpt }}</p>
     <p class="pub__links">
       {%- if post.paperurl -%}<a href="{{ post.paperurl }}">{% if post.pub_type == "thesis" %}Full text{% elsif post.pub_type == "report" %}Report{% else %}Paper{% endif %}</a>{%- endif -%}

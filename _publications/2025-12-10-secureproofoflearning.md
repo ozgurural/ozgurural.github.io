@@ -36,8 +36,6 @@ author_list:
 venue_short: "IEEE Access"
 # the film that shows this work (shown on /publications/)
 film: { url: "/lab/training-fingerprint/", image: "securepol", length: "2:02" }
-preview_video: "/assets/video/securepol-preview.webm"
-preview_video_mp4: "/assets/video/securepol-preview.mp4"
 header:
   og_image: "og/securepol.jpg"
 ---
@@ -59,7 +57,7 @@ Measured on CIFAR-10 with ResNet-20, against Proof-of-Learning alone:
 | Watermark | Accuracy lost | Extra training time | How it is checked |
 | --- | --- | --- | --- |
 | Feature-based triggers | none | 17.3% | by querying the model |
-| Auxiliary head | 0.03 points | 10.7% | by querying the model, with the extra head |
+| Auxiliary head | 0.03 points | 10.7% | through the extra head, which the copy must still have |
 | Parameter perturbation | 0.58 points | 0.6% | by reading the weights |
 
 No design wins on both. The proof log stays under 12 MB. For the attacker, the two forgeries studied (blindfold Top-Q and infinitesimal update, both from [Fang et al., 2023](https://arxiv.org/abs/2208.03567)) become more expensive; the [dissertation](/publication/2025-dissertation) puts the increase at more than ten times the computation.

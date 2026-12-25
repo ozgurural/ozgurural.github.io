@@ -29,8 +29,6 @@ author_list:
 venue_short: "IEEE Access"
 # the film that shows this work (shown on /publications/)
 film: { url: "/lab/blockchain-ml/", image: "blockchain-ml", length: "1:50" }
-preview_video: "/assets/video/blockchain-ml-preview.webm"
-preview_video_mp4: "/assets/video/blockchain-ml-preview.mp4"
 header:
   og_image: "og/blockchain-survey.jpg"
 ---
@@ -57,7 +55,7 @@ Proof of Work reaches agreement by making every participant hash until someone g
 
 All three leave one hard question open: how do you verify that the claimed work was done?
 
-## Paying for the improvement, not the volume
+## Paying for the improvement a contributor caused
 
 In the Sharing Updatable Model framework, a smart contract called CollaborativeTrainer accepts data, runs an incentive mechanism, and updates the model in one place. The prediction-market reward moves a contributor's balance by the improvement their data caused:
 

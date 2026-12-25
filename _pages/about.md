@@ -59,7 +59,7 @@ redirect_from:
 
 <ul class="ep-cards ep-cards--two">
   <li class="ep-cards__lead">
-    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" srcset="/images/cards/securepol.webp 640w, /images/cards/securepol-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async"><video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="/assets/video/securepol-preview.mp4" type="video/mp4"><source src="/assets/video/securepol-preview.webm" type="video/webm"></video><span class="media__badge media__badge--play">Film · 2:02</span></a>
+    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" srcset="/images/cards/securepol.webp 640w, /images/cards/securepol-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge media__badge--play">Film · 2:02</span></a>
     <div class="meta">2025 · IEEE Access</div>
     <h3 class="title"><a href="/publication/2025-secureproofoflearning">SecurePoL: Watermarking + Proof-of-Learning</a></h3>
     <p class="desc">The trainer keeps a record of the run that others can replay, and plants a secret watermark in the model as it trains. A claim counts only if both check out. In the experiments, forged records that passed the replay failed the watermark check. The cost on CIFAR-10 with ResNet-20: at most 0.58 points of accuracy and 0.6 to 17.3% more training time.</p>
@@ -78,15 +78,15 @@ redirect_from:
     <p class="desc">The plan I wrote for Avion: what runs on company machines, what may use a hosted model and what runs at the edge. The interactive view walks through what is built, and marks each step as in use, on a lab deployment or on synthetic data.</p>
   </li>
   <li>
-    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true"><img src="/images/cards/level-d.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge media__badge--play">Film · 4:39</span></a>
+    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/level-d.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
     <div class="meta">2026 · Research film</div>
     <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
     <p class="desc">A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same. Every rule is cited from the regulation text.</p>
   </li>
   <li>
-    <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge media__badge--play">Film · 1:54</span></a>
+    <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="deadline" %}<span class="media__badge media__badge--play">Film · 1:54</span></a>
     <div class="meta">2026 · Design experiment</div>
-    <h3 class="title"><a href="/lab/determinism/">AI Meets the Deadline</a></h3>
+    <h3 class="title"><a href="/lab/determinism/">AI meets the deadline</a></h3>
     <p class="desc">A controller acts sixty times a second and the model it relies on is slow. Run both designs in the browser: one waits for the model, the other never does, drops an answer that is too old and has a backup for when none arrives.</p>
   </li>
 </ul>
@@ -100,7 +100,7 @@ redirect_from:
     <span class="ep-agenda__status">Published · IEEE Access 2024 and 2025 · Ph.D. 2025</span>
     <h3>Proving how a model was trained, and who owns it</h3>
     <p>Models are bought, fine-tuned and shipped by people who did not train them. A training record (Proof-of-Learning) can show that the work was done, but it can be forged. A watermark can show whose model it is, but not how it was trained.</p>
-    <p class="ep-agenda__done">My dissertation and the SecurePoL paper learn the watermark inside the recorded run and check the two together. For the two forgery attacks studied, the attacker's computation rises more than tenfold. Removing the watermark changes the weights, so the model no longer matches its record. Still open: large models, fine-tuning, and records that do not grow with the model. <a href="/publication/2024-ieee-access-watermarking">IEEE Access 2024</a> · <a href="/publication/2025-secureproofoflearning">IEEE Access 2025</a> · <a href="/publication/2025-dissertation">the dissertation</a> · <a href="/lab/training-fingerprint/">the film</a> · <a href="/talks/who-trained-this-model/">a talk, with slides</a></p>
+    <p class="ep-agenda__done">In my dissertation and the SecurePoL paper the watermark is learned inside the recorded run, and the two are checked together. For the two forgery attacks studied, the attacker's computation rises more than tenfold. Removing the watermark changes the weights, so the model no longer matches its record. Still open: large models, fine-tuning, and records that do not grow with the model. <a href="/publication/2024-ieee-access-watermarking">IEEE Access 2024</a> · <a href="/publication/2025-secureproofoflearning">IEEE Access 2025</a> · <a href="/publication/2025-dissertation">the dissertation</a> · <a href="/lab/training-fingerprint/">the film</a> · <a href="/talks/who-trained-this-model/">a talk, with slides</a></p>
   </li>
   <li>
     <span class="ep-agenda__status">Open direction · Not yet published</span>
@@ -137,7 +137,7 @@ redirect_from:
   <li class="ep-pillar">
     <span class="ep-pillar__tag">Research into Practice</span>
     <h3>Evidence a product team can use</h3>
-    <p>The <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">SecurePoL code</a> is public, so its results can be checked. <a href="/talks/">A talk with slides</a> and twelve short films in the <a href="/lab/">Research Lab</a> explain the work to people outside the field.</p>
+    <p>The <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">SecurePoL code</a> is public, so its results can be checked. <a href="/talks/">A talk with slides</a> and twelve short films in the <a href="/lab/">Research Lab</a> explain the work, and the classic results behind it, to people outside the field.</p>
   </li>
 </ul>
 

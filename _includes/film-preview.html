@@ -1,0 +1,7 @@
+{%- comment -%}
+  The silent clip that a film's picture plays while a pointer rests on its card
+  (assets/js/_main.js fetches it only then). include.film is the name of the
+  film's picture in images/cards/ and of its clip in assets/video/. The link
+  around it carries data-preview.
+{%- endcomment -%}
+<video class="media__preview" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><source src="{{ '/assets/video/' | append: include.film | append: '-preview.mp4' | relative_url }}" type="video/mp4"></video>
