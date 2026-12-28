@@ -1,12 +1,42 @@
+{%- comment -%}
+  The foot of every page: who this is, the sections, and the profiles that stood
+  beside each page until 2026-12-28. No resume here: its button is in the bar.
+{%- endcomment -%}
 {% include base_path %}
-
-<nav class="page__footer-links" aria-label="More on this site">
-  <a href="{{ base_path }}/talks/">Talks</a>
-  <a href="{{ base_path }}/essays/">Essays</a>
-  <a href="{{ base_path }}/life/">Personal</a>
-  <a href="{{ base_path }}/sitemap/">Sitemap</a>
-  <a href="{{ base_path }}/terms/">Privacy</a>
-  {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
-  {% if site.atom_feed.hide != true %}<a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}">RSS</a>{% endif %}
-</nav>
-<p class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} Dr. Ozgur Ural. Updated {{ site.time | date: '%-d %B %Y' }}.</p>
+{% assign author = site.author %}{% assign bio = author.bio | split: " | " %}
+<div class="foot">
+  <div class="foot__who">
+    <a class="foot__brand" href="{{ base_path }}/">{% include brand-mark.html %}<span>{{ author.name }}</span></a>
+    <p>{{ bio[0] | escape }} at <a href="{{ author.employer_url }}">Avion</a>. {{ bio[1] }}. {{ author.location }}.</p>
+    <p><a class="foot__mail" href="mailto:{{ author.email }}">{{ author.email }}</a></p>
+  </div>
+  <nav class="foot__links foot__links--two" aria-labelledby="foot-site">
+    <p class="foot__label" id="foot-site">On this site</p>
+    <ul>
+      <li><a href="{{ base_path }}/publications/">Publications</a></li>
+      <li><a href="{{ base_path }}/lab/">Research Lab</a></li>
+      <li><a href="{{ base_path }}/projects/">Projects</a></li>
+      <li><a href="{{ base_path }}/talks/">Talks</a></li>
+      <li><a href="{{ base_path }}/blog/">Field Notes</a></li>
+      <li><a href="{{ base_path }}/services/">Advisory &amp; Service</a></li>
+      <li><a href="{{ base_path }}/essays/">Essays</a></li>
+      <li><a href="{{ base_path }}/life/">Personal</a></li>
+    </ul>
+  </nav>
+  <nav class="foot__links foot__links--two" aria-labelledby="foot-profiles">
+    <p class="foot__label" id="foot-profiles">Elsewhere</p>
+    <ul>
+      <li><a href="{{ author.googlescholar }}">Google Scholar</a></li>
+      <li><a href="{{ author.orcid }}">ORCID</a></li>
+      <li><a href="{{ author.dblp }}">DBLP</a></li>
+      <li><a href="{{ author.researchgate }}">ResearchGate</a></li>
+      <li><a href="https://github.com/{{ author.github }}">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}">LinkedIn</a></li>
+      <li><a href="https://x.com/{{ author.twitter }}">X</a></li>
+    </ul>
+  </nav>
+  <p class="foot__base">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ author.name }}. Updated {{ site.time | date: '%-d %B %Y' }}.</span>
+    <span class="foot__small"><a href="{{ base_path }}/terms/">Privacy</a><a href="{{ base_path }}/sitemap/">Sitemap</a><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}">RSS</a></span>
+  </p>
+</div>

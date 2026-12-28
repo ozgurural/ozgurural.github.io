@@ -15,9 +15,14 @@ layout: default
 {% endif %}
 
 <main id="main" tabindex="-1">
-  {% include sidebar.html %}
-
-  <article class="page">
+  {%- comment -%}
+    Two widths. A page to be read (a post, a paper, a page marked `reading: true`)
+    keeps one column of text in the middle; a page to be scanned uses the whole
+    width for its cards. The author card with its ten links stood beside every
+    page until 2026-12-28; the footer carries those links now.
+  {%- endcomment -%}
+  {% assign reading = page.reading %}{% if page.collection == "posts" or page.collection == "publications" %}{% assign reading = true %}{% endif %}
+  <article class="page{% if reading %} page--read{% endif %}">
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>

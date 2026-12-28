@@ -324,10 +324,12 @@ nav {
   }
 }
 
-/* Global animation transition */
-b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a, tr, td, form button, input[type="submit"], .btn, .highlight, .archive__item-teaser {
-  -webkit-transition: $global-transition;
-  transition: $global-transition;
+/* What a pointer changes on a link or a control, and nothing else. The theme
+   animated every property of every b, i, p, span, h1, img and td, so when a
+   phone was turned the type changed size over 0.2 s and the page ran 145px past
+   the screen while it did. */
+a, input, form button, .btn {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 /* ==========================================================================
@@ -351,8 +353,6 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
     .page__related,
     .ads,
     .page__footer,
-    .sidebar,
-    .author__urls-wrapper,
     #tsparticles,
     .skip-link,
     .search-overlay,
