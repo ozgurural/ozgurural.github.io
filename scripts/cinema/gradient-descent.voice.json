@@ -21,8 +21,8 @@
       "text": "The fix is momentum: give the walker a memory of its recent steps. The side to side wobble cancels out, and the forward motion adds up." },
     { "id": "saddle",   "at": 66.5,  "source": "saddle points dominate in high dimensions under the random-field model (Dauphin et al. 2014)",
       "text": "And with millions of dimensions, the traps are rarely pits. They are saddles: flat places that rise one way and fall another. Momentum, and a little noise, help the walker slide off." },
-    { "id": "close",    "at": 81.5,  "source": "the author's view; the training trajectory is what Proof-of-Learning records",
-      "text": "Every AI system you have used was trained this way: a long walk downhill, one small step at a time. And that walk is what my research records, to prove a model was really trained." },
+    { "id": "close",    "at": 81.5,  "match": "2026-autumn", "source": "the author's view; the training trajectory is what Proof-of-Learning records",
+      "text": "Almost every AI system you use today was trained this way: a long walk downhill, one small step at a time. And that walk is what my research records, to prove a model was really trained." },
     { "id": "card",     "at": 94.5,  "source": "", "text": "" }
   ]
 }

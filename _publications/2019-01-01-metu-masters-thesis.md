@@ -21,7 +21,7 @@ author_list:
   - { given: "Ozgur", family: "Ural", orcid: "0000-0003-1329-4303" }
 venue_short: "M.Sc. thesis, METU"
 code: "https://github.com/ozgurural/MS-Thesis"
-film: { url: "/lab/cyber-events/", length: "2:03" }
+film: { url: "/lab/cyber-events/", length: "2:04" }
 picture: "pub-2019-thesis"
 header:
   og_image: "og/msc-thesis.jpg"

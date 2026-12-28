@@ -282,9 +282,9 @@ const film = {
         'nic.tr was detected on the first day.<br>An alert is a lead for investigation.');
     say(T.result, T.why - gone, '<span class="green">22 confirmed.</span><br><span class="red">7 false alarms.</span>',
         'One sample run. Count the false alarms too.');
-    say(T.why, T.close - 0.25, 'Local-language <em>threat monitoring</em>.',
+    say(T.why, T.close - gone, 'Local-language <em>threat monitoring</em>.',
         'A Turkish warning about remote patient monitoring applications surfaced in the study.');
-    text({ at: T.known + 0.8, out: T.close - 0.25, cls: 'credit', words: false, dur: 0.6, place: { x: 120, y: 780, w: 800 },
+    text({ at: T.known + 0.8, out: T.close - gone, cls: 'credit', words: false, dur: 0.6, place: { x: 120, y: 780, w: 800 },
            html: 'Ural &amp; Acart&uuml;rk, ICISSP 2021<span>Reported counts; schematic flows and timelines.</span>' });
 
     text({ at: T.close, out: T.card - 0.3, cls: 'cl__a', place: { x: 220, y: 320, w: 1480, align: 'center' },
@@ -450,7 +450,7 @@ const film = {
        });
 
     // why it matters that it reads Turkish
-    pn(T.why + 0.6, T.close - 0.3, 620, `<div class="pn__t">reported example · 26 Apr 2019 · Sec. 4.2.2</div>
+    pn(T.why + 0.6, T.close - 0.1, 620, `<div class="pn__t">reported example · 26 Apr 2019 · Sec. 4.2.2</div>
         <svg class="diagram local-case" viewBox="0 0 840 265" aria-hidden="true">
           <rect class="packet" x="10" y="30" width="440" height="180" rx="14"/>
           <text x="30" y="74" class="hot">Turkish report</text><text x="30" y="124">Remote patient monitoring</text><text x="30" y="166">Vulnerability reported</text>

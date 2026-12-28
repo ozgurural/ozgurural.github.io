@@ -1,7 +1,7 @@
 {
  "film": "cyber-events",
  "voice": "edge:en-GB-RyanNeural",
- "duration": 123.452,
+ "duration": 124.114,
  "authored": 123.0,
  "anchors": [
   [
@@ -49,15 +49,15 @@
    102.0
   ],
   [
-   109.452,
+   110.114,
    109.0
   ],
   [
-   117.452,
+   118.114,
    117.0
   ],
   [
-   123.452,
+   124.114,
    123.0
   ]
  ],
@@ -1347,111 +1347,121 @@
    "id": "why",
    "at": 102.0,
    "real": 102.452,
-   "speech": 6.488,
-   "len": 6.72,
-   "head": 0.232,
+   "speech": 7.262,
+   "len": 7.46,
+   "head": 0.198,
    "file": "why.mp3",
-   "file_start": 102.22,
-   "hash": "70e302e7f754",
-   "text": "It surfaced a Turkish warning about remote patient monitoring. An analyst still has to check the evidence.",
+   "file_start": 102.254,
+   "hash": "f1e456fadffa",
+   "text": "The system also surfaced a Turkish warning about remote patient monitoring. An analyst still has to check the evidence.",
    "source": "Sec. 4.2.2 (remote patient tracking application warning, 26 April 2019); Sec. 4.3.2 (analyst review)",
    "words": [
     [
-     "It",
+     "The",
      0.0,
-     0.2
+     0.13
+    ],
+    [
+     "system",
+     0.142,
+     0.543
+    ],
+    [
+     "also",
+     0.554,
+     0.861
     ],
     [
      "surfaced",
-     0.212,
-     0.649
+     0.873,
+     1.297
     ],
     [
      "a",
-     0.66,
-     0.719
+     1.309,
+     1.356
     ],
     [
      "Turkish",
-     0.731,
-     1.097
+     1.368,
+     1.734
     ],
     [
      "warning",
-     1.108,
-     1.439
+     1.745,
+     2.099
     ],
     [
      "about",
-     1.45,
-     1.686
+     2.111,
+     2.394
     ],
     [
      "remote",
-     1.698,
-     2.017
+     2.406,
+     2.712
     ],
     [
      "patient",
-     2.028,
-     2.358
+     2.724,
+     3.066
     ],
     [
      "monitoring",
-     2.37,
-     2.913
+     3.078,
+     3.644
     ],
     [
      "An",
-     3.724,
-     3.9
+     4.455,
+     4.596
     ],
     [
      "analyst",
-     3.912,
-     4.266
+     4.608,
+     5.021
     ],
     [
      "still",
-     4.278,
-     4.537
+     5.033,
+     5.327
     ],
     [
      "has",
-     4.549,
-     4.691
+     5.339,
+     5.469
     ],
     [
      "to",
-     4.702,
-     4.808
+     5.481,
+     5.575
     ],
     [
      "check",
-     4.82,
-     5.08
+     5.587,
+     5.799
     ],
     [
      "the",
-     5.091,
-     5.198
+     5.811,
+     5.917
     ],
     [
      "evidence",
-     5.209,
-     5.764
+     5.929,
+     6.483
     ]
    ]
   },
   {
    "id": "close",
    "at": 109.0,
-   "real": 109.452,
+   "real": 110.114,
    "speech": 4.563,
    "len": 4.78,
    "head": 0.217,
    "file": "close.mp3",
-   "file_start": 109.235,
+   "file_start": 109.897,
    "hash": "00d8cddef7cf",
    "text": "A security team should be able to investigate the language its users report in.",
    "source": "Dr. Ozgur Ural's view, informed by Sec. 1.1 and 5.1",
@@ -1531,12 +1541,12 @@
   {
    "id": "card",
    "at": 117.0,
-   "real": 117.452,
+   "real": 118.114,
    "speech": 0.0,
    "len": 0.0,
    "head": 0.0,
    "file": "",
-   "file_start": 117.452,
+   "file_start": 118.114,
    "hash": "",
    "text": "",
    "source": "",

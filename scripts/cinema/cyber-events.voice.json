@@ -25,8 +25,8 @@
       "text": "On the day of the attack, the count for the target jumped. That jump was the alarm." },
     { "id": "result",  "at": 91.0,  "source": "Sec. 4.3.1, 4.4 (437 entries, 29 detections, 22 positive, 7 false; the 'hacklendi' false positive)",
       "text": "Of 29 alerts, twenty-two were confirmed and seven were false. One only asked: was your account hacked?" },
-    { "id": "why",     "at": 102.0, "source": "Sec. 4.2.2 (remote patient tracking application warning, 26 April 2019); Sec. 4.3.2 (analyst review)",
-      "text": "It surfaced a Turkish warning about remote patient monitoring. An analyst still has to check the evidence." },
+    { "id": "why",     "at": 102.0, "match": "2026-autumn", "source": "Sec. 4.2.2 (remote patient tracking application warning, 26 April 2019); Sec. 4.3.2 (analyst review)",
+      "text": "The system also surfaced a Turkish warning about remote patient monitoring. An analyst still has to check the evidence." },
     { "id": "close",   "at": 109.0, "source": "Dr. Ozgur Ural's view, informed by Sec. 1.1 and 5.1",
       "text": "A security team should be able to investigate the language its users report in." },
     { "id": "card",    "at": 117.0, "source": "", "text": "" }

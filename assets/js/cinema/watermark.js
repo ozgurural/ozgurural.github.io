@@ -325,7 +325,7 @@ const film = {
     say(T.says, T.numbers - gone, 'One: in what the model <em>says</em>.',
         'It learns odd answers to a set of secret questions. Ask from the outside. One match could be luck. A whole set is unlikely to be.');
     say(T.numbers, T.head - gone, 'Two: in its <em>numbers</em>.',
-        'A tiny pattern written into just a couple of them. It costs almost nothing, but you need the file in your hands to read it.');
+        'A tiny pattern written into just a couple of them. It takes almost no extra training, but it costs the most accuracy of the three, and you need the file in your hands to read it.');
     say(T.head, T.which - gone, 'Three: in a small <em>extra part</em>.',
         'Normal use never touches it. The model&rsquo;s work is barely disturbed, and the part can be replaced.');
     say(T.which, T.catch - gone, 'No single one <em>wins</em>.',
@@ -380,7 +380,7 @@ const film = {
     const MARKED = [21, 38];
     text({ at: T.numbers + 0.8, out: T.head - gone, cls: 'pn', words: false, dur: 0.5, rise: 16, place: PN,
            html: `<div class="pn__t">the model&rsquo;s numbers</div><div class="tiles">${TILES.map(a => `<i style="opacity:${a.toFixed(2)}"></i>`).join('')}</div>
-                  <div class="pn__f"><span class="chip au" data-s="free">almost free</span><span class="chip" data-s="file">readable only with the file</span></div>`,
+                  <div class="pn__f"><span class="chip au" data-s="fast">fast to add</span><span class="chip" data-s="loss">most accuracy lost</span><span class="chip" data-s="file">file needed</span></div>`,
            update: (t, el) => {
              const tiles = el.querySelectorAll('.tiles i');
              MARKED.forEach((m, j) => {
@@ -390,8 +390,10 @@ const film = {
                tiles[m].style.boxShadow = u > 0 ? `0 0 ${(20 * u).toFixed(0)}px rgba(255,207,90,${(0.8 * u).toFixed(2)})` : 'none';
                tiles[m].style.transform = `scale(${(1 + 0.35 * bump(t, T.numbers + 3.2 + j * 0.5, 0.2)).toFixed(3)})`;
              });
-             show(el.querySelector('[data-s="free"]'), ramp(t, T.numbers + 5.4, T.numbers + 5.9));
-             show(el.querySelector('[data-s="file"]'), ramp(t, T.numbers + 7.2, T.numbers + 7.7));
+             // each cost arrives with the word that names it: training, accuracy, file
+             show(el.querySelector('[data-s="fast"]'), ramp(t, T.numbers + 5.3, T.numbers + 5.8));
+             show(el.querySelector('[data-s="loss"]'), ramp(t, T.numbers + 6.9, T.numbers + 7.4));
+             show(el.querySelector('[data-s="file"]'), ramp(t, T.numbers + 8.3, T.numbers + 8.8));
            } });
 
     // which one, where

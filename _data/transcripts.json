@@ -11,7 +11,7 @@
   "December 2015: Turkey's domain servers are attacked. We compared what people wrote in the year before, on the day, and in the two weeks after. The words that stood out became our vocabulary. Each candidate word was tested. Keep it if it finds more real events without too many false alarms.",
   "Too many words bring false alarms. Too few can delay detection. We set two goals: detect the attack on its first day, with no more than thirty percent false alarms. Posts are messy, and Turkish packs a lot into one word. So the text is cleaned up first: many spellings, one word.",
   "The detector counts how often each possible target is named in the filtered text, day by day. A day above that target's history-based threshold becomes an alert for review. On the day of the attack, the count for the target jumped. That jump was the alarm.",
-  "Of 29 alerts, twenty-two were confirmed and seven were false. One only asked: was your account hacked? It surfaced a Turkish warning about remote patient monitoring. An analyst still has to check the evidence. A security team should be able to investigate the language its users report in."
+  "Of 29 alerts, twenty-two were confirmed and seven were false. One only asked: was your account hacked? The system also surfaced a Turkish warning about remote patient monitoring. An analyst still has to check the evidence. A security team should be able to investigate the language its users report in."
  ],
  "deadline": [
   "A delivery robot asks its AI: is the path clear? The answer comes back: stop. Correct, but too late. The problem is not how smart the AI is. It is when the answer arrives. The fix: let AI think, but keep the machine on time. Inside the robot, a controller sends commands to the wheels many times a second. Waiting for the AI makes it miss commands. That is how the robot ran past the line.",
@@ -22,7 +22,7 @@
   "How does a machine actually learn? It walks downhill. Picture every possible version of a model as a point on a landscape. Height is how wrong that version is. Learning means finding low ground. But it can't see the landscape. It can only feel the slope under its feet. So it takes a step downhill, feels again, and repeats, sometimes millions of times.",
   "Everything depends on the size of that step. Too small, and it crawls. Too large, and it overshoots the valley. Each bounce is bigger than the last, until it flies off. The hard places are long, narrow valleys. Plain downhill steps zigzag between the walls, and barely move forward.",
   "The fix is momentum: give the walker a memory of its recent steps. The side to side wobble cancels out, and the forward motion adds up. And with millions of dimensions, the traps are rarely pits. They are saddles: flat places that rise one way and fall another. Momentum, and a little noise, help the walker slide off.",
-  "Every AI system you have used was trained this way: a long walk downhill, one small step at a time. And that walk is what my research records, to prove a model was really trained."
+  "Almost every AI system you use today was trained this way: a long walk downhill, one small step at a time. And that walk is what my research records, to prove a model was really trained."
  ],
  "level-d": [
   "This take-off never left the ground. It happened in here, inside a full-flight simulator: a copy of an airliner's cockpit, standing on six moving legs. The best ones are so realistic that, in Europe, an experienced pilot can learn a new airliner entirely inside one, and land the real aircraft for the first time on an airline flight, with an instructor beside them.",
@@ -60,7 +60,7 @@
  ],
  "watermark": [
   "Your AI model has been stolen. It now runs inside someone else's product. How do you show it's yours? You can't sign a model like a painting. A label added on top is simply cut off. So the signature has to be trained in. There are three places to hide it.",
-  "One: in what the model says. It learns odd answers to a set of secret questions. Ask from the outside. One match could be luck. A whole set is unlikely to be. Two: in its numbers. A tiny pattern written into just a couple of them. It costs almost nothing, but you need the file in your hands to read it.",
+  "One: in what the model says. It learns odd answers to a set of secret questions. Ask from the outside. One match could be luck. A whole set is unlikely to be. Two: in its numbers. A tiny pattern written into just a couple of them. It takes almost no extra training, but it costs the most accuracy of the three, and you need the file in your hands to read it.",
   "Three: in a small extra part attached to the model, which normal use never touches. The model's work is barely disturbed, and the part can be replaced. In our research we trained all three the same way and measured them. No single one wins. It depends on whether you can open the model, or only talk to it.",
   "And they share one weakness. A thief can retrain the model, or cut parts of it away, until the signature washes out. So we tie the signature to the record of how the model was trained. Wash it out, and the model no longer matches its own record.",
   "AI models are becoming property. And property needs a signature that survives being copied."

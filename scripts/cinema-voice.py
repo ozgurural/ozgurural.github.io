@@ -29,6 +29,20 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 FFMPEG = os.path.join(ROOT, 'node_modules', 'ffmpeg-static', 'ffmpeg.exe' if os.name == 'nt' else 'ffmpeg')
 LEAD, BREATH, TAIL = 0.35, 0.4, 3.2
 TARGET = '-14'
+# Edge changed this voice late in 2026. Over the same 28 sentences it now reads a
+# semitone higher, thinner below 300 Hz and brighter above 5 kHz than the lines
+# voiced that autumn, so one line voiced again sounded like a second speaker in
+# the middle of a film. `"match": "2026-autumn"` on a line shapes it back. Measured
+# on those sentences, what is left is 0.03 semitones, 0.1 dB of level and under
+# 2 dB in any third of an octave, which is less than the old lines differ among
+# themselves. Drop the key when a whole film is voiced again.
+MATCH = {
+    '2026-autumn': "aresample=48000,asetrate=48000*0.9374,aresample=48000,atempo=1.06678,firequalizer=gain_entry='"
+                   "entry(0,0);entry(100,2.1);entry(126,0.8);entry(159,1.7);entry(200,5.2);entry(252,3.4);entry(317,-0.4);"
+                   "entry(400,-2.4);entry(504,-2.0);entry(635,-1.3);entry(800,-2.7);entry(1008,-4.7);entry(1270,-2.1);"
+                   "entry(1600,-0.5);entry(2016,-0.1);entry(2540,2.0);entry(3200,-0.1);entry(4032,-2.3);entry(5080,-4.4);"
+                   "entry(6400,-5.4);entry(8063,-4.4);entry(10159,-1.3);entry(12000,-1.3)',volume=0.5dB",
+}
 
 
 def ff(args, capture=True):
@@ -123,7 +137,8 @@ def main():
             lines.append({**ln, 'hash': '', 'file': '', 'head': 0.0, 'speech': 0.0, 'len': 0.0, 'words': []})
             continue
         path = os.path.join(out_dir, f"{ln['id']}.mp3")
-        key = hashlib.sha1(f"{engine}\n{src.get('rate', '')}\n{ln['text']}".encode()).hexdigest()[:12]
+        match = ln.get('match')
+        key = hashlib.sha1((f"{engine}\n{src.get('rate', '')}\n{ln['text']}" + (f"\n{match}" if match else '')).encode()).hexdigest()[:12]
         fresh = os.path.exists(path) and old.get(ln['id'], {}).get('hash') == key
         if engine.startswith('edge') and words.get(ln['id'], {}).get('hash') != key:
             fresh = False
@@ -132,7 +147,7 @@ def main():
             tmp = path + '.src'
             got = tmp + ('.mp3' if engine.startswith('edge') else '.wav')
             w = synth(engine, ln['text'], got, src.get('rate', '+0%'))
-            ff(['-y', '-i', got, '-ar', '48000', '-ac', '1', '-b:a', '160k', path])
+            ff(['-y', '-i', got, *(['-af', MATCH[match]] if match else []), '-ar', '48000', '-ac', '1', '-b:a', '160k', path])
             os.remove(got)
             if w is not None:
                 words[ln['id']] = {'hash': key, 'words': w}

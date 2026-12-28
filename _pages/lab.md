@@ -31,7 +31,7 @@ header:
     <p class="desc">How a faint mark is read out of noise, and why the threshold needs calibrating. The detector in my IEEE Access 2024 paper works differently.</p>
   </li>
   <li>
-    <a class="media" href="/lab/watermarking-comparison/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/watermark.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="watermark" %}<span class="media__badge media__badge--play">Film · 1:40</span></a>
+    <a class="media" href="/lab/watermarking-comparison/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/watermark.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="watermark" %}<span class="media__badge media__badge--play">Film · 1:41</span></a>
     <div class="meta">From my dissertation and SecurePoL</div>
     <h3 class="title"><a href="/lab/watermarking-comparison/">Signing an AI model</a></h3>
     <p class="desc">Three kinds of model watermark, and what access each one needs to check.</p>
@@ -60,7 +60,7 @@ header:
     <p class="desc">How a simulator proves that it behaves like the aircraft and answers on time, and why AI inside one would have to prove the same.</p>
   </li>
   <li>
-    <a class="media" href="/lab/cyber-events/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/cyber-events.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="cyber-events" %}<span class="media__badge media__badge--play">Film · 2:03</span></a>
+    <a class="media" href="/lab/cyber-events/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/cyber-events.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="cyber-events" %}<span class="media__badge media__badge--play">Film · 2:04</span></a>
     <div class="meta">Published research · ICISSP 2021</div>
     <h3 class="title"><a href="/lab/cyber-events/">Security events in Turkish text</a></h3>
     <p class="desc">Possible security incidents, found in Turkish posts and news without a labelled dataset, for an analyst to check.</p>

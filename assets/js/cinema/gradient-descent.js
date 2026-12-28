@@ -335,7 +335,7 @@ const film = {
            html: 'Momentum: Polyak, 1964. Saddles in many dimensions: Dauphin et al., 2014.<span>These are simple surfaces, each chosen to show one effect. Every path is the real iteration on its surface.</span>' });
 
     text({ at: T.close, out: T.card - 0.3, cls: 'cl__a', place: { x: 220, y: 270, w: 1480, align: 'center' },
-           html: 'Every AI system you have used was trained this way: a long walk downhill, one small step at a time.' });
+           html: 'Almost every AI system you use today was trained this way: a long walk downhill, one small step at a time.' });
     text({ at: T.close + 6.2, out: T.card - 0.3, cls: 'cl__b', place: { x: 220, y: 420, w: 1480, align: 'center' },
            html: 'That walk is what my research <em>records</em>, to prove a model was really trained.' });
 

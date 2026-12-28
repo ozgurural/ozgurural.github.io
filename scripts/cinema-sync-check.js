@@ -23,7 +23,7 @@ const tl = require(path.join(__dirname, '..', 'assets', 'audio', 'cinema', film,
 const [W, H] = aspect === '16x9' ? [1920, 1080] : [1080, 1350];
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+  const browser = await puppeteer.launch({ headless: true, args: [...(process.platform === 'win32' ? ['--use-angle=d3d11'] : []), '--ignore-gpu-blocklist'] });
   let failed = 0;
   try {
     const page = await browser.newPage();
