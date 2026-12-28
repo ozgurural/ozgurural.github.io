@@ -111,22 +111,20 @@
 
   &:hover,
   &:focus {
-    background: var(--global-link-color);
+    background: var(--ds-ink);
     /* Ink on the accent: white here is 2.14:1 and fails WCAG AA, which would
        hit anyone arrowing through results with the keyboard. */
     color: var(--ds-bg);
 
     .search-results__cat,
-    .search-results__excerpt { color: rgba(10, 15, 28, 0.82); }
+    .search-results__excerpt { color: inherit; opacity: 0.86; }
   }
 }
 
 .search-results__cat {
   display: inline-block;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--global-link-color);
+  font-size: 0.8rem;
+  color: var(--ds-accent);
   margin-bottom: 0.15rem;
 }
 

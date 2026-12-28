@@ -1,36 +1,20 @@
 /* ==========================================================================
-   DESIGN SYSTEM — tokens & theme variables
-   Editorial-tech aesthetic. Restrained, confident, principal-grade.
-   Overrides the default theme variables AFTER they're defined,
-   without touching template files.
+   DESIGN SYSTEM — tokens
+   One page on two grounds. The site takes the light or the dark one from the
+   visitor's device, so nothing here asks, remembers or flashes. The colours are
+   those of his photograph: the navy of the shirt is the ink and the orange of
+   the leaves is the one accent. Use the tokens and never a colour by hand, or
+   the thing drawn will be right on one ground and wrong on the other.
    ========================================================================== */
 
 :root {
-  /* Type ramp */
-  --ds-font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Type */
+  /* Its capital I has serifs, so a heading says AI and not Al. */
+  --ds-font-display: "Schibsted Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ds-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --ds-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;   /* code, and nothing else */
   --ds-font-serif: "Georgia", "Charter", "Merriweather", "Source Serif Pro", serif;
 
-  /* Palette — light */
-  --ds-bg: #ffffff;
-  --ds-surface: #ffffff;
-  --ds-surface-elev: #f8fafc;
-  --ds-surface-hover: #f1f5f9;
-  --ds-ink: #0f172a;        /* slate-900 */
-  --global-toc-bg-color: var(--ds-surface-elev);
-  --ds-body: #1f2937;       /* slate-800 */
-  --ds-muted: #475569;      /* slate-600 */
-  --ds-soft: #94a3b8;       /* slate-400 */
-  --ds-line: #e2e8f0;       /* slate-200 */
-  --ds-line-soft: #f1f5f9;  /* slate-100 */
-  --ds-accent: #0c4a6e;     /* sky-900 — confident deep blue */
-  --ds-accent-2: #0284c7;   /* sky-600 — interactive */
-  --ds-accent-soft: #e0f2fe;/* sky-100 — accent surface */
-  --ds-amber: #b45309;      /* amber-700 — distinguished mark */
-
-  --ds-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
-  --ds-shadow-2: 0 12px 32px -12px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06);
   /* Reading measure. One knob for every block of running prose.
      ch is the width of "0", which Inter draws much wider than its average
      letter, so this lands at roughly 93 characters per line, not 70.
@@ -38,14 +22,87 @@
      effect and text naturally fills the available width (the desired behavior). */
   --ds-measure: 70ch;
 
-  --ds-radius: 14px;
+  --ds-radius: 12px;
   --ds-radius-sm: 8px;
   --ds-radius-pill: 999px;
 
   --ds-transition-fast: 0.15s ease;
   --ds-transition-spring: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  /* Override theme variables — light */
+@mixin ground-light {
+  color-scheme: light;
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-surface-elev: #f6f5f2;
+  --ds-surface-hover: #edebe6;
+  --ds-ink: #0f1b2d;
+  --ds-body: #2c3748;
+  --ds-muted: #586374;
+  --ds-soft: #8b94a2;
+  --ds-line: #dfe1e4;
+  --ds-line-soft: #eceded;
+  --ds-accent: #c2410c;
+  --ds-accent-2: #0f1b2d;                          /* a link's own colour; its underline is the accent */
+  --ds-accent-soft: rgba(194, 65, 12, 0.09);
+  --ds-bad: #b4123a;
+  --ds-panel: #0f1b2d;                             /* the one inverted panel, at the foot of the home page */
+  --ds-on-panel: #ffffff;
+  --ds-net: #94a3b8;                               /* the points behind the inner pages */
+  --ds-shadow-1: 0 1px 2px rgba(15, 27, 45, 0.06);
+  --ds-shadow-2: 0 18px 40px -18px rgba(15, 27, 45, 0.28), 0 3px 10px rgba(15, 27, 45, 0.06);
+}
+@mixin ground-dark {
+  color-scheme: dark;
+  --ds-bg: #111316;
+  --ds-surface: #191b1f;
+  --ds-surface-elev: #1c1f23;
+  --ds-surface-hover: #272a30;
+  --ds-ink: #f4f3ef;
+  --ds-body: #d3d5d9;
+  --ds-muted: #a5a8af;
+  --ds-soft: #7e838c;
+  --ds-line: #31343a;
+  --ds-line-soft: #25282d;
+  --ds-accent: #ff9a5c;
+  --ds-accent-2: #f4f3ef;
+  --ds-accent-soft: rgba(255, 154, 92, 0.13);
+  --ds-bad: #ff6b81;
+  --ds-panel: #1c1f23;
+  --ds-on-panel: #f4f3ef;
+  --ds-net: #6b7688;
+  --ds-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-shadow-2: 0 18px 44px -16px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+/* The films, their players and code are drawn on black whatever the page is on. */
+@mixin ground-film {
+  --ds-font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;   /* the films are drawn, and measured, in this one */
+  color-scheme: dark;
+  --ds-bg: #0a0f1c;
+  --ds-surface: #0f172a;
+  --ds-surface-elev: #131c2f;
+  --ds-surface-hover: #1a2540;
+  --ds-ink: #f1f5f9;
+  --ds-body: #cbd5e1;
+  --ds-muted: #94a3b8;
+  --ds-soft: #64748b;
+  --ds-line: #1e293b;
+  --ds-line-soft: #131c2f;
+  --ds-accent: #38bdf8;
+  --ds-accent-2: #7dd3fc;
+  --ds-accent-soft: rgba(56, 189, 248, 0.12);
+  --ds-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-shadow-2: 0 16px 48px -16px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+:root { @include ground-light; }
+@media (prefers-color-scheme: dark) { :root { @include ground-dark; } }
+html[data-theme="dark"], .labf, .labf-embed, div.highlighter-rouge, figure.highlight { @include ground-film; }
+
+/* What the theme's own partials ask for, in the terms above. They are set on
+   every element that changes ground, since a variable that names another is
+   worked out where it is declared. */
+:root, html[data-theme="dark"], .labf, .labf-embed, div.highlighter-rouge, figure.highlight {
   --global-bg-color: var(--ds-bg);
   --global-text-color: var(--ds-body);
   --global-text-color-light: var(--ds-muted);
@@ -58,44 +115,11 @@
   --global-border-color: var(--ds-line);
   --global-dark-border-color: var(--ds-line);
   --global-footer-bg-color: transparent;
-}
-
-html[data-theme="dark"] {
-  /* Palette — dark. Until 2026-12-28 the page was #0a0f1c, a step from black,
-     and a card on it was hardly lighter, so page, cards and film stills ran
-     into one dark mass. The page is lifted, the cards stand clear of it, and
-     the stills, which are drawn on black, read as pictures. */
-  --ds-bg: #141c2c;
-  --ds-surface: #1d273a;
-  --ds-surface-elev: #212c41;
-  --ds-surface-hover: #283550;
-  --ds-ink: #f8fafc;
-  --global-toc-bg-color: var(--ds-surface);
-  --ds-body: #dbe3ee;
-  --ds-muted: #adbacc;
-  --ds-soft: #8493aa;
-  --ds-line: #33415a;
-  --ds-line-soft: #263248;
-  --ds-accent: #38bdf8;     /* sky-400 */
-  --ds-accent-2: #7dd3fc;   /* sky-300 */
-  --ds-accent-soft: rgba(56, 189, 248, 0.12);
-  --ds-amber: #fbbf24;
-
-  --ds-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --ds-shadow-2: 0 16px 48px -16px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
-
-  --global-bg-color: var(--ds-bg);
-  --global-text-color: var(--ds-body);
-  --global-text-color-light: var(--ds-muted);
-  --global-link-color: var(--ds-accent);
-  --global-link-color-hover: var(--ds-accent-2);
-  --global-link-color-visited: var(--ds-accent);
-  --global-masthead-link-color: var(--ds-ink);
-  --global-masthead-link-color-hover: var(--ds-accent);
-  --global-base-color: var(--ds-accent);
-  --global-border-color: var(--ds-line);
-  --global-dark-border-color: var(--ds-line);
-  --global-footer-bg-color: transparent;
+  --global-toc-bg-color: var(--ds-surface-elev);
+  --global-thead-color: var(--ds-surface-elev);
+  --global-fig-caption-color: var(--ds-muted);
+  --global-code-background-color: var(--ds-surface-elev);
+  --global-code-text-color: var(--ds-ink);
 }
 
 /* Accessibility focus states */
@@ -103,4 +127,3 @@ html[data-theme="dark"] {
   outline: 2px solid var(--ds-accent);
   outline-offset: 2px;
 }
-

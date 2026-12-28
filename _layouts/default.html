@@ -5,9 +5,8 @@ layout: compress
 {% include base_path %}
 
 <!doctype html>
-<!-- Dark-only site: stamp the theme server-side so there is no flash of the
-     light palette before the deferred JS runs. -->
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js" data-theme="dark">
+<!-- Light or dark follows the visitor's device, in the stylesheet alone (_sass/_design-system.scss). -->
+<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
   <head>
     {%- comment -%}
       head.html ends by including head/custom.html, so naming it again here
@@ -19,7 +18,7 @@ layout: compress
 
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    <div id="tsparticles" aria-hidden="true"></div>
+    {% unless page.url == "/" %}<div id="tsparticles" aria-hidden="true"></div>{% endunless %}
 
     {% include masthead.html %}
     {% include search.html %}

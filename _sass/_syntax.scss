@@ -7,9 +7,9 @@ div.highlighter-rouge, figure.highlight {
   margin-bottom: 1em;
   padding: 1em;
   border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
-  background-color: var(--global-code-background-color);
-  box-shadow: $box-shadow;
+  border-radius: var(--ds-radius-sm);
+  background-color: #111a2b;
+  color: var(--ds-body);
   font-size: $type-size-4;
 
   .ep-copy-btn {

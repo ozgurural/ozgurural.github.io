@@ -25,7 +25,7 @@ header:
     <strong>Sources:</strong>
     <span>My <a href="/publication/2025-secureproofoflearning">SecurePoL paper</a> (Ural &amp; Yoshigoe, IEEE Access 2025) and <a href="https://commons.erau.edu/edt/905/">dissertation</a>, which train one design from each of the three watermark families under one regime and compare them; trigger sets follow <a href="https://www.usenix.org/conference/usenixsecurity18/presentation/adi">Adi et al. (2018)</a>. The examples in the film are illustrations, not a shared benchmark.</span>
   </div>
-  <p class="lab-film__alt">Part of the model-ownership series. Start with <a href="/lab/training-fingerprint/">SecurePoL</a>, the research it comes from.</p>
+  <p class="lab-film__alt">Part of the model-ownership series, with <a href="/lab/model-heist/">Could this AI be a copy?</a> and <a href="/lab/training-fingerprint/">SecurePoL</a>.</p>
   <aside class="lab-lvd__facts" aria-label="At a glance">
     <p class="lab-lvd__facts-title">At a glance</p>
     <dl>

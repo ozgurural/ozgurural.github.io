@@ -8,7 +8,7 @@
  * Loads each page at the widths people actually use, from a phone to a wide
  * desktop, and reports what a screenshot at one width hides:
  *   - horizontal overflow (the page scrolls sideways)
- *   - the headline of the home page running into the portrait beside it
+ *   - the words of the home page running into the photograph beside them
  *   - the masthead and the page not sharing one centre line
  *   - a control of the bar pushed off the screen or under another one
  *   - the button back to the top standing on a link at the foot of the page
@@ -66,13 +66,13 @@ const args = process.argv.slice(2).map(a => a.replace(/^[A-Za-z]:\/Program Files
         if (de.scrollWidth > innerWidth + 1) r.push(`page scrolls sideways: ${de.scrollWidth} > ${innerWidth}`);
         const col = document.querySelector('#main > .page, #main > .archive, #main > article, #main > .ep-home');
         // two columns beside each other: the words of either must stay in their own
-        const hero = document.querySelector('.ep-hero__text'), person = document.querySelector('.ep-hero__person');
-        if (hero && person) {
-          const a = hero.getBoundingClientRect(), b = person.getBoundingClientRect();
-          const beside = a.right <= b.left + 1, above = b.bottom <= a.top + 1;
-          if (!beside && !above) r.push(`the portrait's box ${Math.round(b.left)}-${Math.round(b.right)} overlaps the headline's ${Math.round(a.left)}-${Math.round(a.right)}`);
-          for (const [name, el, box] of [['headline', hero, a], ['portrait', person, b]])
-            for (const { q, t } of ink(el)) if (q.right > box.right + 2 || q.left < box.left - 2) { r.push(`${name} column: text runs out of it (${Math.round(q.left)}-${Math.round(q.right)} in ${Math.round(box.left)}-${Math.round(box.right)}): "${t}"`); break; }
+        const words = document.querySelector('.ep-hero__in'), photo = document.querySelector('.ep-hero__photo img');
+        if (words && photo) {
+          const b = photo.getBoundingClientRect(), page = words.getBoundingClientRect();
+          for (const { q, t } of ink(words)) {
+            if (q.left < b.right && q.right > b.left && q.top < b.bottom && q.bottom > b.top) { r.push(`"${t}" runs into the photograph`); break; }
+            if (q.right > page.right + 1 || q.left < page.left - 6) { r.push(`"${t}" runs out of the opening (${Math.round(q.left)}-${Math.round(q.right)})`); break; }
+          }
         }
         const bar = [...document.querySelectorAll('.masthead .visible-links > li > a, .masthead #site-nav > button, .masthead__cta')].filter(vis)
           .map(e => ({ n: (e.getAttribute('aria-label') || e.textContent).trim(), r: e.getBoundingClientRect() })).filter(x => x.r.width);

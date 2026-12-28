@@ -9,10 +9,14 @@
 (function () {
   var host = document.getElementById('tsparticles');
   if (!host) return;
-  var RGB = '88,196,221', LINK = 150, GRAB = 160, SPEED = 18;
+  // its colour is a token, since the page behind it is light or dark with the device
+  var RGB = '', LINK = 150, GRAB = 160, SPEED = 18;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canvas = host.appendChild(document.createElement('canvas'));
   var ctx = canvas.getContext('2d');
+  function colour() { var v = getComputedStyle(host).getPropertyValue('--ds-net').trim().replace('#', ''); RGB = [0, 2, 4].map(function (i) { return parseInt(v.substr(i, 2), 16); }).join(); }
+  colour();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { colour(); if (still) draw(last / 1000); });
   var W = 0, H = 0, points = [], pointer = null, last = 0;
 
   // back and forth between lo and hi, `rate` units a second

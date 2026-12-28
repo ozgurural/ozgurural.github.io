@@ -30,8 +30,11 @@ const puppeteer = require('puppeteer');
     }, [project, { title: 'Synthetic escaping case', url: '/synthetic/', excerpt: 'Safe fallback',
       content: 'Security <img src=x onerror=alert(1)> & "credentials" remain plain text.' }]);
     await page.addScriptTag({ path: path.join(built, 'assets/js/search.js') });
-    await page.click('#search-toggle');
-    await page.type('#search-input', 'Comodo');
+    // letters typed in the same breath as the panel opens must not be lost
+    await page.evaluate(() => { document.querySelector('#search-toggle').click(); });
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'search-input', 'the box has the focus as soon as the panel is open');
+    await page.keyboard.type('Com'); await new Promise(done => setTimeout(done, 80)); await page.keyboard.type('odo');
+    assert.equal(await page.$eval('#search-input', el => el.value), 'Comodo', 'no letter is lost');
     await page.waitForFunction(() => /comodo/i.test(document.querySelector('.search-results__excerpt')?.textContent || ''));
     assert.match(await page.$eval('.search-results__excerpt', el => el.textContent), /comodo/i);
     await page.$eval('#search-input', el => { el.value = 'Security'; el.dispatchEvent(new Event('input')); });

@@ -2,24 +2,21 @@
 
 <!-- start custom head snippets -->
 
-<script>
-  /* Force dark mode — light mode removed */
-  document.documentElement.setAttribute("data-theme", "dark");
-</script>
-
 <!-- Favicons & PWA -->
 <link rel="icon" type="image/png" sizes="32x32" href="{{ base_path }}/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ base_path }}/images/favicon-192x192.png">
 <link rel="icon" href="{{ base_path }}/images/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png">
 <link rel="manifest" href="{{ base_path }}/images/manifest.json">
-<meta name="theme-color" content="#141c2c">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
 
-<!-- Inter (body), Space Grotesk (display), JetBrains Mono (code), self-hosted:
-     see scripts/vendor-webfonts.js. Only body text is preloaded, so the display
-     and mono faces do not compete with it for the first paint.
+<!-- Inter (body), Schibsted Grotesk (headings), JetBrains Mono (code) and Space
+     Grotesk (the films), self-hosted: see scripts/vendor-webfonts.js. The body
+     and the headings are preloaded, since every page opens on both and a title
+     that changes face after it has been painted is seen at once.
 
-     The filename comes from site.data.webfonts rather than being typed here:
+     The filenames come from site.data.webfonts rather than being typed here:
      which weights end up sharing one physical file is decided by the script
      (Google can repack its variable-font ranges any time it likes), so a name
      hardcoded into this include is one repack away from preloading a 404. The
@@ -30,6 +27,8 @@
 {% if site.data.webfonts.preload_font %}
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="{{ base_path }}/assets/webfonts/gf/{{ site.data.webfonts.preload_font }}">
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="{{ base_path }}/assets/webfonts/gf/{{ site.data.webfonts.preload_display }}">
 {% endif %}
 
 {% if page.url == "/" or page.url == "/index.html" %}

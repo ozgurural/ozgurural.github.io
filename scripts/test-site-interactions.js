@@ -43,7 +43,7 @@ const ROOT = path.resolve(__dirname, '..');
     };
 
     await page.setViewport({ width: 390, height: 844 });
-    await go('/');
+    await go('/publications/');
     await check('local assets are being tested', () => [...document.scripts].some(s => s.src.startsWith(location.origin + '/assets/js/main.min.js')));
     // The ambient constellation must actually paint: a 0x0 canvas or a script
     // that never ran is invisible to every other check here.
@@ -96,7 +96,33 @@ const ROOT = path.resolve(__dirname, '..');
       throw new Error('the constellation did not paint; diag=' + JSON.stringify(diag));
     }
     checked++;
-    console.log('PASS: the constellation paints on the home page');
+    console.log('PASS: the constellation paints on an inner page');
+
+    // The opening of the home page: the scene paints, a route that keeps to the rule is used, one that breaks it is not.
+    await go('/');
+    if (await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
+      await page.waitForFunction(() => window.ROUTE && document.querySelector('.ep-scene.is-on canvas'), { timeout: 15000 });
+      await check('the home page draws its scene', () => {
+        window.ROUTE.at(8, false);                                     // drawn and read in one task, while the picture is still there
+        const c = document.createElement('canvas'); c.width = c.height = 48; const x = c.getContext('2d');
+        x.drawImage(document.querySelector('.ep-scene canvas'), 0, 0, 48, 48);
+        return x.getImageData(0, 0, 48, 48).data.filter((v, i) => i % 4 === 3 && v > 0).length > 400;
+      });
+      await check('a route that keeps to the rule is used', () => /so it is used/.test(window.ROUTE.at(-1, false)));
+      await check('a route that breaks the rule is dropped for the backup', () => /backup/.test(window.ROUTE.at(-1, true)));
+      // the backup must never break the rule itself, at any size the page is seen at
+      for (const [width, height] of [[390, 844], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) {
+        await page.setViewport({ width, height });
+        await page.waitForFunction(w => Math.abs(document.querySelector('.ep-scene canvas').clientWidth - w) < 20, {}, width);
+        await check(`every route that is used keeps to the rule at ${width} x ${height}`, () => { const all = window.ROUTE.all(); return all.length === 5 && all.every(r => r.clear) && !all[0].dropped && all[1].dropped; });
+      }
+      await page.setViewport({ width: 390, height: 844 });
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+      await go('/');
+      await check('less motion gives one still picture and no button to start it', () => document.querySelector('.ep-scene.is-on') && document.querySelector('.ep-scene__again').hidden && /backup/.test(document.querySelector('.ep-scene__note').textContent));
+      await page.emulateMediaFeatures([]);
+      await go('/');
+    } else console.log('SKIP: no WebGL2 here, so the home page is without its scene');
     await page.click('#site-nav > button');
     await check('mobile menu announces open state', () => document.querySelector('#site-nav > button').getAttribute('aria-expanded') === 'true');
     await page.keyboard.press('Escape');
@@ -185,7 +211,7 @@ const ROOT = path.resolve(__dirname, '..');
     // once, and a visitor noticed; a clip that is missing is as quiet as none.
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     await page.setViewport({ width: 1280, height: 900 });
-    for (const [url, least] of [['/', 3], ['/lab/', 12], ['/projects/', 1], ['/publications/', 3], ['/publication/2025-secureproofoflearning', 1]]) {
+    for (const [url, least] of [['/', 2], ['/lab/', 12], ['/projects/', 1], ['/publications/', 3], ['/publication/2025-secureproofoflearning', 1]]) {
       await go(url);
       await check(`every film picture on ${url} has its clip`, async least => {
         const films = [...document.querySelectorAll('.media__badge--play')].map(badge => badge.closest('a'));

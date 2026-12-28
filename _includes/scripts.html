@@ -8,5 +8,7 @@
 
 {% include comments-providers/scripts.html %}
 
-<!-- The constellation: decorative, so it waits for the parsed document. -->
-<script defer src="{{ base_path }}/assets/js/constellation.js?v={{ site.time | date: '%s' }}"></script>
+<!-- Drawn behind the words, so both wait for the parsed document: on the home
+     page his subject at work, on every other page the constellation. -->
+{% if page.url == "/" %}<script defer src="{{ base_path }}/assets/js/route.js?v={{ site.time | date: '%s' }}"></script>
+{% else %}<script defer src="{{ base_path }}/assets/js/constellation.js?v={{ site.time | date: '%s' }}"></script>{% endif %}

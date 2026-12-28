@@ -35,8 +35,11 @@ const FAILING = new Set(['critical', 'serious', 'moderate']);
 
     const byRule = new Map();
     const detailLines = [];
-    for (const route of PAGES) {
-      await page.goto(BASE + route, { waitUntil: 'networkidle2', timeout: 60000 });
+    // the page is light or dark with the visitor's device, and both have to pass
+    for (const scheme of ['light', 'dark']) for (const path_ of PAGES) {
+      const route = `${path_} (${scheme})`;
+      await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }]);
+      await page.goto(BASE + path_, { waitUntil: 'networkidle2', timeout: 60000 });
       await page.evaluate(() => document.fonts.ready);
       // The page fades in, and axe reads a half-faded colour as low contrast.
       // Wait for the finite animations; the looping ones never finish.

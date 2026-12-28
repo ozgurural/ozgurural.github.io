@@ -15,10 +15,10 @@ header:
 
 <ul class="ep-cards ep-cards--two">
   <li>
-    <a class="media" href="https://github.com/ozgurural/SecurePoL-with-Watermarking" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" alt="" width="640" height="336" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge">Code</span></a>
-    <div class="meta">2025 · Published research · Code</div>
-    <h3 class="title"><a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">SecurePoL with Watermarking</a></h3>
-    <p class="desc">The reference implementation behind my dissertation and the SecurePoL paper. A training record is accepted only if it replays and the model carries the owner's watermark, so a forger has two checks to pass. The repository also includes <a href="https://arxiv.org/abs/2108.09454">Zhang et al.'s published attack</a> (IEEE S&amp;P 2022) as a reference. <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">Code</a> · <a href="/publication/2025-secureproofoflearning">Paper</a> · <a href="/lab/training-fingerprint/">Film</a></p>
+    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/level-d.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
+    <div class="meta">2026 · Research film · Open direction</div>
+    <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
+    <p class="desc">A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same. Every rule is cited from the regulation text; the thesis is my own and not yet published.</p>
   </li>
   <li>
     <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" decoding="async">{% include film-preview.html film="deadline" %}<span class="media__badge">Interactive</span></a>
@@ -27,10 +27,10 @@ header:
     <p class="desc">Where should a model run when a controller has to act sixty times a second? One answer: the controller never waits for it, ignores an answer that is too old, and has a backup for when none arrives. The browser experiment tests that against a controller that waits, on a synthetic scheduling model.</p>
   </li>
   <li>
-    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/level-d.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
-    <div class="meta">2026 · Research film · Open direction</div>
-    <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
-    <p class="desc">A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same. Every rule is cited from the regulation text; the thesis is my own and not yet published.</p>
+    <a class="media" href="https://github.com/ozgurural/SecurePoL-with-Watermarking" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" alt="" width="640" height="336" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge">Code</span></a>
+    <div class="meta">2025 · Published research · Code</div>
+    <h3 class="title"><a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">SecurePoL with Watermarking</a></h3>
+    <p class="desc">The reference implementation behind my dissertation and the SecurePoL paper. A training record is accepted only if it replays and the model carries the owner's watermark, so a forger has two checks to pass. The repository also includes <a href="https://arxiv.org/abs/2108.09454">Zhang et al.'s published attack</a> (IEEE S&amp;P 2022) as a reference. <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">Code</a> · <a href="/publication/2025-secureproofoflearning">Paper</a> · <a href="/lab/training-fingerprint/">Film</a></p>
   </li>
   <li>
     <a class="media" href="/publication/2019-metu-masters-thesis" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/cyber-events.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="cyber-events" %}<span class="media__badge">Code</span></a>

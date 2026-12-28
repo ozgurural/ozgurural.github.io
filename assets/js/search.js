@@ -65,7 +65,7 @@
 
   // Where a visitor who has not typed anything yet most likely wants to go.
   var SUGGESTIONS = [
-    { cat: "Publication",   title: "SecurePoL: Watermarking + Proof-of-Learning",    url: "/publication/2025-secureproofoflearning" },
+    { cat: "Publications",  title: "Papers, theses and reports",                     url: "/publications/" },
     { cat: "Project",       title: "Avion Assistant: every answer cited",            url: "/projects/avion-assistant/" },
     { cat: "Research Lab",  title: "Twelve short films",                             url: "/lab/" },
     { cat: "Talk",          title: "Who trained this model?",                        url: "/talks/" },
@@ -223,7 +223,11 @@
     toggleBtn.setAttribute("aria-expanded", "true");
     loadIndex();
     if (!input.value.trim()) renderSuggestions();
-    window.setTimeout(function () { input.focus(); input.select(); }, 40);
+    // At once and not on a timer: the timer selected what a quick hand had already
+    // typed, so the next letter replaced it, and an iPhone opens its keyboard only
+    // for a focus given inside the tap.
+    input.focus();
+    if (input.value) input.select();
   }
   function closeSearch() {
     if (overlay.hidden) return;

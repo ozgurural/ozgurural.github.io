@@ -128,7 +128,7 @@ async function covers(browser) {
     await p.close();
   }
 }
-const FILM_CARDS = ['securepol', 'level-d', 'deadline', 'blockchain-ml', 'watermark', 'redundancy', 'gradient-descent', 'model-heist'];
+const FILM_CARDS = ['deadline', 'level-d', 'securepol', 'blockchain-ml', 'watermark', 'redundancy', 'gradient-descent', 'model-heist'];
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const keep = s => esc(s).replace(/Proof-of-Learning|real-time/g, '<span style="white-space:nowrap">$&</span>');   // no break at their hyphens

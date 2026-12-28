@@ -35,33 +35,29 @@ redirect_from:
      research agenda with its evidence, then experience; the full publication
      record lives on /publications/. -->
 
-<section class="ep-hero" aria-labelledby="hero-title">
-  <div class="ep-hero__person">
-    <div class="ep-portrait">
-      <img src="/images/portrait.webp" srcset="/images/portrait-240.webp 240w, /images/portrait.webp 700w" sizes="(min-width: 1024px) 330px, 72px" alt="Dr. Ozgur Ural" width="700" height="700" fetchpriority="high" decoding="async">
-    </div>
-    <p class="ep-hero__who"><strong>Dr. Ozgur Ural</strong> <span>AI Research Scientist &amp; Senior Software Engineer</span> <span>U.S. Ph.D., three first-author IEEE Access papers</span></p>
-    <ul class="ep-hero__links">
-      <li><a href="{{ site.author.googlescholar }}" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a></li>
-      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
-      <li><a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a></li>
-    </ul>
-  </div>
-  <div class="ep-hero__text">
-    <p class="ep-hero__kicker">AI Research Scientist &amp; Senior Software Engineer</p>
-    <h1 class="ep-hero__title" id="hero-title"><span class="accent">Trustworthy AI</span> <br>for <span class="whole">mission-critical</span> systems.</h1>
-    <p class="ep-hero__lede">I'm <strong>Dr. Ozgur Ural</strong>. At <a href="https://www.aviongroup.aero/">Avion</a> I lead the company's AI research and development and build real-time software for Level D flight simulators.</p>
-    <p class="ep-hero__proof">U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.</p>
+<section class="ep-hero" aria-labelledby="hero-name">
+  <div class="ep-scene" aria-hidden="true"></div>
+  <div class="ep-hero__in">
+    <h1 class="ep-hero__name" id="hero-name">Dr. Ozgur Ural</h1>
+    <p class="ep-hero__role">AI Research Scientist &amp; Senior Software Engineer</p>
+    <div class="ep-hero__photo"><img src="/images/ozgururalpp.webp" srcset="/images/avatar-350.webp 350w, /images/ozgururalpp.webp 500w" sizes="(min-width: 1024px) 380px, 148px" alt="Dr. Ozgur Ural" width="500" height="500" fetchpriority="high" decoding="async"></div>
+    <p class="ep-hero__motto">Trustworthy AI for mission-critical systems.</p>
+    <p class="ep-hero__lede">At <a href="https://www.aviongroup.aero/">Avion</a> I lead the company's AI research and development and build real-time software for Level D flight simulators. U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.</p>
     <div class="ep-hero__cta">
       <a href="#research-agenda">Research agenda</a>
       <a href="/projects/">Projects</a>
       <a href="mailto:{{ site.author.email }}">Get in touch</a>
     </div>
-    <p class="ep-hero__status">
-      <span class="ep-status-dot" aria-hidden="true"></span>
-      <span>Leiden, Netherlands. Open to research collaboration, advisory work and speaking.</span>
-    </p>
+    <ul class="ep-hero__links">
+      <li><a href="{{ site.author.googlescholar }}" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a></li>
+      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+    </ul>
+  </div>
+  <div class="ep-scene__bar">
+    <p class="ep-scene__note" aria-hidden="true"></p>
+    <p class="ep-scene__more"><a href="/lab/determinism/">The idea in a two-minute film</a> <button type="button" class="ep-scene__again">Try another route</button></p>
+    <p class="sr-only">Illustration on made-up ground: an AI proposes a route, a fixed rule checks every point of it before it is used, and a route that breaks the rule is dropped for a backup that needs no AI.</p>
   </div>
 </section>
 
@@ -72,11 +68,11 @@ redirect_from:
 
 <ul class="ep-cards ep-cards--two">
   <li class="ep-cards__lead">
-    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" srcset="/images/cards/securepol.webp 640w, /images/cards/securepol-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge media__badge--play">Film · 2:02</span></a>
-    <div class="meta">2025 · IEEE Access</div>
-    <h3 class="title"><a href="/publication/2025-secureproofoflearning">SecurePoL: Watermarking + Proof-of-Learning</a></h3>
-    <p class="desc">The trainer keeps a record of the run that others can replay, and plants a secret watermark in the model as it trains. A claim counts only if both check out. In the experiments, forged records that passed the replay failed the watermark check. The cost on CIFAR-10 with ResNet-20: at most 0.58 points of accuracy and 0.6 to 17.3% more training time.</p>
-    <p class="pub__links"><a href="/publication/2025-secureproofoflearning">Paper</a><a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">Code</a><a href="/lab/training-fingerprint/">Film</a><a href="/talks/who-trained-this-model/">Slides</a></p>
+    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/level-d.webp" srcset="/images/cards/level-d.webp 640w, /images/cards/level-d-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
+    <div class="meta">2026 · Research film</div>
+    <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
+    <p class="desc">These are the machines I write software for. A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same. Every rule in the film is cited from the regulation text, and no employer design is shown.</p>
+    <p class="pub__links"><a href="/lab/level-d-60hz/">Film</a><a href="/projects/#industry">What I build at Avion</a></p>
   </li>
   <li>
     <a class="media" href="/projects/avion-assistant/" tabindex="-1" aria-hidden="true"><img src="/images/cards/avion-assistant.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Case study · Slides</span></a>
@@ -91,16 +87,16 @@ redirect_from:
     <p class="desc">The plan I wrote for Avion: what runs on company machines, what may use a hosted model and what runs at the edge. The interactive view walks through what is built, and marks each step as in use, on a lab deployment or on synthetic data.</p>
   </li>
   <li>
-    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/level-d.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
-    <div class="meta">2026 · Research film</div>
-    <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
-    <p class="desc">A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same. Every rule is cited from the regulation text.</p>
-  </li>
-  <li>
     <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="deadline" %}<span class="media__badge media__badge--play">Film · 1:54</span></a>
     <div class="meta">2026 · Design experiment</div>
     <h3 class="title"><a href="/lab/determinism/">AI meets the deadline</a></h3>
     <p class="desc">A controller acts sixty times a second and the model it relies on is slow. Run both designs in the browser: one waits for the model, the other never does, drops an answer that is too old and has a backup for when none arrives.</p>
+  </li>
+  <li>
+    <a class="media" href="/publication/2025-dissertation" tabindex="-1" aria-hidden="true"><img src="/images/cards/pub-2025-dissertation.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></a>
+    <div class="meta">2021–2025 · Ph.D. research · IEEE Access</div>
+    <h3 class="title"><a href="/publication/2025-dissertation">Who trained a model, and whose is it?</a></h3>
+    <p class="desc">Keep a record of training that others can replay, and plant a mark that shows who owns the model. My dissertation and two IEEE Access papers join the two checks, so that a forged claim has to pass both. All of it is under <a href="/publications/">Publications</a>.</p>
   </li>
 </ul>
 
@@ -115,7 +111,7 @@ redirect_from:
     <span class="ep-agenda__status">Published · IEEE Access 2024 and 2025 · Ph.D. 2025</span>
     <h3>Proving how a model was trained, and who owns it</h3>
     <p>Models are bought, fine-tuned and shipped by people who did not train them. A training record (Proof-of-Learning) can show that the work was done, but it can be forged. A watermark can show whose model it is, but not how it was trained.</p>
-    <p class="ep-agenda__done">In my dissertation and the SecurePoL paper the watermark is learned inside the recorded run, and the two are checked together. For the two forgery attacks studied, the attacker's computation rises more than tenfold. Removing the watermark changes the weights, so the model no longer matches its record. Still open: large models, fine-tuning, and records that do not grow with the model. <a href="/publication/2024-ieee-access-watermarking">IEEE Access 2024</a> · <a href="/publication/2025-secureproofoflearning">IEEE Access 2025</a> · <a href="/publication/2025-dissertation">the dissertation</a> · <a href="/lab/training-fingerprint/">the film</a> · <a href="/talks/who-trained-this-model/">a talk, with slides</a></p>
+    <p class="ep-agenda__done">In my dissertation and the 2025 paper the watermark is learned inside the recorded run, and the two are checked together. For the two forgery attacks studied, the attacker's computation rises more than tenfold. Removing the watermark changes the weights, so the model no longer matches its record. Still open: large models, fine-tuning, and records that do not grow with the model. <a href="/publication/2024-ieee-access-watermarking">IEEE Access 2024</a> · <a href="/publication/2025-secureproofoflearning">IEEE Access 2025</a> · <a href="/publication/2025-dissertation">the dissertation</a> · <a href="/lab/training-fingerprint/">the film</a> · <a href="/talks/who-trained-this-model/">a talk, with slides</a></p>
   </li>
   <li>
     <span class="ep-agenda__status">Open direction · Not yet published</span>
@@ -153,7 +149,7 @@ redirect_from:
   <li class="ep-pillar">
     <span class="ep-pillar__tag">Research into Practice</span>
     <h3>Evidence a product team can use</h3>
-    <p>The <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">SecurePoL code</a> is public, so its results can be checked. <a href="/talks/">A talk with slides</a> and twelve short films in the <a href="/lab/">Research Lab</a> explain the work, and the classic results behind it, to people outside the field.</p>
+    <p>The <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">code behind my dissertation</a> is public, so its results can be checked. <a href="/talks/">A talk with slides</a> and twelve short films in the <a href="/lab/">Research Lab</a> explain the work, and the classic results behind it, to people outside the field.</p>
   </li>
 </ul>
 </section>
@@ -170,7 +166,7 @@ redirect_from:
   </li>
   <li>
     <span class="when">2021–2025</span>
-    <span class="what"><strong>Ph.D. in Electrical Engineering &amp; Computer Science, Embry-Riddle Aeronautical University</strong> (Graduate Research Assistant). Dissertation: <em>Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking</em>, guided by Dr. Kenji Yoshigoe (Committee Chair) and IEEE Fellow <a href="https://umbc.edu/academics/faculty/houbing-song/">Dr. Houbing Song</a>. Three first-author IEEE Access papers, including SecurePoL (December 2025) with Dr. Yoshigoe after graduation. <a href="https://commons.erau.edu/edt/905/">Dissertation</a> · <a href="https://www.parchment.com/u/award/f48bdb435249f1ac871ed66e818ef1ae">Verify diploma</a>.</span>
+    <span class="what"><strong>Ph.D. in Electrical Engineering &amp; Computer Science, Embry-Riddle Aeronautical University</strong> (Graduate Research Assistant). Dissertation: <em>Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking</em>, guided by Dr. Kenji Yoshigoe (Committee Chair) and IEEE Fellow <a href="https://umbc.edu/academics/faculty/houbing-song/">Dr. Houbing Song</a>. Three first-author IEEE Access papers (2023, 2024 and 2025). <a href="https://commons.erau.edu/edt/905/">Dissertation</a> · <a href="https://www.parchment.com/u/award/f48bdb435249f1ac871ed66e818ef1ae">Verify diploma</a>.</span>
   </li>
   <li>
     <span class="when">2020–2021</span>
