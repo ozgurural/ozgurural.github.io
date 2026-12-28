@@ -9,8 +9,8 @@ permalink: /images/manifest.json
 	"start_url": "{{ site.baseurl | default: '/' }}",
 	"lang": {{ site.locale | default: "en" | jsonify }},
 	"display": "minimal-ui",
-	"background_color": "#0a0f1c",
-	"theme_color": "#0a0f1c",
+	"background_color": "#141c2c",
+	"theme_color": "#141c2c",
 	"icons": [
 		{
 			"src": "/images/favicon-192x192.png",

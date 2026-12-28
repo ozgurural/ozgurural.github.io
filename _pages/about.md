@@ -3,7 +3,6 @@ permalink: /
 title: "Trustworthy AI for Mission-Critical Systems"
 hide_title: true
 excerpt: "AI research scientist and senior software engineer: trustworthy AI for mission-critical systems. U.S. Ph.D., three first-author IEEE Access papers."
-author_profile: true
 redirect_from:
   - /about/
   - /about.html
@@ -36,26 +35,40 @@ redirect_from:
      research agenda with its evidence, then experience; the full publication
      record lives on /publications/. -->
 
-<section class="ep-hero">
-  <h1 class="ep-hero__title"><span class="accent">Trustworthy AI</span><br>for mission-critical systems.</h1>
-  <p class="ep-hero__lede">
-    I'm <strong>Dr. Ozgur Ural</strong>, an AI research scientist and senior software engineer at <a href="https://www.aviongroup.aero/">Avion</a>, where I lead the company's AI research and development and build real-time software for Level D flight simulators.
-  </p>
-  <p class="ep-hero__lede">
-    My research asks what it takes to trust a model: evidence of how it was trained and who owns it, robustness against attackers, and predictable timing inside a real-time loop. U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.
-  </p>
-  <p class="ep-hero__status">
-    <span class="ep-status-dot" aria-hidden="true"></span>
-    <span>Leiden, Netherlands. Open to research collaboration, advisory work and speaking.</span>
-  </p>
-  <div class="ep-hero__cta">
-    <a href="#research-agenda"><i class="fas fa-book-open" aria-hidden="true"></i> Research agenda</a>
-    <a href="/projects/">Projects</a>
-    <a href="mailto:drozgurural@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Get in touch</a>
+<section class="ep-hero" aria-labelledby="hero-title">
+  <div class="ep-hero__person">
+    <div class="ep-portrait">
+      <img src="/images/portrait.webp" srcset="/images/portrait-240.webp 240w, /images/portrait.webp 700w" sizes="(min-width: 1024px) 330px, 72px" alt="Dr. Ozgur Ural" width="700" height="700" fetchpriority="high" decoding="async">
+    </div>
+    <p class="ep-hero__who"><strong>Dr. Ozgur Ural</strong> <span>AI Research Scientist &amp; Senior Software Engineer</span> <span>U.S. Ph.D., three first-author IEEE Access papers</span></p>
+    <ul class="ep-hero__links">
+      <li><a href="{{ site.author.googlescholar }}" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a></li>
+      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+      <li><a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a></li>
+    </ul>
+  </div>
+  <div class="ep-hero__text">
+    <p class="ep-hero__kicker">AI Research Scientist &amp; Senior Software Engineer</p>
+    <h1 class="ep-hero__title" id="hero-title"><span class="accent">Trustworthy AI</span> <br>for <span class="whole">mission-critical</span> systems.</h1>
+    <p class="ep-hero__lede">I'm <strong>Dr. Ozgur Ural</strong>. At <a href="https://www.aviongroup.aero/">Avion</a> I lead the company's AI research and development and build real-time software for Level D flight simulators.</p>
+    <p class="ep-hero__proof">U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.</p>
+    <div class="ep-hero__cta">
+      <a href="#research-agenda">Research agenda</a>
+      <a href="/projects/">Projects</a>
+      <a href="mailto:{{ site.author.email }}">Get in touch</a>
+    </div>
+    <p class="ep-hero__status">
+      <span class="ep-status-dot" aria-hidden="true"></span>
+      <span>Leiden, Netherlands. Open to research collaboration, advisory work and speaking.</span>
+    </p>
   </div>
 </section>
 
-## Selected research &amp; architecture
+<div class="ep-head">
+  <h2 id="selected-research--architecture">Selected research &amp; architecture</h2>
+  <a class="ep-more" href="/projects/">All projects</a>
+</div>
 
 <ul class="ep-cards ep-cards--two">
   <li class="ep-cards__lead">
@@ -91,10 +104,12 @@ redirect_from:
   </li>
 </ul>
 
-## Research agenda {#research-agenda}
-
-<p class="ep-pillars__note">Three problems. For each: what I have shown or built, and how far it has got.</p>
-
+<section class="ep-split" aria-labelledby="research-agenda">
+  <div class="ep-split__head">
+    <h2 id="research-agenda">Research agenda</h2>
+    <p>My research asks what it takes to trust a model: evidence of how it was trained and who owns it, robustness against attackers, and predictable timing inside a real-time loop.</p>
+    <p>Three problems. For each: what I have shown or built, and how far it has got.</p>
+  </div>
 <ol class="ep-agenda">
   <li>
     <span class="ep-agenda__status">Published · IEEE Access 2024 and 2025 · Ph.D. 2025</span>
@@ -115,9 +130,10 @@ redirect_from:
     <p class="ep-agenda__done"><a href="/projects/avion-assistant/">Avion Assistant</a> covers the first: every claim is cited to its page. For the other two I am building a governance service, an R&amp;D project I prepared and got approved under WBSO, the Dutch R&amp;D tax-credit programme. On a lab deployment, its outbound boundary already decides which of the assistant's model calls may leave the company; if it cannot be reached, the call is logged and goes ahead. The part that rules on agents runs on synthetic data. <a href="/projects/">Projects</a> separates what is built from what is proposed.</p>
   </li>
 </ol>
+</section>
 
-## Technical leadership &amp; research practice
-
+<section class="ep-band" aria-labelledby="technical-leadership--research-practice">
+  <h2 id="technical-leadership--research-practice">Technical leadership &amp; research practice</h2>
 <ul class="ep-pillars">
   <li class="ep-pillar">
     <span class="ep-pillar__tag">Engineering Leadership</span>
@@ -140,9 +156,13 @@ redirect_from:
     <p>The <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">SecurePoL code</a> is public, so its results can be checked. <a href="/talks/">A talk with slides</a> and twelve short films in the <a href="/lab/">Research Lab</a> explain the work, and the classic results behind it, to people outside the field.</p>
   </li>
 </ul>
+</section>
 
-## Experience
-
+<section class="ep-split" aria-labelledby="experience">
+  <div class="ep-split__head">
+    <h2 id="experience">Experience</h2>
+    <p>Roles and degrees, newest first.</p>
+  </div>
 <ol class="ep-timeline">
   <li>
     <span class="when">2023–now</span>
@@ -173,6 +193,7 @@ redirect_from:
     <span class="what"><strong>B.Sc. in Computer Engineering, <a href="https://www.metu.edu.tr/">Middle East Technical University (METU)</a>.</strong> An English-medium programme, entered among roughly the top 1,000 of more than 1.5 million national candidates. Graduated with <strong>1st prize</strong> in the transportation and logistics sub-category of <a href="https://www.tubitak.gov.tr">TÜBİTAK</a>'s undergraduate graduation projects competition and <strong>2nd prize</strong> at the METU CENG graduation Demo Day for <a href="https://senior.ceng.metu.edu.tr/2014/clover/">Clover</a>, an autonomous delivery quadrotor built by a team of four and sponsored by Baykar.</span>
   </li>
 </ol>
+</section>
 
 <section class="ep-close" aria-labelledby="get-in-touch">
   <h2 id="get-in-touch">Get in touch</h2>

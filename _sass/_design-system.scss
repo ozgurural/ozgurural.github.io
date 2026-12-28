@@ -61,18 +61,21 @@
 }
 
 html[data-theme="dark"] {
-  /* Palette — dark */
-  --ds-bg: #0a0f1c;
-  --ds-surface: #0f172a;
-  --ds-surface-elev: #131c2f;
-  --ds-surface-hover: #1a2540;
-  --ds-ink: #f1f5f9;        /* slate-100 */
+  /* Palette — dark. Until 2026-12-28 the page was #0a0f1c, a step from black,
+     and a card on it was hardly lighter, so page, cards and film stills ran
+     into one dark mass. The page is lifted, the cards stand clear of it, and
+     the stills, which are drawn on black, read as pictures. */
+  --ds-bg: #141c2c;
+  --ds-surface: #1d273a;
+  --ds-surface-elev: #212c41;
+  --ds-surface-hover: #283550;
+  --ds-ink: #f8fafc;
   --global-toc-bg-color: var(--ds-surface);
-  --ds-body: #cbd5e1;       /* slate-300 */
-  --ds-muted: #94a3b8;      /* slate-400 */
-  --ds-soft: #64748b;       /* slate-500 */
-  --ds-line: #1e293b;       /* slate-800 */
-  --ds-line-soft: #131c2f;
+  --ds-body: #dbe3ee;
+  --ds-muted: #adbacc;
+  --ds-soft: #8493aa;
+  --ds-line: #33415a;
+  --ds-line-soft: #263248;
   --ds-accent: #38bdf8;     /* sky-400 */
   --ds-accent-2: #7dd3fc;   /* sky-300 */
   --ds-accent-soft: rgba(56, 189, 248, 0.12);

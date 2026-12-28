@@ -4,6 +4,7 @@ title: "Essays"
 excerpt: "Five fictional parables about making, seeing, trusting, and the emergence of a shared intelligence."
 header:
   og_image: "og/essays.jpg"
+reading: true
 ---
 
 <p class="ep-lead">

@@ -15,9 +15,14 @@ layout: default
 {% endif %}
 
 <main id="main" tabindex="-1">
-  {% include sidebar.html %}
-
-  <article class="page">
+  {%- comment -%}
+    Two widths. A page to be read (a post, a paper, a page marked `reading: true`)
+    keeps one column of text in the middle; a page to be scanned uses the whole
+    width for its cards. The author card with its ten links stood beside every
+    page until 2026-12-28; the footer carries those links now.
+  {%- endcomment -%}
+  {% assign reading = page.reading %}{% if page.collection == "posts" or page.collection == "publications" %}{% assign reading = true %}{% endif %}
+  <article class="page{% if reading %} page--read{% endif %}">
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
@@ -27,6 +32,7 @@ layout: default
           {% if page.venue and page.date %}
             {% include pub-head.html %}
           {% elsif page.date %}
+            {% if page.collection == "posts" %}<p class="byline"><img src="{{ base_path }}/images/avatar-192.webp" alt="" width="40" height="40" decoding="async"><span>By <a href="{{ base_path }}/" rel="author">{{ site.author.name }}</a>, {{ site.author.bio | split: " | " | first | escape }} at Avion</span></p>{% endif %}
             <p class="page__meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.read_time %} &middot; {% include read-time.html %}{% endif %}</p>
           {% elsif page.modified %}
             <p class="page__meta">Updated <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%-d %B %Y" }}</time></p>

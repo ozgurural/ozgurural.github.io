@@ -9,7 +9,7 @@ header:
   og_image: "og/projects.jpg"
 ---
 
-<p class="ep-lead">What I have built, in research and in industry. Designs that are still proposals are kept apart, at the end of the page. The <a href="/lab/">Research Lab</a> explains the ideas behind the research in twelve short films.</p>
+<p class="ep-lead">What I have built, in research and in industry. Designs that are still proposals are kept apart, at the end of the page. The <a href="/lab/">Research Lab</a> explains the ideas behind the research in twelve short films, and my public code is on <a href="https://github.com/ozgurural">GitHub</a>.</p>
 
 ## Research
 

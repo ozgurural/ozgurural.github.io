@@ -12,7 +12,7 @@ header:
 <p class="ep-lead">Twelve short films on who trained a model, AI inside real-time systems, and the classic results underneath. Each page says what its film shows (published research, engineering practice, an open question or other people's results) and what it rests on.</p>
 
 <ul class="ep-cards ep-cards--two">
-  <li class="ep-cards__lead">
+  <li class="ep-cards__lead ep-cards__lead--short">
     <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" srcset="/images/cards/securepol.webp 640w, /images/cards/securepol-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" fetchpriority="high" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge media__badge--play">Film · 2:02</span></a>
     <div class="meta">Published research · IEEE Access 2025</div>
     <h2 class="title"><a href="/lab/training-fingerprint/">SecurePoL: proving how a model was trained</a></h2>
