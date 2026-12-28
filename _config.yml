@@ -22,7 +22,7 @@ repository               : "ozgurural/ozgurural.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
-#               Additional customization can be done by editing /_includes/footer.html
+#               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
   avatar           : "ozgururalpp.webp"
@@ -255,6 +255,7 @@ defaults:
       type: posts
     values:
       layout: single
+      author_profile: true
       read_time: true
       comments: true
       share: true
@@ -265,6 +266,7 @@ defaults:
       type: pages
     values:
       layout: single
+      author_profile: true
 
   # _publications
   - scope:
@@ -272,6 +274,7 @@ defaults:
       type: publications
     values:
       layout: single
+      author_profile: true
       share: true
       comments: true
   # _portfolio
@@ -280,6 +283,7 @@ defaults:
       type: portfolio
     values:
       layout: single
+      author_profile: true
       share: true
       comment: true
 

@@ -4,7 +4,6 @@ title: "Privacy and Site Use"
 modified: 2026-12-25
 description: "How this portfolio handles visit statistics, hosting, external services, and contact messages."
 
-reading: true
 ---
 
 ## Site hosting

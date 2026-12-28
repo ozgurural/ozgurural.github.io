@@ -1,7 +1,7 @@
 /* ==========================================================================
    TYPOGRAPHY — universal coverage
    Applies the design-system fonts across EVERY surface so masthead,
-   content, archive list, and footer share the same voice.
+   sidebar, content, archive list, and footer share the same voice.
    No more "half new, half old" mismatch.
    ========================================================================== */
 
@@ -68,6 +68,75 @@ body { background-color: transparent; }
   background: var(--ds-accent);
 }
 
+/* ---- Sidebar / author profile ---- */
+.sidebar,
+.sidebar p,
+.sidebar li,
+.author__name,
+.author__pronouns,
+.author__bio,
+.author__urls li,
+.author__urls a {
+  font-family: var(--ds-font-sans);
+}
+.author__avatar { display: flex; justify-content: center; }
+.author__avatar img {
+  border: 2px solid var(--ds-line);
+  border-radius: 50%;
+  box-shadow: var(--ds-shadow-2);
+  transition: transform 0.25s ease;
+}
+.author__avatar img:hover { transform: scale(1.02); }
+.author__name {
+  font-family: var(--ds-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ds-ink);
+  text-align: center;
+}
+.author__pronouns,
+.author__bio {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ds-muted);
+  text-align: center;
+}
+.author__urls {
+  border-top: 1px solid var(--ds-line);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+.author__urls li {
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+}
+.author__urls a {
+  color: var(--ds-body);
+  transition: color 0.15s ease;
+  text-decoration: none;
+  display: inline-block;
+  min-height: 24px;
+}
+.author__urls a:hover { color: var(--ds-accent); }
+.author__urls i {
+  color: var(--ds-accent);
+  width: 1.25em;
+}
+/* Sidebar: long entries (location, employer) must wrap with a hanging indent
+   under the text, not clip at the sidebar edge (li is nowrap in _sidebar.scss
+   for the mobile dropdown, where content sizes the panel). text-indent is
+   inherited, so it must be reset on the icon or its glyph shifts out of view. */
+@media screen and (min-width: 1024px) {
+  .sidebar .author__urls li { white-space: normal; }
+  .sidebar .author__urls li > a {
+    display: block;
+    padding-left: 2.25em;
+    text-indent: -2.25em;
+  }
+  .sidebar .author__urls li > a i { text-indent: 0; }
+}
+
 /* ---- Content typography ---- */
 .page__content {
   overflow-wrap: anywhere;
@@ -114,7 +183,6 @@ body { background-color: transparent; }
 }
 .page__content iframe[src*="youtube"] { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 :where(.page__content) p { color: var(--ds-body); }
-.ep-lead, .page--read .page__content > p { text-wrap: pretty; }   // no single word on a last line; in a narrow card it only made the edge ragged
 :where(.page__content) :is(p, li) { font-size: 1.0625rem; line-height: 1.7; }
 
 /* Reading measure. Body copy that comes straight out of markdown had no
@@ -149,43 +217,26 @@ body { background-color: transparent; }
 }
 
 .page__title {
-  font-size: clamp(2rem, 1.3rem + 2.9vw, 3.2rem);
+  font-size: 2rem;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin: 0 0 1.1rem;
-  text-wrap: balance;
+  line-height: 1.15;
+  margin: 0.25rem 0 1.25rem;
 }
-.page--read .page__title { font-size: clamp(1.8rem, 1.35rem + 1.9vw, 2.6rem); line-height: 1.12; }
 
 .page__content h1 { font-size: 2rem; font-weight: 700; line-height: 1.15; margin-top: 2.25rem; }
+.page__content .ep-hero__title { margin-top: 0; }
 .page__resource-link {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
 }
 .page__content h2 {
-  font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.65rem);
+  font-size: 1.5rem;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin-top: 2.75rem;
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-/* On a page of cards or a list a heading opens a section, so it stands larger
-   and further from what came before. */
-.page:not(.page--read) .page__content > h2,
-.archive > h2 {
-  margin: clamp(2.75rem, 5.5vw, 4.5rem) 0 1.2rem;
-  padding: 0;
-  border: 0;
-  font-family: var(--ds-font-display);
-  font-size: clamp(1.5rem, 1.2rem + 1.15vw, 2.05rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--ds-ink);
+  line-height: 1.25;
+  margin-top: 2.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ds-line);
 }
 .page__content h3 { font-size: 1.18rem; font-weight: 600; margin-top: 1.75rem; }
 .page__content h4 { font-size: 1rem; font-weight: 600; margin-top: 1.5rem; }
@@ -225,6 +276,19 @@ body { background-color: transparent; }
 }
 
 /* ---- Archive list (publications, blog, life) ---- */
+/* These pages use the archive layout, which the content rules above do not
+   reach, so their headings fell back to the theme's. */
+.archive > h2 {
+  margin-top: 2.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ds-line);
+  font-family: var(--ds-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ds-ink);
+}
 .archive .archive__item {
   padding: 0.85rem 0.5rem 0.6rem; // the -0.5rem side margins in _components pull the hover box out; this puts the text back under the heading
   border-bottom: 1px solid var(--ds-line-soft);
@@ -304,4 +368,153 @@ body { background-color: transparent; }
 /* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile sidebar fix
+   Theme defaults the avatar to a 36px table-cell on viewports
+   below 1024px, which makes it look like a tiny thumbnail. We override
+   to a block-layout, properly-sized profile card instead.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .sidebar { margin-bottom: 1.4rem; }
+  .author__avatar {
+    display: block !important;
+    width: 100% !important;
+    text-align: center;
+  }
+  .author__avatar img {
+    display: block;
+    /* Width-only sizing, with height auto, so the photo keeps whatever
+       aspect ratio it actually has rather than being squashed into one.
+       The portrait shot this used to carry came out as an ellipse here and
+       on desktop; the square headshot that replaced it comes out as a
+       circle. Either way the shape follows the file, and nothing crops. */
+    width: 150px !important;
+    max-width: 150px !important;
+    height: auto !important;
+    margin: 0 auto;
+    padding: 5px;
+    border-radius: 50%;
+    border: 2px solid var(--ds-line);
+    box-shadow: var(--ds-shadow-2);
+    object-fit: initial;
+  }
+  .author__content {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    text-align: center;
+    margin: 0.7rem 0 0.4rem;
+  }
+  .author__name {
+    text-align: center;
+    margin: 0.4rem 0 0.2rem !important;
+  }
+  .author__pronouns,
+  .author__bio {
+    text-align: center;
+    margin: 0 auto !important;
+    max-width: 32ch;
+  }
+
+  /* Author socials: show inline, drop the mobile dropdown chrome */
+  .author__urls-wrapper {
+    display: block !important;
+    text-align: center;
+    margin-top: 0.6rem;
+  }
+  .author__urls-wrapper button { display: none !important; }
+  .author__urls {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    position: static !important;
+    right: auto !important;
+    margin: 0.5rem auto 0 !important;
+    padding: 0.7rem 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--ds-line) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    z-index: auto !important;
+  }
+  .author__urls::before,
+  .author__urls::after { display: none !important; }
+  .author__urls li {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .sidebar .author__desktop { display: block !important; }
+}
+
+/* Keep the repeated author card useful without making a visitor on a phone or a tablet
+   scroll through a desktop-sized profile before reaching the page title. */
+@media (max-width: 1023px) {
+  .sidebar {
+    margin-top: 0.75rem !important;
+    margin-bottom: 1.1rem;
+  }
+
+  .sidebar .author__card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0.4rem 0.85rem;
+    align-items: center;
+  }
+
+  .sidebar .author__card > .author__avatar {
+    grid-column: 1;
+    width: 64px !important;
+  }
+
+  .author__avatar img {
+    width: 64px !important;
+    max-width: 64px !important;
+    margin: 0 !important;
+    padding: 2px;
+  }
+
+  .author__content {
+    grid-column: 2;
+    margin: 0 !important;
+    text-align: left;
+  }
+
+  .author__name {
+    margin: 0 0 0.15rem !important;
+    font-size: 1rem !important;
+    text-align: left;
+  }
+
+  .author__pronouns,
+  .author__bio {
+    max-width: none;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .author__urls-wrapper {
+    grid-column: 1 / -1;
+    margin-top: 0.2rem;
+  }
+
+  .author__urls {
+    gap: 0.3rem 0.7rem;
+    margin-top: 0.25rem !important;
+    padding-top: 0.5rem !important;
+  }
+
+  .author__urls a {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+  .sidebar .author__desktop { display: none !important; }
+}
+// eight links in one row on a tablet: the last one stood alone on a second
+@media (min-width: 700px) and (max-width: 1023px) {
+  .author__urls { justify-content: space-between !important; gap: 0.3rem 0.25rem !important; }
 }

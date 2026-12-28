@@ -1,6 +1,7 @@
 ---
 permalink: /blog/
 title: "Field Notes"
+author_profile: true
 layout: archive
 redirect_from:
   - /technical-blog/

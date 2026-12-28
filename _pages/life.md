@@ -3,6 +3,7 @@ permalink: /life/
 redirect_from:
   - /posts/2024/06/usa-vs-nl-expat/
 title: "Personal"
+author_profile: true
 layout: archive
 description: "Personal notes by Dr. Ozgur Ural: Ankara, Florida and Leiden, and racing with the METU sailing team."
 

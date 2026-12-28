@@ -4,7 +4,6 @@ title: "Talks"
 description: "Talks by Dr. Ozgur Ural on proof-of-learning, model watermarking and verifiable machine learning, with slides."
 header:
   og_image: "talks/2026-11-who-trained-this-model-share.jpg"
-reading: true
 ---
 
 <p class="ep-lead">Talks on my research, each with the slides. Some of the same work is explained as narrated films in the <a href="/lab/">Research Lab</a>.</p>

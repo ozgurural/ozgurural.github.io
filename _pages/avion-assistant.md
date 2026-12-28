@@ -4,7 +4,6 @@ title: "Avion Assistant"
 description: "Case study: the engineering assistant Dr. Ozgur Ural designed and built alone at Avion. How it searches, cites its sources and tests each release, and what may leave the company."
 header:
   og_image: "og/avion-assistant.jpg"
-reading: true
 ---
 
 <p class="ep-lead">Engineers at Avion ask the company's own documents a question in plain English and get an answer with its sources one click away: retrieval-augmented generation (RAG), built so that every answer can be checked. I designed and built it alone, from the first commit in September 2026: the ingestion, the search, the answering service, the interface, the deployment and the checks that keep it working. It is a proof of concept, in daily use by colleagues. It runs only inside the company, so there is no public demo; the slides show it at work.</p>

@@ -5,6 +5,7 @@ permalink: /sitemap/
 redirect_from:
   - /page-archive/
   - /collection-archive/
+author_profile: true
 description: "A full list of all posts, pages, and publications on ozgurural.github.io."
 
 ---

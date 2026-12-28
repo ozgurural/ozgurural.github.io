@@ -14,11 +14,11 @@
    Page lead — used on listing pages (blog, life, projects, services)
    -------------------------------------------------------------------------- */
 .ep-lead {
-  font-size: clamp(1.09rem, 1rem + 0.4vw, 1.25rem);
+  font-size: 1.125rem;
   line-height: 1.6;
   color: var(--ds-body);
-  max-width: 40em;
-  margin: 0 0 2.25rem;
+  max-width: var(--ds-measure);
+  margin: 0.25rem 0 1.75rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -38,100 +38,51 @@
 /* --------------------------------------------------------------------------
    Hero (used on /)
    -------------------------------------------------------------------------- */
-/* The headline runs wide and the portrait stands beside it, inside the wire
-   sphere the films use for a trained model. On a phone or a tablet the person
-   comes first as one compact row (face, name, four links): the owner asked for
-   that twice. */
-.ep-hero { display: grid; gap: 1.6rem; margin: 0.4rem 0 0; }
-.ep-hero__person {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  align-items: center;
-  gap: 0.75rem 1rem;
+.ep-hero {
+  margin: 0 0 2.25rem;
+  padding: 0;
 }
-.ep-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.7), 0 0 0 5px var(--ds-bg), 0 0 0 6px var(--ds-line);
-}
-.page__content .ep-hero__who { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--ds-muted); }
-.ep-hero__who strong { display: block; margin-bottom: 0.1rem; font-family: var(--ds-font-display); font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ds-ink); }
-.ep-hero__who span { display: block; }
-.ep-hero__links {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-  padding: 0.55rem 0 0;
-  border-top: 1px solid var(--ds-line);
-  list-style: none;
-}
-.page__content .ep-hero__links li { margin: 0; font-size: 0.85rem; line-height: 1.4; }
-.page__content .ep-hero__links a { display: inline-flex; align-items: center; gap: 0.45em; min-height: 32px; color: var(--ds-body); font-weight: 400; text-decoration: none; white-space: nowrap; }
-.page__content .ep-hero__links a::after { content: none; }
-.ep-hero__links i { color: var(--ds-muted); font-size: 1.05em; transition: color 0.15s ease; }
-.page__content .ep-hero__links a:is(:hover, :focus-visible), .ep-hero__links a:is(:hover, :focus-visible) i { color: var(--ds-accent); }
-@media (max-width: 1023px) {
-  @media (min-width: 560px) { .ep-hero__links { justify-content: flex-start; gap: 0.25rem 1.75rem; } }
-  @media (max-width: 359px) { .page__content .ep-hero__links li { font-size: 0.76rem; } }
-}
-.page__content .ep-hero__kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin: 0 0 1.4rem;
-  font-family: var(--ds-font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--ds-accent);
-}
-.ep-hero__kicker::before { content: ""; flex: none; width: 2rem; height: 2px; background: currentColor; }
-@media (max-width: 1023px) { .page__content .ep-hero__kicker { display: none; } }   // the row above it says the same there
 .page__content .ep-hero__title {
-  margin: 0 0 1.35rem;
   font-family: var(--ds-font-display);
-  font-size: clamp(28px, 9.2vw, 74px);
+  font-size: clamp(1.85rem, 3.6vw, 3.1rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   color: var(--ds-ink);
+  margin: 0 0 1rem;
+  /* No cap: the headline is a full sentence, not a short poster tagline, so an
+     artificial narrow measure just fragments it. At 24ch it broke a 122-
+     character sentence into 5 lines and stopped well short of the hero
+     column, while the lede below it reached 52ch and the CTA row and stat
+     cards beneath that used the full column: three different right edges
+     stacked in one block. Letting it fill the same column as everything
+     else reads as one block instead of a headline that gave up early. */
 }
 .ep-hero__title .accent { color: var(--ds-accent); }
-.ep-hero__title .whole { white-space: nowrap; }
-/* Who he is comes first and larger; the proof follows at reading size. */
-.page__content .ep-hero__lede { max-width: 36em; margin: 0 0 0.9rem; font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem); line-height: 1.55; color: var(--ds-ink); }
-.ep-hero__lede strong { color: var(--ds-ink); font-weight: 600; }
-.page__content .ep-hero__proof { max-width: 40em; margin: 0 0 1.6rem; font-size: 1.02rem; line-height: 1.6; color: var(--ds-muted); }
-@media (min-width: 1024px) {
-  .ep-hero {
-    grid-template-columns: minmax(0, 1fr) clamp(370px, 32vw, 430px);
-    align-items: center;
-    column-gap: clamp(1.25rem, 3vw, 3rem);
-    margin-top: clamp(0rem, 3.2vh, 2rem);
-  }
-  .ep-hero__person { grid-area: 1 / 2; display: block; }
-  .ep-hero__text { grid-area: 1 / 1; }
-  .ep-hero__who { display: none; }
-  .ep-portrait { display: grid; place-items: center; aspect-ratio: 1; background: url("/images/hero-sphere.svg") center / contain no-repeat; }
-  .ep-portrait img { width: 70.5%; box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.85), 0 0 0 9px var(--ds-bg); }
-  .ep-hero__links { justify-content: center; gap: 0.25rem clamp(1rem, 1.7vw, 1.5rem); margin-top: 0.4rem; padding: 0; border: 0; }
-  .page__content .ep-hero__links li { font-size: 0.88rem; }
-  .page__content .ep-hero__title { font-size: clamp(52px, 5.1vw, 74px); }
+/* Who he is comes first and larger; what he asks follows at reading size. */
+.ep-hero__lede {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--ds-ink);
+  max-width: var(--ds-measure);
+  margin: 0 0 1rem;
 }
+.ep-hero__lede + .ep-hero__lede {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ds-body);
+  margin-bottom: 1.25rem;
+}
+.ep-hero__lede strong { color: var(--ds-ink); font-weight: 600; }
 /* Status line — subtle "currently / available" signal under hero lede */
 .ep-hero__status {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  margin: 1.5rem 0 0;
+  margin: 0 0 1.5rem;
+  max-width: var(--ds-measure);
   font-family: var(--ds-font-sans);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   line-height: 1.55;
   color: var(--ds-muted);
 }
@@ -175,10 +126,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.68rem 1.3rem;
-  font-size: 1rem;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.94rem;
   font-weight: 500;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-sm);
   text-decoration: none !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   border: 1px solid transparent;
@@ -206,59 +157,6 @@
 }
 
 /* --------------------------------------------------------------------------
-   Sections of the home page: a large heading with the way to the rest beside
-   it (.ep-head), a heading that stays on the left while its long list scrolls
-   (.ep-split), and one stretch on a lighter ground (.ep-band).
-   -------------------------------------------------------------------------- */
-.ep-home .page__content > :is(.ep-head, .ep-split, .ep-band, .ep-close) { margin-top: clamp(3.75rem, 8vw, 7rem); }
-.page__content :is(.ep-head, .ep-split__head, .ep-band) > h2 {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.35rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.ep-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 2rem; margin-bottom: 1.5rem; }
-.page__content .ep-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-  min-height: 32px;
-  font-weight: 600;
-  color: var(--ds-accent);
-  text-decoration: none;
-}
-.ep-more::after {
-  content: "";
-  width: 1.05em;
-  height: 1.05em;
-  background: currentColor;
-  -webkit-mask: var(--arrow) center / contain no-repeat;
-  mask: var(--arrow) center / contain no-repeat;
-  transition: transform 0.2s ease;
-  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
-}
-.ep-more:hover::after { transform: translateX(3px); }
-.page__content .ep-split__head > p { max-width: 34em; margin: 1rem 0 0; font-size: 1.02rem; line-height: 1.65; }
-.page__content .ep-split__head > p + p { margin-top: 0.75rem; color: var(--ds-muted); }
-@media (min-width: 1000px) {
-  .ep-split { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-  .ep-split__head { position: sticky; top: calc(var(--masthead-h) + 2rem); }
-}
-.ep-split > :is(.ep-agenda, .ep-timeline) { margin: 1.75rem 0 0; }
-@media (min-width: 1000px) { .ep-split > :is(.ep-agenda, .ep-timeline) { margin-top: 0; } .ep-split > .ep-agenda > li:first-child { padding-top: 0; &::before { top: 0; } } }
-/* The ground runs to both edges of the window without widening the page: a
-   shadow is not measured for scrolling, a 100vw box is. */
-.ep-band {
-  padding: clamp(2.5rem, 5vw, 4rem) 0;
-  background: rgba(19, 28, 47, 0.62);
-  box-shadow: 0 0 0 100vmax rgba(19, 28, 47, 0.62);
-  clip-path: inset(0 -100vmax);
-}
-
-/* --------------------------------------------------------------------------
    Pillars grid — four short claims, each with its evidence. No boxes: these
    are text, and the boxes made them look like the links above them.
    -------------------------------------------------------------------------- */
@@ -266,13 +164,23 @@
   display: grid;
   grid-template-columns: repeat(1, 1fr);
   gap: 2rem 2.5rem;
-  margin: 1.9rem 0 0;
+  margin: 1.5rem 0 2.25rem;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 600px) { .ep-pillars { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .ep-pillars { grid-template-columns: repeat(4, 1fr); gap: 0 2.25rem; > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; } } }
-.ep-pillar { margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(125, 211, 252, 0.35); }
+/* A 2x2 grid, not 4-across. On the home page the author sidebar narrows
+   the content column, so four columns squeeze each card into a tall, skinny
+   strip until the viewport is very wide; 2x2 stays balanced everywhere. */
+@media (min-width: 600px) {
+  .ep-pillars { grid-template-columns: repeat(2, 1fr); }
+}
+/* The note under the grid is prose, so it takes the reading measure rather
+   than the grid's full width. */
+.ep-pillars__note {
+  max-width: var(--ds-measure);
+  margin: 0 0 1.5rem;
+}
+.ep-pillar { margin: 0; }
 .ep-pillar__tag {
   display: inline-block;
   font-family: var(--ds-font-mono);
@@ -358,7 +266,7 @@
 }
 .ep-agenda h3 {
   font-family: var(--ds-font-display);
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+  font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ds-ink);
@@ -458,60 +366,18 @@
   padding: 0;
   list-style: none;
 }
-/* Three to a row on a wide page, two on a tablet, one on a phone, and never a
-   hole in the last row: two cards left over take half of it each, and one takes
-   all of it with its picture beside its text. The names are the page's width in
-   sixths. */
-@media (min-width: 640px) {
-  .ep-cards--two { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
-  .ep-cards--two > li { grid-column: span 3; }
-  .ep-cards--two > .ep-cards__lead { grid-column: 1 / -1; }
+/* Let the content column decide: two readable cards on a wide page, one on
+   a phone or beside the sidebar at intermediate widths. The inner min also
+   prevents a fixed minimum track from overflowing a narrow viewport. */
+.ep-cards--two {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
 }
-@media (min-width: 1024px) {
-  .ep-cards--two:not(.ep-cards--pairs, :has(> .ep-cards__lead)) > li { grid-column: span 2; }
-  .ep-cards--two:not(.ep-cards--pairs, :has(> .ep-cards__lead)) > li:nth-last-child(2):nth-child(3n + 1),
-  .ep-cards--two:not(.ep-cards--pairs, :has(> .ep-cards__lead)) > li:last-child:nth-child(3n + 2) { grid-column: span 3; }
-}
-@mixin card-on-its-side($text: 1fr, $picture: 1fr) {
-  grid-column: 1 / -1;
-  &:has(> .media) {
-    display: grid;
-    grid-template-columns: minmax(0, $picture) minmax(0, $text);
-    grid-template-rows: 1fr auto auto auto auto 1fr;      // the text sits in the middle of the picture's height
-    column-gap: clamp(1.25rem, 2.6vw, 2.25rem);
-    > * { grid-column: 2; }
-    > :nth-child(2) { grid-row: 2; }
-    > :nth-child(3) { grid-row: 3; }
-    > :nth-child(4) { grid-row: 4; }
-    > :nth-child(5) { grid-row: 5; }
-    // the picture keeps its shape and grows only when the words beside it are taller
-    > .media {
-      grid-area: 1 / 1 / -1 / 2;
-      aspect-ratio: auto;
-      margin: calc(var(--py) * -1) 0 calc(var(--py) * -1) calc(var(--px) * -1);
-      border-bottom: 0;
-      border-right: 1px solid var(--ds-line);
-      &::before { content: ""; display: block; padding-top: 52.5%; }
-      > img { position: absolute; inset: 0; object-position: 0 50%; }   // the stills carry their type on the left
-    }
-  }
-}
-@media (min-width: 640px) and (max-width: 1023px) {
-  .ep-cards--two:not(:has(> :is(.ep-cards__lead, .ep-cards__tall))) > li:last-child:nth-child(odd):not(:first-child) { @include card-on-its-side; }
-}
-@media (min-width: 1024px) {
-  .ep-cards--two:not(.ep-cards--pairs, :has(> .ep-cards__lead)) > li:last-child:nth-child(3n + 1) { @include card-on-its-side; }
-  .ep-cards--pairs:not(:has(> .ep-cards__tall)) > li:last-child:nth-child(odd):not(:first-child) { @include card-on-its-side; }
-}
-/* A long list beside two short cards takes both their rows. */
-@media (min-width: 640px) { .ep-cards--two > .ep-cards__tall { grid-row: span 2; } }
 .ep-cards > li {
   min-width: 0;
   border: 1px solid var(--ds-line);
   border-radius: var(--ds-radius);
-  --py: 1rem;
-  --px: 1.15rem;
-  padding: var(--py) var(--px);
+  padding: 1rem 1.15rem;
   background: var(--ds-surface);
   transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -531,10 +397,10 @@
 .ep-cards .title {
   font-family: var(--ds-font-display);
   font-weight: 600;
-  font-size: 1.12rem;
-  margin: 0 0 0.35rem;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-size: 1.02rem;
+  margin: 0 0 0.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any level looks the same
 .ep-cards .title a {
@@ -586,7 +452,7 @@ h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any l
 .ep-cards .media {
   position: relative;
   display: block;
-  margin: calc(var(--py) * -1) calc(var(--px) * -1) 0.9rem;
+  margin: -1rem -1.15rem 0.9rem;
   aspect-ratio: 1200 / 630;
   overflow: hidden;
   border-bottom: 1px solid var(--ds-line);
@@ -653,10 +519,10 @@ h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any l
    -------------------------------------------------------------------------- */
 .pub {
   display: grid;
-  grid-template-columns: clamp(13rem, 28vw, 20rem) minmax(0, 1fr);
-  gap: clamp(1.25rem, 2.8vw, 2.25rem);
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1.25rem;
   align-items: start;
-  padding: 1.7rem 0;
+  padding: 1.25rem 0;
   border-bottom: 1px solid var(--ds-line);
 }
 .pub__media {
@@ -725,12 +591,12 @@ a.pub__media--still { cursor: pointer; }
 .pub__title {
   margin: 0 0 0.35rem;
   font-family: var(--ds-font-display);
-  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  font-size: 1.08rem;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
-.pub__title a { display: inline-block; min-height: 24px; color: var(--ds-ink); text-decoration: none; }
+.pub__title a { display: inline-block; color: var(--ds-ink); text-decoration: none; }
 .pub__title a:hover, .pub__title a:focus-visible { color: var(--ds-accent); }
 .pub__authors, .pub__venue {
   margin: 0;
@@ -809,7 +675,7 @@ a.pub__media--still { cursor: pointer; }
 }
 
 /* The same facts at the top of a publication's own page (_includes/pub-head.html) */
-.pub-head { margin: 0.2rem 0 2.25rem; }
+.pub-head { margin: -0.4rem 0 2rem; }
 .pub-head .pub__authors, .pub-head .pub__venue { font-size: 1rem; }
 .pub-head--pictured { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.25rem 2rem; align-items: start; }
 .pub-head--pictured .pub__media::after { content: none; }
@@ -1289,9 +1155,12 @@ summary:focus-visible,
    Responsive tweaks
    -------------------------------------------------------------------------- */
 @media (max-width: 600px) {
-  .ep-hero__cta { gap: 0.45rem; }
-  .ep-hero__cta a { min-height: 44px; font-size: 0.87rem; padding: 0.5rem 0.72rem; }   // three to a row from 375px up
-  .lab-card__lead { font-size: 1.0625rem; }
+  .page__title { font-size: 1.7rem; }
+  .page__content .ep-hero__title { font-size: 1.85rem; }
+  .ep-hero__lede { font-size: 1.0625rem; }
+  .ep-hero__lede + .ep-hero__lede { font-size: 1rem; }
+  .ep-hero__cta a { font-size: 0.9rem; padding: 0.5rem 0.9rem; }
+  .ep-lead, .lab-card__lead { font-size: 1.0625rem; }
 }
 /* The film is what the page is for. The way back and the subject share one line
    over the title, and the frame is no taller than what is left of the window:
@@ -1311,7 +1180,7 @@ summary:focus-visible,
 .page__crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
 #main:has(.lab-experiment) { margin-top: 1.1rem; }
 .page:has(.lab-experiment) { margin-top: 0; }
-.page:has(.lab-experiment) .page__title { margin: 0 0 0.9rem; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem); line-height: 1.15; }
+.page:has(.lab-experiment) .page__title { margin: 0 0 0.9rem; }
 .lab-card.lab-experiment { padding-top: 0; }
 .lab-experiment > .lab-film { margin-top: 0; }
 @media (min-width: 1024px) {
@@ -1827,19 +1696,85 @@ html.cin-fs-lock #main { z-index: 2147483000; }
 }
 
 /* --------------------------------------------------------------------------
-   Width of the page. Until 2026-12-28 a card with the portrait and ten links
-   stood beside every page, so a third of the width said the same thing sixty
-   times and each page looked like a template. The home page shows the person
-   at full size, the footer carries the links, and every other page has the
-   whole width for its own subject. Text to be read keeps one column in the
-   middle (.page--read, set in _layouts/single.html).
+   Lab explainer pages: drop the author sidebar on wide screens so the
+   cinematic films use the full content width (they're focused, full-page
+   explainers; author identity stays in the masthead). Scoped via :has() to
+   pages that contain a film section (.lab-experiment) — never the rest of
+   the site. Mobile already stacks the sidebar, so this only affects ≥1024px.
    -------------------------------------------------------------------------- */
-:root { --page-w: 1216px; --page-x: clamp(1rem, 3.2vw, 2rem); }
-#main, .masthead__inner-wrap, .page__footer footer { max-width: var(--page-w); padding-left: var(--page-x); padding-right: var(--page-x); }
-#main { margin-top: clamp(1.75rem, 4vw, 3rem); }
-.page--read .page__inner-wrap, .page--read ~ .page__related { max-width: 47.5rem; margin-left: auto; margin-right: auto; }
+/* --------------------------------------------------------------------------
+   Page width on wide screens. The theme kept two of twelve columns empty on
+   the right of every page (a suffix reserved for a table of contents no page
+   here uses), so on a 1440px screen the text stopped at 1132px and a third
+   of the screen stayed blank. The suffix is gone and the container is
+   narrower and centred, so the sidebar and the reading column sit together
+   in the middle of the screen. Lab pages keep the wide container: they hide
+   the sidebar and run the film across it. The masthead keeps its width so
+   all seven sections still fit in the bar.
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 925px) {
+  .page { padding-right: 0; }
+}
 @media screen and (min-width: 1280px) {
-  #main:has(.lab-experiment), body:has(.lab-experiment) .masthead__inner-wrap { max-width: 1280px; }
+  #main { max-width: 1120px; }
+  #main:has(.lab-experiment) { max-width: 1280px; }
+  // the bar lines up with the page under it: the name over the author card
+  .masthead__inner-wrap { max-width: 1120px; }
+  body:has(.lab-experiment) .masthead__inner-wrap { max-width: 1280px; }
+}
+
+/* The author card and the page as two grid columns. The theme fixed the card
+   to the window and sized it as a share of the window (span 2 of 12, up to
+   250px) while the page column was placed as a share of #main, so once #main
+   was narrower than the window the two disagreed: the card ran 6 to 66px
+   into the page at every width from 1024 up, and its longer lines ("Avion
+   Full Flight Simulators") printed over the first words of the page
+   (scripts/layout-check.js). Here both widths come from one place. The card
+   is sticky rather than fixed, so it still stays in view while the page
+   scrolls, now inside its own column. */
+@media screen and (min-width: 1024px) {
+  #main:has(> .sidebar):not(:has(.lab-experiment)) {
+    display: grid;
+    grid-template-columns: clamp(200px, 18vw, 248px) minmax(0, 1fr);
+    column-gap: clamp(2rem, 3.6vw, 3.5rem);
+    align-items: start;
+
+    > .sidebar {
+      grid-column: 1;
+      position: sticky;
+      top: calc(var(--masthead-h, 0px) + 1.25rem);
+      float: none;
+      width: auto;
+      max-width: none;
+      margin: 0;
+      height: auto;
+      max-height: calc(100vh - var(--masthead-h, 0px) - 1.25rem);
+      margin-top: 0;
+      padding-top: 0;
+    }
+    // icon and label as two columns, so a label that wraps ("Avion Full
+    // Flight Simulators") lines up under itself; the theme's hanging indent
+    // was 8px wider than the icon and its gap
+    > .sidebar .author__urls a {
+      display: grid;
+      grid-template-columns: 1.3em minmax(0, 1fr);
+      column-gap: 0.6em;
+      align-items: baseline;
+      padding-left: 0;
+      text-indent: 0;
+      > i, > svg { margin: 0; justify-self: center; }
+    }
+    > :not(.sidebar) {
+      grid-column: 2;
+      float: none;
+      width: auto;
+      max-width: none;
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
 }
 
 /* The bar. The resume was the last item of a list that folds from the end
@@ -1880,12 +1815,7 @@ body { padding-top: var(--masthead-h); }
 .greedy-nav .hidden-links a { font-size: 15.5px; }
 .greedy-nav .visible-links a { margin: 0 0.62rem; }
 .masthead__menu-item--lg { padding-right: 0.9em; }
-.brand-mark { flex: none; width: 1.75em; height: 1.75em; }
-@media (max-width: 389px) { .masthead .brand-mark { display: none; } }   // with it, the search icon had no room left
 .greedy-nav .visible-links .masthead__menu-item--lg a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
   font-family: var(--ds-font-display);
   font-size: 17px;
   font-weight: 600;
@@ -1895,8 +1825,6 @@ body { padding-top: var(--masthead-h); }
 .masthead::after { content: none; }
 // at 320px the search icon ended up under the menu button
 @media (max-width: 359px) {
-  .masthead__menu { gap: 0.35rem; }
-  .greedy-nav .visible-links #search-toggle { margin-right: 6px; }   // its 44px reached into the menu button's
   .masthead__menu-item--lg { padding-right: 0; }
   .greedy-nav .visible-links .masthead__menu-item--lg a { font-size: 15.5px; }
   .greedy-nav .visible-links a { margin: 0 0.4rem; }
@@ -1905,7 +1833,6 @@ body { padding-top: var(--masthead-h); }
 }
 /* three thin lines that become a cross, in the weight of the search icon beside them */
 .navicon, .navicon::before, .navicon::after { width: 22px; height: 2px; border-radius: 1px; background: var(--ds-ink); }
-.navicon, .navicon::before, .navicon::after { transition: transform 0.2s ease, top 0.2s ease, bottom 0.2s ease, background-color 0.2s ease; }
 .navicon::before { top: -7px; }
 .navicon::after { bottom: -7px; }
 .close .navicon { background: transparent; }
@@ -1931,11 +1858,55 @@ body { padding-top: var(--masthead-h); }
   &:hover, &:focus-visible { background: var(--ds-accent); color: var(--ds-bg); text-decoration: none; }
 }
 
-// a film runs edge to edge on a phone, and the card's box was cut through by it
+/* Ten links in five brand colours shouted over the page beside them. */
+.sidebar .author__urls { border-radius: 0; }
+.sidebar .author__urls i::before { color: var(--ds-muted); transition: color 0.15s ease; }
+.sidebar .author__urls a:hover i::before { color: var(--ds-accent); }
+
+/* Phones and tablets: lead with the page, and keep the full author profile
+   after it; the name stays in the masthead. Except on the home page, where
+   the person is the subject: a visitor arriving from LinkedIn or a CV link
+   should see the face, the name and the links first (the compact card is
+   about 260px). It was moved below the home page too on 2026-10-17; the
+   owner noticed the photo and links had gone to the bottom. */
+@media screen and (max-width: 1023px) {
+  #main { display: flex; flex-direction: column; }
+  #main > .sidebar {
+    order: 2;
+    margin-top: 2.5rem !important;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--ds-line);
+  }
+  .ep-home #main > .sidebar { order: 0; margin-top: 0.75rem !important; padding-top: 0; border-top: 0; }
+}
+// On the home page's first screen the card is the face, the name and the four
+// links people use, in one row; the headline below already says the motto. The
+// whole list stays on every other page and beside the page on a wide screen.
+@media screen and (max-width: 1023px) {
+  .ep-home .author__line:nth-child(2), .ep-home .author__minor, .ep-home .author__long { display: none; }
+  .ep-home .author__urls { flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
+  @media (min-width: 560px) { .ep-home .author__urls { justify-content: flex-start; gap: 1.5rem; } }
+  @media (max-width: 359px) { .ep-home .author__urls { gap: 0.2rem; } .ep-home .author__urls a { font-size: 0.72rem; } }
+  .ep-home .author__urls li { margin-bottom: 0; }
+  .ep-home .author__urls a { display: inline-flex; align-items: center; min-height: 32px; }
+}
+
+// On a phone too: the stacked author card pushed the film below the first
+// screen (it started at 892px on a 375x812 phone); the name is in the masthead.
+#main:has(.lab-experiment) > .sidebar { display: none !important; }
+// and without the card's box, which the edge-to-edge film cut through
 @media screen and (max-width: 1023px) {
   .lab-card.lab-experiment { border: none; background: transparent; box-shadow: none; padding-left: 0; padding-right: 0; }
 }
 @media screen and (min-width: 1024px) {
+  #main:has(.lab-experiment) > .page {
+    float: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    clear: both;
+  }
   /* Editorial layout: the card becomes a plain container; prose keeps a
      readable measure while the film and its legend run wide. */
   .lab-card.lab-experiment {
@@ -2106,10 +2077,10 @@ body { padding-top: var(--masthead-h); }
   // switched off, 0.65 keeps it alive behind the text.
   opacity: 0.65;
   // The field belongs to the margins: its moving lines ran through the words of
-  // every page. It keeps its full strength beside the page and fades to
+  // every page. It keeps its full strength beside the 1120px page and fades to
   // a trace behind it; a phone has no margins, so there it is a trace all over.
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 680px), rgba(0, 0, 0, 0.22) calc(50% - 580px), rgba(0, 0, 0, 0.22) calc(50% + 580px), #000 calc(50% + 680px), #000 100%);
-  mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 680px), rgba(0, 0, 0, 0.22) calc(50% - 580px), rgba(0, 0, 0, 0.22) calc(50% + 580px), #000 calc(50% + 680px), #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 640px), rgba(0, 0, 0, 0.22) calc(50% - 540px), rgba(0, 0, 0, 0.22) calc(50% + 540px), #000 calc(50% + 640px), #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(50% - 640px), rgba(0, 0, 0, 0.22) calc(50% - 540px), rgba(0, 0, 0, 0.22) calc(50% + 540px), #000 calc(50% + 640px), #000 100%);
   // Hover is detected on `window`, so the box never needs to catch pointer
   // events; leaving it clickable let this fixed layer swallow footer clicks.
   pointer-events: none;
@@ -2342,6 +2313,7 @@ body { padding-top: var(--masthead-h); }
    from inside it; the engine flattens the ancestor stacking contexts and this
    takes the page furniture out of the way. */
 body.labf-fs-active .masthead,
+body.labf-fs-active .sidebar,
 body.labf-fs-active .ep-back-to-top,
 body.labf-fs-active .ep-progress-bar,
 body.labf-fs-active .page__footer {
@@ -2474,35 +2446,69 @@ body.labf-embed .labf__transport {
   .post-diagram:not(:has(picture)) img { width: 860px; max-width: none; }
 }
 
-/* One piece of work leads at poster size, its picture beside its text, and the
-   rest follow in pairs: the first thing seen is a frame of the work and not a
-   wall of equal cards. */
-@media (min-width: 640px) {
-  .ep-cards > .ep-cards__lead { --py: 1.3rem; --px: 1.5rem; }
+/* One piece of work leads the home page at poster size and the rest follow in
+   pairs, so the first thing seen is a frame of the work and not a wall of
+   equal cards. Five cards then fill the grid exactly: the odd one out used to
+   go to the last row, where a tall box cropped the title drawn in its film
+   still. */
+.ep-cards--two > .ep-cards__lead { grid-column: 1 / -1; }
+@media (min-width: 600px) {
+  .ep-cards > .ep-cards__lead { padding: 1.3rem 1.5rem 1.4rem; }
+  .ep-cards .ep-cards__lead .media { margin: -1.3rem -1.5rem 1.2rem; }
   .ep-cards .ep-cards__lead .title { font-size: 1.45rem; line-height: 1.2; margin-bottom: 0.45rem; }
   .ep-cards .ep-cards__lead .desc { font-size: 1.02rem; }
 }
-@media (min-width: 1024px) {
-  .ep-cards > .ep-cards__lead { --py: 1.6rem; --px: 2rem; @include card-on-its-side(1fr, 1.55fr); }
-  // shown whole: the still fades to these blacks at its edges, so the ground carries it on
-  .ep-cards .ep-cards__lead > .media { background: linear-gradient(90deg, #030509 35%, #020205 60%, #010101); > :is(img, video) { object-fit: contain; object-position: 50% 50%; } }
-  .ep-cards .ep-cards__lead .title { font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
-  .ep-cards .ep-cards__lead .pub__links { margin-top: 1.1rem; }
-}
+
+/* More air between the home page's sections than inside them. */
+.ep-home .page__content > h2 { margin-top: 4rem; }
+@media (max-width: 600px) { .ep-home .page__content > h2 { margin-top: 3rem; } }
 
 /* The page ends on a way to reply rather than on the oldest degree. */
 .ep-close {
-  margin: 0;
-  padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 3.25rem);
+  margin: 4.5rem 0 2rem;
+  padding: 2.25rem 2rem;
   border: 1px solid var(--ds-line);
-  border-radius: calc(var(--ds-radius) * 1.4);
-  background: radial-gradient(70% 140% at 0% 0%, rgba(56, 189, 248, 0.12), transparent 60%), var(--ds-surface);
+  border-radius: var(--ds-radius);
+  background: radial-gradient(70% 140% at 0% 0%, rgba(56, 189, 248, 0.10), transparent 60%), var(--ds-surface);
 }
-@media (min-width: 760px) {
-  .ep-close { --ball: clamp(13rem, 33vw, 25rem); padding-right: calc(var(--ball) * 0.86); background: url("/images/hero-sphere.svg") right calc(var(--ball) * -0.22) center / var(--ball) no-repeat, radial-gradient(70% 140% at 0% 0%, rgba(56, 189, 248, 0.12), transparent 60%), var(--ds-surface); }
+.page__content .ep-close h2 { margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1.75rem; }
+.ep-close p { max-width: var(--ds-measure); margin: 0 0 1.2rem; }
+@media (max-width: 600px) { .ep-close { margin-top: 3rem; padding: 1.5rem 1.25rem; } }
+
+/* An odd card out at the end of a two-column grid takes the whole row,
+   picture beside text, instead of leaving half a row empty. Measured on the
+   list itself, since whether it has two columns depends on the sidebar. */
+.ep-cards--two { container-type: inline-size; }
+@container (min-width: 39rem) {
+  .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 1.25rem;
+  }
+  .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) > .media {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 25.5cqw;   // the shape of the pictures: at a fixed height the third of three computers was cut off
+    margin: -1rem 0 -1rem -1.15rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--ds-line);
+  }
+  // the stills and covers carry their type on the left: crop them from the right
+  .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) > .media img { object-position: 0% 50%; }
+  .ep-cards--two:not(:has(> .ep-cards__lead)) > li:last-child:nth-child(odd):has(> .media) > :not(.media) { grid-column: 2; }
 }
-.page__content .ep-close h2 { margin: 0 0 0.6rem; padding: 0; border: 0; font-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.35rem); letter-spacing: -0.03em; }
-.page__content .ep-close p { max-width: 34em; margin: 0 0 1.4rem; font-size: 1.1rem; }
+
+/* A text-only card alone on its row runs the full width. A card marked tall
+   takes two rows instead, so a long list has two short cards beside it rather
+   than a hole under one of them. */
+@container (min-width: 39rem) {
+  .ep-cards--two:not(:has(> .ep-cards__lead)):not(:has(> .ep-cards__tall)) > li:last-child:nth-child(odd):not(:has(> .media)) { grid-column: 1 / -1; }
+  .ep-cards--two > .ep-cards__tall { grid-row: span 2; }
+}
 
 /* One smaller piece of work, said in a line rather than given a section. */
 .page__content .ep-also { margin: -0.25rem 0 0; font-size: 0.95rem; color: var(--ds-muted); max-width: var(--ds-measure); }
@@ -2649,31 +2655,16 @@ body.labf-embed .labf__transport {
 .post-audio__label small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--ds-muted); }
 .post-audio audio { flex: 1 1 16rem; min-width: 0; height: 40px; color-scheme: dark; }
 
-/* The foot of the page: who this is, the sections, the profiles. */
-.page__footer { margin-top: clamp(4rem, 8vw, 7rem); }
-.page__footer footer { margin-top: 0; padding-top: clamp(2.25rem, 4vw, 3.25rem); padding-bottom: 1.5rem; }
-.foot { display: grid; gap: 2.25rem clamp(2rem, 5vw, 4.5rem); }
-@media (min-width: 640px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot__who, .foot__base { grid-column: 1 / -1; } }
-@media (min-width: 1024px) { .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); } .foot__who { grid-column: auto; } }
-.page__footer .foot__brand { display: inline-flex; align-items: center; gap: 0.65rem; font-family: var(--ds-font-display); font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ds-ink); }
-.foot__brand:hover { text-decoration: none; }
-.foot__who p { max-width: 24rem; margin: 0.8rem 0 0; font-size: 0.95rem; line-height: 1.6; }
-.page__footer .foot__who p a:not(.foot__mail) { color: var(--ds-body); text-decoration: underline; text-decoration-color: var(--ds-soft); text-underline-offset: 3px; }
-.page__footer .foot__who .foot__mail { display: inline-flex; align-items: center; min-height: 32px; color: var(--ds-accent); }
-.foot__label { margin: 0 0 0.55rem; font-family: var(--ds-font-display); font-size: 1rem; font-weight: 600; color: var(--ds-ink); }
-.foot__links ul { margin: 0; padding: 0; list-style: none; }
-.foot__links--two ul { columns: 2; column-gap: 1rem; }
-.foot__links li { margin: 0; break-inside: avoid; }
-.page__footer .foot__links a { display: inline-flex; align-items: center; min-width: 32px; min-height: 34px; font-size: 0.95rem; color: var(--ds-muted); }
-.page__footer .foot a:is(:hover, :focus-visible) { color: var(--ds-accent); text-decoration: none; }
-.foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; margin: 0; padding-top: 1.1rem; border-top: 1px solid var(--ds-line); font-size: 0.88rem; line-height: 2rem; }
-@media (min-width: 640px) and (max-width: 1399px) { .foot__base { padding-right: 4rem; } }   // the way back up stands there
-.foot__small { display: inline-flex; gap: 1.4rem; }
-.foot__small a { display: inline-flex; align-items: center; min-height: 32px; }
+/* The foot of the page. Links with room to tap, no row of bullets that wrapped
+   with one hanging at the end of the line. */
+.page__footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; margin-bottom: 0.6rem; }
+.page__footer-links a { display: inline-flex; align-items: center; min-height: 32px; font-size: 0.9rem; color: var(--ds-body); text-decoration: none; }
+.page__footer-links a:hover { color: var(--ds-accent); }
+.page__footer-copyright { margin: 0; text-align: center; }
 
 /* On paper: the page, not its furniture. */
 @media print {
-  #tsparticles, .masthead, .skip-link, .search-overlay, .ep-progress-bar, .ep-back-to-top,
+  #tsparticles, .masthead, .sidebar, .skip-link, .search-overlay, .ep-progress-bar, .ep-back-to-top,
   .ep-copy-btn, .page__share, .pagination, .page__related, .post-audio, .ep-hero__cta, .media__badge { display: none !important; }
   body { padding-top: 0; }
 }
