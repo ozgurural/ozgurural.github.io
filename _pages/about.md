@@ -56,7 +56,7 @@ redirect_from:
   </div>
   <div class="ep-scene__bar">
     <p class="ep-scene__note" aria-hidden="true"></p>
-    <p class="ep-scene__more"><a href="/lab/determinism/">The idea in a two-minute film</a> <button type="button" class="ep-scene__again">Try another route</button></p>
+    <p class="ep-scene__more"><a href="/lab/determinism/">The idea as a short film</a> <button type="button" class="ep-scene__again">Try another route</button></p>
     <p class="sr-only">Illustration on made-up ground: an AI proposes a route, a fixed rule checks every point of it before it is used, and a route that breaks the rule is dropped for a backup that needs no AI.</p>
   </div>
 </section>

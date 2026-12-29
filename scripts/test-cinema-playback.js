@@ -30,6 +30,14 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
       await page.waitForFunction(() => !!window.CINEMA);
       await page.evaluate(() => window.CINEMA.ready);
     };
+    // The controls step aside while a film plays, and a slow machine can take longer
+    // to press one than they stay: the hand moves first, as a visitor's does.
+    const press = async selector => {
+      for (let tries = 0; ; tries++) {
+        await page.mouse.move(300 + tries % 2, 150);
+        try { return await page.click(selector); } catch (error) { if (tries > 8 || !/covered/.test(error.message)) throw error; }
+      }
+    };
     const state = () => page.evaluate(() => ({
       paused: document.querySelector('.cin-wrap').classList.contains('is-paused'),
       audioPaused: window.testAudio.at(-1).paused,
@@ -106,7 +114,7 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
     // Pausing a muted autoplay must pause, rather than switch its sound on.
     await open('securepol');
     await page.evaluate(() => window.CINEMA.play());
-    await page.click('[data-act="play"]');
+    await press('[data-act="play"]');
     assert.equal((await state()).paused, true, 'the Pause button always pauses muted playback');
     assert.equal((await state()).muted, true);
 
@@ -121,20 +129,20 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
     assert.deepEqual(await state(), { paused: true, audioPaused: true, muted: true },
       'replacing a failed soundtrack preserves pause and mute');
 
-    await page.click('.cin-controls [data-act="sound"]');
+    await press('.cin-controls [data-act="sound"]');
     assert.equal((await state()).muted, false, 'unmuting starts with sound');
     await page.evaluate(() => window.CINEMA.pause());
-    await page.click('.cin-controls [data-act="sound"]');
+    await press('.cin-controls [data-act="sound"]');
     assert.deepEqual(await state(), { paused: true, audioPaused: true, muted: true },
       'muting a paused film preserves the pause and the mute');
-    await page.click('[data-act="play"]');
+    await press('[data-act="play"]');
     assert.equal((await state()).muted, true, 'resume respects the viewer mute choice');
-    await page.click('[data-act="play"]');
+    await press('[data-act="play"]');
     assert.equal((await state()).paused, true, 'Pause also works after an explicit mute');
 
     // Control the rejection schedule to reproduce an old autoplay denial
     // arriving after a newer play request has already been started.
-    await page.click('.cin-controls [data-act="sound"]');
+    await press('.cin-controls [data-act="sound"]');
     await page.evaluate(() => window.CINEMA.pause());
     const stale = await page.evaluate(async () => {
       const audio = window.testAudio.at(-1), original = audio.play;
