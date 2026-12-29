@@ -1,51 +1,40 @@
 #!/usr/bin/env node
 /*
- * The cover of his LinkedIn profile, 4 : 1: his line and the flight simulator
- * from his own film (AI for the kind of system he works on, seen at a glance).
- * A first cover showed the map of the home page's opening. There it moves and a
- * line under it says what happens; alone on a profile it was a map of hills, and
- * the owner asked what it had to do with him.
+ * The cover of his LinkedIn profile, 4 : 1: his line and what he has worked on,
+ * in words, on the navy of the site's ink.
  *
- *   FILM_BASE=http://localhost:4001 npm run build:linkedin-cover      writes dist/reviews/linkedin-cover.png (3168 x 792)
+ *   npm run build:linkedin-cover      writes dist/reviews/linkedin-cover.png (3168 x 792)
  *
- * LinkedIn lays the profile photograph over the lower left, on a phone up to a
- * third of the width and 45% of the height: no words stand there.
+ * Two covers with pictures came first and the owner turned both down: the map of
+ * the home page's opening, which says nothing without its caption, and the flight
+ * simulator from his film. The employers' names are not here either: LinkedIn
+ * prints them, with their logos, right under the cover. What he did there it
+ * does not. The profile photograph lies over the lower left, on a phone up to a
+ * third of the width, so the words stand to the right of it.
  */
 const fs = require('fs');
 const path = require('path');
 const puppeteer = require('puppeteer');
 const ROOT = path.join(__dirname, '..');
 const FILE = path.join(ROOT, 'dist', 'reviews', 'linkedin-cover.png');
-const data = (file, type) => `data:${type};base64,` + fs.readFileSync(path.join(ROOT, file)).toString('base64');
+const face = (name, file) => `@font-face { font-family: "${name}"; font-weight: 400 700; src: url("data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'assets', 'webfonts', 'gf', file)).toString('base64')}") format("woff2"); }`;
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--hide-scrollbars'] });
-  // the whole machine, its cabin cut open: 18 s into the film, without the words on it
-  const film = await browser.newPage();
-  await film.setViewport({ width: 1920, height: 1080 });
-  await film.goto((process.env.FILM_BASE || 'http://localhost:4000') + '/films/level-d/?render=1', { waitUntil: 'networkidle2' });
-  await film.waitForFunction(() => !!window.CINEMA);
-  await film.evaluate(() => window.CINEMA.ready);
-  await film.addStyleTag({ content: '.cin-wrap *:not(canvas):not(:has(canvas)) { visibility: hidden !important; }' });
-  await film.evaluate(() => window.CINEMA.seek(18));
-  await new Promise(done => setTimeout(done, 400));
-  const machine = 'data:image/png;base64,' + Buffer.from(await film.screenshot({ type: 'png' })).toString('base64');
-  await film.close();
-
+  const browser = await puppeteer.launch({ headless: true });
   const page = await browser.newPage();
   await page.setViewport({ width: 1584, height: 396, deviceScaleFactor: 2 });
   await page.setContent(`<style>
-    @font-face { font-family: "Schibsted Grotesk"; font-weight: 500 700; src: url("${data('assets/webfonts/gf/schibsted-grotesk-500-600-700-latin.woff2', 'font/woff2')}") format("woff2"); }
-    body { margin: 0; width: 1584px; height: 396px; overflow: hidden; position: relative; background: #010205; }
-    div { position: absolute; }
-    .light { inset: 0; background: radial-gradient(60% 120% at 86% 60%, rgba(70, 100, 150, .16), transparent 70%); }
-    .machine { left: 752px; top: -47px; width: 854px; height: 481px; background: url("${machine}") 0 0 / 100% 100%; mask-image: linear-gradient(90deg, transparent, #000 22%); }
-    /* a visitor stands at the foot of the stairs in the film, and would be cut off at the head here */
-    .foot { left: 880px; top: 318px; width: 290px; height: 78px; background: linear-gradient(transparent, #010205 70%); mask-image: linear-gradient(90deg, #000 66%, transparent); }
-    h1 { position: absolute; left: 62px; top: 30px; margin: 0; font: 600 57px/1.12 "Schibsted Grotesk"; letter-spacing: -.03em; color: #f4f3ef; }
-  </style><div class="light"></div><div class="machine"></div><div class="foot"></div><h1>Trustworthy AI<br>for mission-critical systems.</h1>`);
+    ${face('Schibsted Grotesk', 'schibsted-grotesk-500-600-700-latin.woff2')}
+    ${face('Inter', 'inter-400-500-600-700-latin.woff2')}
+    body { margin: 0; width: 1584px; height: 396px; overflow: hidden; position: relative; background: #0f1b2d; }
+    div { position: absolute; left: 556px; top: 50%; transform: translateY(-52%); }
+    h1 { margin: 0; font: 600 64px/1.1 "Schibsted Grotesk"; letter-spacing: -.03em; color: #f6f5f2; }
+    p { margin: 26px 0 0; font: 500 29px/1.3 Inter; letter-spacing: -.01em; white-space: nowrap; color: #a9b4c4; }
+  </style><div><h1>Trustworthy AI<br>for mission-critical systems.</h1>
+  <p>${['Flight simulators', 'UAV mission control', 'Cyber security', 'ML research'].join(' &nbsp;·&nbsp; ')}</p></div>`);
   await page.evaluate(() => document.fonts.ready);
-  await new Promise(done => setTimeout(done, 300));
+  const edge = await page.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('p')); return r.getBoundingClientRect().right; });
+  if (edge > 1550) throw new Error('the second line runs out of the picture');
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   await page.screenshot({ path: FILE });
   await browser.close();
