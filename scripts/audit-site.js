@@ -258,6 +258,12 @@ const VIEWPORT_CHECKS = () => {
 
   async function visit(page, p) {
     let resp;
+    // A browser saves such a file instead of showing it, and every run left one
+    // more copy in the Downloads folder of whoever ran it: ask for it directly.
+    if (/\.(bib|zip)$/i.test(p)) {
+      const file = await fetch(BASE + p).catch(() => null);
+      if (file && file.ok) { status.set(p, file.status); return; }
+    }
     try {
       // A post whose address has no slash loops on the local server, where its
       // alias is found first; its file does not (see CLAUDE.md).

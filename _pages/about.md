@@ -17,7 +17,7 @@ redirect_from:
   "jobTitle": {{ site.data.person.job_title | jsonify }},
   "description": "AI research scientist and senior software engineer working on trustworthy AI for mission-critical systems: verifiable training and model provenance, adversarial robustness, and AI inside real-time loops. Ph.D. in Electrical Engineering and Computer Science, Embry-Riddle Aeronautical University, USA.",
   "url": "https://ozgurural.github.io",
-  "image": "https://ozgurural.github.io/images/ozgururalpp.webp",
+  "image": "https://ozgurural.github.io/images/ozgururalpp-800.webp",
   "email": "drozgurural@gmail.com",
   "identifier": { "@type": "PropertyValue", "propertyID": "Scopus Author ID", "value": "57222520151" },
   "alumniOf": [
@@ -40,7 +40,7 @@ redirect_from:
   <div class="ep-hero__in">
     <h1 class="ep-hero__name" id="hero-name">Dr. Ozgur Ural</h1>
     <p class="ep-hero__role">AI Research Scientist &amp; Senior Software Engineer</p>
-    <div class="ep-hero__photo"><img src="/images/ozgururalpp.webp" srcset="/images/avatar-350.webp 350w, /images/ozgururalpp.webp 500w" sizes="(min-width: 1024px) 380px, 148px" alt="Dr. Ozgur Ural" width="500" height="500" fetchpriority="high" decoding="async"></div>
+    <div class="ep-hero__photo"><img src="/images/ozgururalpp.webp" srcset="/images/avatar-350.webp 350w, /images/ozgururalpp.webp 500w, /images/ozgururalpp-800.webp 798w" sizes="(min-width: 1024px) 380px, 148px" alt="Dr. Ozgur Ural" width="500" height="500" fetchpriority="high" decoding="async"></div>
     <p class="ep-hero__motto">Trustworthy AI for mission-critical systems.</p>
     <p class="ep-hero__lede">I study how AI can work inside machines that cannot wait for it, and how to show who trained a model. I lead AI research and development at Avion and build real-time software for Level D flight simulators. U.S. Ph.D. in Electrical Engineering and Computer Science (2025).</p>
     <div class="ep-hero__cta">
