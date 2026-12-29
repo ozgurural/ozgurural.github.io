@@ -130,7 +130,8 @@ const ROOT = path.resolve(__dirname, '..');
     await page.click('#search-toggle a');
     await page.waitForFunction(() => document.activeElement.id === 'search-input');
     await page.type('#search-input', 'Comodo');
-    await page.waitForFunction(() => document.querySelector('#search-hint').textContent.includes('result'));
+    // the whole word's results: on a busy machine those of half the word are shown first
+    await page.waitForFunction(() => /result.*“Comodo”/.test(document.querySelector('#search-hint').textContent));
     await check('search finds historical projects beyond opening paragraphs', () => [...document.querySelectorAll('#search-results a')].some(a => a.pathname === '/projects/'));
     await check('search shows the matching passage in the result excerpt', () => [...document.querySelectorAll('#search-results a')].some(a => a.pathname === '/projects/' && /comodo/i.test(a.querySelector('.search-results__excerpt').textContent)));
     await check('all announced search results are reachable', () => Number(document.querySelector('#search-hint').textContent.match(/^\d+/)?.[0]) === document.querySelectorAll('#search-results a').length);

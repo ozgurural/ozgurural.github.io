@@ -193,7 +193,7 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
       setTimeout(() => { window.__tap.left = awake(); }, 0);
     }, true));
     let foundAwake = false, wokeOnly = 0;
-    for (let i = 0; i < 8 && !foundAwake; i++) {
+    for (let i = 0; i < 4 && !foundAwake; i++) {
       await page.touchscreen.tap(180, 90);
       await page.waitForFunction(() => window.__tap && 'left' in window.__tap);
       const tap = await page.evaluate(() => { const t = window.__tap; window.__tap = null; return t; });
@@ -201,6 +201,25 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
       foundAwake = tap.found;
       if (!foundAwake) wokeOnly++;
       assert.equal((await state()).paused, foundAwake, foundAwake ? 'a tap on the awake player pauses it' : 'a tap on a sleeping player does not pause it');
+    }
+    // Where a tap takes longer to arrive than the controls stay, every one of them
+    // finds the player asleep. There the page makes both in one task: the same
+    // events, with no time between them.
+    if (!foundAwake) {
+      const taps = await page.evaluate(() => {
+        const wrap = document.querySelector('.cin-wrap'), film = document.elementFromPoint(180, 90), taps = [];
+        do {
+          const found = wrap.classList.contains('is-awake');
+          film.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));
+          film.click();
+          taps.push({ found, paused: wrap.classList.contains('is-paused') });
+        } while (!taps.at(-1).found && taps.length < 2);
+        return taps;
+      });
+      for (const tap of taps) {
+        assert.equal(tap.paused, tap.found, tap.found ? 'a tap on the awake player pauses it' : 'a tap on a sleeping player does not pause it');
+        if (tap.found) foundAwake = true; else wokeOnly++;
+      }
     }
     assert.ok(wokeOnly >= 1 && foundAwake, 'both kinds of tap were seen');
     const bar = await page.$eval('[data-act="seek"]', el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + r.height / 2, w: r.width, h: r.height }; });

@@ -2,7 +2,7 @@
 permalink: /
 title: "Trustworthy AI for Mission-Critical Systems"
 hide_title: true
-excerpt: "AI research scientist and senior software engineer: trustworthy AI for mission-critical systems. Leads AI research and development at Avion. U.S. Ph.D."
+excerpt: "AI research scientist and senior software engineer: trustworthy AI for mission-critical systems, from model provenance to real-time loops. U.S. Ph.D."
 redirect_from:
   - /about/
   - /about.html
@@ -15,7 +15,7 @@ redirect_from:
   "name": "Dr. Ozgur Ural",
   "honorificPrefix": "Dr.",
   "jobTitle": {{ site.data.person.job_title | jsonify }},
-  "description": "AI research scientist and senior software engineer working on trustworthy AI for mission-critical systems: verifiable training and model provenance, adversarial robustness, and AI inside real-time loops. Leads AI research and development at Avion. Ph.D. in Electrical Engineering and Computer Science, Embry-Riddle Aeronautical University, USA.",
+  "description": "AI research scientist and senior software engineer working on trustworthy AI for mission-critical systems: verifiable training and model provenance, adversarial robustness, and AI inside real-time loops. Ph.D. in Electrical Engineering and Computer Science, Embry-Riddle Aeronautical University, USA.",
   "url": "https://ozgurural.github.io",
   "image": "https://ozgurural.github.io/images/ozgururalpp.webp",
   "email": "drozgurural@gmail.com",
@@ -42,7 +42,7 @@ redirect_from:
     <p class="ep-hero__role">AI Research Scientist &amp; Senior Software Engineer</p>
     <div class="ep-hero__photo"><img src="/images/ozgururalpp.webp" srcset="/images/avatar-350.webp 350w, /images/ozgururalpp.webp 500w" sizes="(min-width: 1024px) 380px, 148px" alt="Dr. Ozgur Ural" width="500" height="500" fetchpriority="high" decoding="async"></div>
     <p class="ep-hero__motto">Trustworthy AI for mission-critical systems.</p>
-    <p class="ep-hero__lede">At <a href="https://www.aviongroup.aero/">Avion</a> I lead the company's AI research and development and build real-time software for Level D flight simulators. Ph.D. in Electrical Engineering and Computer Science from Embry-Riddle Aeronautical University, USA (2025).</p>
+    <p class="ep-hero__lede">I study how AI can work inside machines that cannot wait for it, and how to show who trained a model. I lead AI research and development at Avion and build real-time software for Level D flight simulators. U.S. Ph.D. in Electrical Engineering and Computer Science (2025).</p>
     <div class="ep-hero__cta">
       <a href="#research-agenda">Research agenda</a>
       <a href="/projects/">Projects</a>
@@ -72,12 +72,12 @@ redirect_from:
     <div class="meta">2026 · Research film</div>
     <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
     <p class="desc">These are the machines I write software for. A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same.</p>
-    <p class="pub__links"><a href="/lab/level-d-60hz/">Film</a><a href="/projects/#industry">What I build at Avion</a></p>
+    <p class="pub__links"><a href="/lab/level-d-60hz/">Film</a><a href="/projects/#industry">What I build in industry</a></p>
   </li>
   <li>
     <a class="media" href="/projects/avion-assistant/" tabindex="-1" aria-hidden="true"><img src="/images/cards/avion-assistant.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Case study · Slides</span></a>
-    <div class="meta">2026 · Avion · RAG assistant</div>
-    <h3 class="title"><a href="/projects/avion-assistant/">Avion Assistant: every answer cited</a></h3>
+    <div class="meta">2026 · Avion Assistant · RAG</div>
+    <h3 class="title"><a href="/projects/avion-assistant/">An assistant that cites every answer</a></h3>
     <p class="desc">An engineering assistant I designed and built alone; colleagues use it daily as a proof of concept. It searches the company's documents by meaning and by exact words, cites the page for every claim, and rolls back a release that loses a source.</p>
   </li>
   <li>
@@ -90,7 +90,7 @@ redirect_from:
     <a class="media" href="/enterprise-ai-architecture.html" tabindex="-1" aria-hidden="true"><img src="/images/cards/enterprise-ai.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Interactive</span></a>
     <div class="meta">2026 · Avion · Architecture</div>
     <h3 class="title"><a href="/enterprise-ai-architecture.html">AI strategy and reference architecture</a></h3>
-    <p class="desc">The plan I wrote for Avion: what runs on company machines, what may use a hosted model and what runs at the edge. The interactive view walks through what is built, and marks each step as in use, on a lab deployment or on synthetic data.</p>
+    <p class="desc">The plan I wrote for an engineering company: what runs on its own machines, what may use a hosted model and what runs at the edge. The interactive view walks through what is built, and marks each step as in use, on a lab deployment or on synthetic data.</p>
   </li>
   <li>
     <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="deadline" %}<span class="media__badge media__badge--play">Film · 1:54</span></a>

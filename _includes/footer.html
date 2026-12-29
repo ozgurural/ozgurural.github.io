@@ -7,7 +7,7 @@
 <div class="foot">
   <div class="foot__who">
     <a class="foot__brand" href="{{ base_path }}/">{% include brand-mark.html %}<span>{{ author.name }}</span></a>
-    <p>{{ bio[0] | escape }}. {{ bio[1] }}. Leads AI research and development at <a href="{{ author.employer_url }}">Avion</a>. {{ author.location }}.</p>
+    <p>{{ bio[0] | escape }}. {{ bio[1] }}. {{ author.location }}.</p>
     <p><a class="foot__mail" href="mailto:{{ author.email }}">{{ author.email }}</a></p>
   </div>
   <nav class="foot__links foot__links--two" aria-labelledby="foot-site">
