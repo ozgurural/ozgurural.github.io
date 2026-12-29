@@ -30,14 +30,16 @@ const BASE = process.env.FILM_BASE || 'http://localhost:4001';
       await page.waitForFunction(() => !!window.CINEMA);
       await page.evaluate(() => window.CINEMA.ready);
     };
-    // The controls step aside while a film plays, and a slow machine can take longer
-    // to press one than they stay: the hand moves first, as a visitor's does.
-    const press = async selector => {
-      for (let tries = 0; ; tries++) {
-        await page.mouse.move(300 + tries % 2, 150);
-        try { return await page.click(selector); } catch (error) { if (tries > 8 || !/covered/.test(error.message)) throw error; }
-      }
-    };
+    // The controls step aside while a film plays, so a visitor's hand moves before it
+    // presses. In one step and not through page.click(), which asks the page five times
+    // before it presses: where a frame takes a second the controls had gone again.
+    const press = selector => page.evaluate(selector => {
+      const button = document.querySelector(selector), box = button.getBoundingClientRect();
+      document.querySelector('.cin-wrap').dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse', bubbles: true }));
+      if (!button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)))
+        throw new Error(`${selector} is covered after the hand has moved`);
+      button.click();
+    }, selector);
     const state = () => page.evaluate(() => ({
       paused: document.querySelector('.cin-wrap').classList.contains('is-paused'),
       audioPaused: window.testAudio.at(-1).paused,
