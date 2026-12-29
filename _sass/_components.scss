@@ -2589,11 +2589,19 @@ body.labf-embed .labf__transport {
 @media (min-width: 640px) and (max-width: 1399px) { .foot__base { padding-right: 4rem; } }   // the way back up stands there
 .foot__small { display: inline-flex; gap: 1.4rem; }
 .foot__small a { display: inline-flex; align-items: center; min-height: 32px; }
+// The choice of ground: three words in one frame, as quiet as the links beside it.
+.foot__base > :first-child { margin-right: auto; }
+.foot__ground { display: inline-flex; align-self: center; border: 1px solid var(--ds-line); border-radius: var(--ds-radius-sm); overflow: hidden; &[hidden] { display: none; } }
+.foot__ground button { min-height: 32px; margin: 0; padding: 0 0.7rem; border: 0; border-radius: 0; background: none; color: var(--ds-muted); font: inherit; line-height: 1; cursor: pointer; }
+.foot__ground button + button { border-left: 1px solid var(--ds-line); }
+.foot__ground button[aria-pressed="true"] { background: var(--ds-bg); color: var(--ds-ink); }
+.foot__ground button:hover { color: var(--ds-accent); }
+.foot__ground button:focus-visible { outline-offset: -2px; }
 
 /* On paper: the page, not its furniture. */
 @media print {
   #tsparticles, .masthead, .skip-link, .search-overlay, .ep-progress-bar, .ep-back-to-top,
-  .ep-copy-btn, .page__share, .pagination, .page__related, .post-audio, .ep-hero__cta, .media__badge, .ep-scene__bar { display: none !important; }
+  .ep-copy-btn, .page__share, .pagination, .page__related, .post-audio, .ep-hero__cta, .media__badge, .ep-scene__bar, .foot__ground { display: none !important; }
   body { padding-top: 0; }
   .ep-hero { display: block; min-height: 0; }
 }

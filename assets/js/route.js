@@ -349,7 +349,8 @@
 
   colours(); host.appendChild(canvas); if (!fit()) return;
   var quiet = function () { return stillWanted.matches || slow; };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { colours(); if (quiet()) still(); else { restAt = Math.max(restAt, clock + 1); wake(); } });
+  var recolour = function () { colours(); if (quiet()) still(); else { restAt = Math.max(restAt, clock + 1); wake(); } };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour); addEventListener('groundchange', recolour);
   var known = W + 'x' + H + 'x' + view.top;
   new ResizeObserver(function () {
     if (!fit()) return; var now = W + 'x' + H + 'x' + view.top;

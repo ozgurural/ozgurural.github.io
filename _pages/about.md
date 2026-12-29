@@ -81,6 +81,12 @@ redirect_from:
     <p class="desc">An engineering assistant I designed and built alone; colleagues use it daily as a proof of concept. It searches the company's documents by meaning and by exact words, cites the page for every claim, and rolls back a release that loses a source.</p>
   </li>
   <li>
+    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge media__badge--play">Film · 2:02</span></a>
+    <div class="meta">2025 · IEEE Access · Ph.D. research</div>
+    <h3 class="title"><a href="/publication/2025-secureproofoflearning">SecurePoL: who trained a model, and whose is it?</a></h3>
+    <p class="desc">A training record can be forged, and a watermark does not show how a model was trained. SecurePoL learns the watermark inside the recorded run, so a claim has to pass both checks. In the experiments, forged records that passed the first failed the second. <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">Code</a> · <a href="/lab/training-fingerprint/">Film</a></p>
+  </li>
+  <li>
     <a class="media" href="/enterprise-ai-architecture.html" tabindex="-1" aria-hidden="true"><img src="/images/cards/enterprise-ai.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Interactive</span></a>
     <div class="meta">2026 · Avion · Architecture</div>
     <h3 class="title"><a href="/enterprise-ai-architecture.html">AI strategy and reference architecture</a></h3>
@@ -91,12 +97,6 @@ redirect_from:
     <div class="meta">2026 · Design experiment</div>
     <h3 class="title"><a href="/lab/determinism/">AI meets the deadline</a></h3>
     <p class="desc">A controller acts sixty times a second and the model it relies on is slow. Run both designs in the browser: one waits for the model, the other never does, drops an answer that is too old and has a backup for when none arrives.</p>
-  </li>
-  <li>
-    <a class="media" href="/publication/2025-dissertation" tabindex="-1" aria-hidden="true"><img src="/images/cards/pub-2025-dissertation.webp" alt="" width="640" height="336" loading="lazy" decoding="async"></a>
-    <div class="meta">2021–2025 · Ph.D. research · IEEE Access</div>
-    <h3 class="title"><a href="/publication/2025-dissertation">Who trained a model, and whose is it?</a></h3>
-    <p class="desc">Keep a record of training that others can replay, and plant a mark that shows who owns the model. My dissertation and two IEEE Access papers join the two checks, so that a forged claim has to pass both. All of it is under <a href="/publications/">Publications</a>.</p>
   </li>
 </ul>
 

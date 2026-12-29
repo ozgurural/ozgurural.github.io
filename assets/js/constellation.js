@@ -16,7 +16,8 @@
   var ctx = canvas.getContext('2d');
   function colour() { var v = getComputedStyle(host).getPropertyValue('--ds-net').trim().replace('#', ''); RGB = [0, 2, 4].map(function (i) { return parseInt(v.substr(i, 2), 16); }).join(); }
   colour();
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { colour(); if (still) draw(last / 1000); });
+  var recolour = function () { colour(); if (still) draw(last / 1000); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour); addEventListener('groundchange', recolour);
   var W = 0, H = 0, points = [], pointer = null, last = 0;
 
   // back and forth between lo and hi, `rate` units a second

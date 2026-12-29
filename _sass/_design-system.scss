@@ -1,7 +1,7 @@
 /* ==========================================================================
    DESIGN SYSTEM — tokens
    One page on two grounds. The site takes the light or the dark one from the
-   visitor's device, so nothing here asks, remembers or flashes. The colours are
+   visitor's device, unless they have picked one at the foot of a page. The colours are
    those of his photograph: the navy of the shirt is the ink and the orange of
    the leaves is the one accent. Use the tokens and never a colour by hand, or
    the thing drawn will be right on one ground and wrong on the other.
@@ -95,8 +95,12 @@
   --ds-shadow-2: 0 16px 48px -16px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
+// The device decides until the visitor does: data-ground is their choice, put on the
+// document in the head before anything is drawn. Paper is white, whatever the screen was.
+// :where() keeps all of these at the weight of :root, so the films below still win.
 :root { @include ground-light; }
-@media screen and (prefers-color-scheme: dark) { :root { @include ground-dark; } }   // paper is white, whatever the screen was
+@media screen and (prefers-color-scheme: dark) { :root:where(:not([data-ground="light"])) { @include ground-dark; } }
+@media screen { :root:where([data-ground="dark"]) { @include ground-dark; } }
 html[data-theme="dark"], .labf, .labf-embed, div.highlighter-rouge, figure.highlight { @include ground-film; }
 
 /* What the theme's own partials ask for, in the terms above. They are set on

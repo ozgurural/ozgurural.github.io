@@ -218,6 +218,33 @@
     });
   }
 
+  /* --------------------------------------------------------- light or dark
+     The device decides until the visitor does, at the foot of any page. The head
+     has put an earlier choice on the document (setGround, before the first
+     paint); here it is made, shown, and followed when another tab makes one or
+     the browser brings back a page it had kept. */
+  var grounds = all('[data-ground-is]');
+  if (grounds.length && window.setGround) {
+    var picked = function () { try { return localStorage.getItem('ground') || 'auto'; } catch (e) { return document.documentElement.getAttribute('data-ground') || 'auto'; } };
+    var standOn = function (pick) {
+      window.setGround(pick);
+      grounds.forEach(function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-ground-is') === pick)); });
+      window.dispatchEvent(new Event('groundchange'));                // the scene and the constellation are drawn in these colours
+    };
+    grounds.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var pick = button.getAttribute('data-ground-is');
+        try { if (pick === 'auto') localStorage.removeItem('ground'); else localStorage.setItem('ground', pick); } catch (e) { /* kept for this page only */ }
+        standOn(pick);
+      });
+    });
+    window.addEventListener('storage', function (event) { if (event.key === 'ground' || event.key === null) standOn(picked()); });
+    window.addEventListener('pageshow', function (event) { if (event.persisted) standOn(picked()); });
+    document.addEventListener('prerenderingchange', function () { standOn(picked()); });
+    grounds[0].parentNode.hidden = false;
+    standOn(picked());
+  }
+
   /* --------------------------------------------- a film asks for full screen
      Where the browser has none for it (iPhone Safari gives that only to a
      <video>), the film's frame is lifted over the page, the way a video player

@@ -1,7 +1,7 @@
 ---
 permalink: /terms/
 title: "Privacy and Site Use"
-modified: 2026-12-25
+modified: 2026-12-29
 description: "How this portfolio handles visit statistics, hosting, external services, and contact messages."
 
 reading: true
@@ -14,6 +14,10 @@ This portfolio is hosted on GitHub Pages. Serving a page involves technical info
 ## Visit statistics
 
 Most pages load Google Analytics 4 to count visits, without asking first. Google receives the page address, basic browser and device details and an approximate location, and the tag stores a cookie that tells a returning browser from a new one. The advertising features (Google signals and ad personalisation) are switched off. A content blocker or [Google's opt-out add-on](https://tools.google.com/dlpage/gaoptout) stops it, and the site works the same without it. [Google's privacy policy](https://policies.google.com/privacy) describes what it does with the data.
+
+## What your browser remembers
+
+If you pick light or dark at the foot of a page, or switch a film's captions off, your browser keeps that choice on your device. It is not sent anywhere.
 
 ## Search, media, and external services
 

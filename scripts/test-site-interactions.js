@@ -207,11 +207,41 @@ const ROOT = path.resolve(__dirname, '..');
     await go('/');
     await check('off-screen back-to-top is not a tab stop', () => document.querySelector('.ep-back-to-top').tabIndex === -1);
 
+    // Light or dark: the device decides until the visitor does, at the foot of a page.
+    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
+    await page.setViewport({ width: 1280, height: 900 });
+    await go('/publications/');
+    const ground = () => page.evaluate(() => [getComputedStyle(document.documentElement).getPropertyValue('--ds-bg').trim(), getComputedStyle(document.documentElement).colorScheme,
+      document.querySelector('[data-ground-is][aria-pressed="true"]').textContent, [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.content).join()].join(' '));
+    const pickGround = name => page.evaluate(name => document.querySelector(`[data-ground-is="${name}"]`).click(), name);
+    const stands = async (label, expected) => { assert.equal(await ground(), expected, label); checked++; console.log('PASS: ' + label); };
+    await stands('without a choice the page follows a dark device', '#111316 dark Auto #ffffff,#111316');
+    await pickGround('light');
+    await stands('Light is light on a dark device', '#ffffff light Light #ffffff,#ffffff');
+    // the choice is on the document before the body exists, so no page opens on the other ground first
+    const early = await page.evaluateOnNewDocument(() => {
+      new MutationObserver((_, seen) => { if (document.body) { window.groundAtBody = document.documentElement.getAttribute('data-ground'); seen.disconnect(); } }).observe(document, { childList: true, subtree: true });
+    });
+    await go('/projects/');
+    await stands('the choice holds on the next page', '#ffffff light Light #ffffff,#ffffff');
+    await check('the choice is there before anything is drawn', () => window.groundAtBody === 'light');
+    await go('/lab/oracles/embed/');
+    await check('a film stays on black whatever was chosen', () => { const c = getComputedStyle(document.documentElement); return c.colorScheme === 'dark' && c.getPropertyValue('--ds-bg').trim() === '#0a0f1c'; });
+    await page.removeScriptToEvaluateOnNewDocument(early.identifier);
+    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+    await go('/publications/');
+    await pickGround('dark');
+    await stands('Dark is dark on a light device', '#111316 dark Dark #111316,#111316');
+    await pickGround('auto');
+    await stands('Auto goes back to the device', '#ffffff light Auto #ffffff,#111316');
+    await check('and leaves nothing behind', () => localStorage.getItem('ground') === null);
+    await page.emulateMediaFeatures([]);
+
     // Every picture of a film plays its clip under a pointer. Three of twelve did
     // once, and a visitor noticed; a clip that is missing is as quiet as none.
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     await page.setViewport({ width: 1280, height: 900 });
-    for (const [url, least] of [['/', 2], ['/lab/', 12], ['/projects/', 1], ['/publications/', 3], ['/publication/2025-secureproofoflearning', 1]]) {
+    for (const [url, least] of [['/', 3], ['/lab/', 12], ['/projects/', 1], ['/publications/', 3], ['/publication/2025-secureproofoflearning', 1]]) {
       await go(url);
       await check(`every film picture on ${url} has its clip`, async least => {
         const films = [...document.querySelectorAll('.media__badge--play')].map(badge => badge.closest('a'));

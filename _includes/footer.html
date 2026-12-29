@@ -35,8 +35,10 @@
       <li><a href="https://x.com/{{ author.twitter }}">X</a></li>
     </ul>
   </nav>
-  <p class="foot__base">
+  <div class="foot__base">
     <span>&copy; {{ site.time | date: '%Y' }} {{ author.name }}. Updated {{ site.time | date: '%-d %B %Y' }}.</span>
     <span class="foot__small"><a href="{{ base_path }}/terms/">Privacy</a><a href="{{ base_path }}/sitemap/">Sitemap</a><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}">RSS</a></span>
-  </p>
+    {%- comment -%} Shown by _main.js, which makes it work. Auto follows the device. {%- endcomment -%}
+    <span class="foot__ground" role="group" aria-label="Colours of this site" hidden><button type="button" data-ground-is="auto" aria-pressed="true">Auto</button><button type="button" data-ground-is="light" aria-pressed="false">Light</button><button type="button" data-ground-is="dark" aria-pressed="false">Dark</button></span>
+  </div>
 </div>
