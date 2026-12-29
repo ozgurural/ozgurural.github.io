@@ -96,7 +96,7 @@
 }
 
 :root { @include ground-light; }
-@media (prefers-color-scheme: dark) { :root { @include ground-dark; } }
+@media screen and (prefers-color-scheme: dark) { :root { @include ground-dark; } }   // paper is white, whatever the screen was
 html[data-theme="dark"], .labf, .labf-embed, div.highlighter-rouge, figure.highlight { @include ground-film; }
 
 /* What the theme's own partials ask for, in the terms above. They are set on

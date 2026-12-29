@@ -2596,8 +2596,9 @@ body.labf-embed .labf__transport {
 /* On paper: the page, not its furniture. */
 @media print {
   #tsparticles, .masthead, .skip-link, .search-overlay, .ep-progress-bar, .ep-back-to-top,
-  .ep-copy-btn, .page__share, .pagination, .page__related, .post-audio, .ep-hero__cta, .media__badge { display: none !important; }
+  .ep-copy-btn, .page__share, .pagination, .page__related, .post-audio, .ep-hero__cta, .media__badge, .ep-scene__bar { display: none !important; }
   body { padding-top: 0; }
+  .ep-hero { display: block; min-height: 0; }
 }
 
 /* A page about one piece of work opens on its picture, which leads to the work. */
