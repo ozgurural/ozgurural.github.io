@@ -41,6 +41,7 @@
     "build:js": "npm run uglify",
     "build:og": "node scripts/build-og.js",
     "build:home-card": "node scripts/build-home-card.js",
+    "build:linkedin-cover": "node scripts/build-linkedin-cover.js",
     "build:previews": "node scripts/build-previews.js",
     "build:deck-pdf": "node scripts/build-deck-pdf.js",
     "build:narration": "node scripts/extract-narration.js && python scripts/generate-narration.py",
