@@ -26,7 +26,7 @@ const puppeteer = require('puppeteer');
     .page__content .ep-hero__motto { font-size: 37px !important; margin-top: 24px !important; }` });
   await page.evaluate(() => document.fonts.ready);
   await new Promise(done => setTimeout(done, 600));                  // the scene measures the words again
-  const said = await page.evaluate(() => window.ROUTE ? window.ROUTE.at(-3.4, false) : null);
+  const said = await page.evaluate(() => window.ROUTE ? window.ROUTE.at(-4, false) : null);
   if (!said) throw new Error('the scene is not on the page');
   await page.screenshot({ path: path.join(__dirname, '..', 'images', 'og', 'home.jpg'), type: 'jpeg', quality: 90 });
   await browser.close();

@@ -4,7 +4,7 @@
  * someone pastes a link to this site.
  *
  *   npm run build:og                      every card, and the drawings
- *   npm run build:og -- home lab          only these cards
+ *   npm run build:og -- lab blog          only these cards
  *   npm run build:og -- covers            only the drawings in covers.html
  *
  * Needs the dev server (FILM_BASE, default http://localhost:4000), because the
@@ -32,10 +32,8 @@ const data = (f, type) => `data:${type};base64,` + fs.readFileSync(path.join(ROO
 /* title: *word* is set in the accent colour, | breaks the line. art: a film and
    a time, an image under images/, or one of the drawings in DRAW below. x moves
    the art sideways and s scales it, both about the card's centre. */
+// the home page's card is not here: scripts/build-home-card.js takes it from the page itself
 const CARDS = [
-  { key: 'home', layout: 'person', title: 'Dr. Ozgur Ural', lead: '*Trustworthy AI*| for mission-critical systems',
-    sub: 'AI Research Scientist & Senior Software Engineer', foot: 'U.S. Ph.D. · three first-author IEEE Access papers', art: { film: 'securepol', t: 28, x: 120, s: 1.05, dim: .5 } },
-
   // sections
   { key: 'lab', eyebrow: 'Research Lab', title: 'The research,| in short| *films*', sub: 'Who trained a model, AI in real time, and the classic results underneath.', art: { draw: 'films' } },
   { key: 'publications', eyebrow: 'Publications', title: 'Proving how| a model was| *trained*', sub: 'Proof-of-Learning, watermarking and blockchain-enhanced ML.', art: { film: 'securepol', t: 28, x: 215, s: .92 } },
@@ -152,12 +150,9 @@ function html(c, art) {
   h1{margin-top:44px;font:600 ${size}px/1.06 "Space Grotesk",sans-serif;letter-spacing:-.02em} b{font-weight:inherit;color:#6fd3ff}
   .sub{margin-top:30px;max-width:570px;font-size:30px;line-height:1.36;color:#c3cfde}
   .foot{margin-top:auto;margin-bottom:52px;font-size:26px;color:#93a4bb} .foot strong{color:#f4f8ff;font-weight:600}
-  .person .t{width:700px} .person h1{margin-top:92px;font-size:92px} .person .lead{margin-top:22px;font:500 48px/1.16 "Space Grotesk",sans-serif;letter-spacing:-.01em}
-  .person .sub{margin-top:28px;max-width:none;font-size:29px} .person .foot{font-size:29px;color:#c3cfde} .face{position:absolute;right:62px;top:120px;width:344px;height:344px;border-radius:50%;border:4px solid #6fd3ff;box-shadow:0 0 0 10px rgba(4,7,15,.85),0 0 70px rgba(111,211,255,.45);object-fit:cover}
-  </style><body class="${c.layout || ''}"><div class="art">${art}</div><div class="shade"></div>
-  <div class="t">${c.eyebrow ? `<p class="eb">${esc(c.eyebrow)}</p>` : ''}<h1>${rich(c.title)}</h1>${c.lead ? `<p class="lead">${rich(c.lead)}</p>` : ''}<p class="sub">${keep(c.sub)}</p>
-  <p class="foot">${c.layout === 'person' ? esc(c.foot) : c.foot ? esc(c.foot) : '<strong>Dr. Ozgur Ural</strong> · ozgurural.github.io'}</p></div>
-  ${c.layout === 'person' ? `<img class="face" src="${data('images/ozgururalpp.webp', 'image/webp')}">` : ''}</body>`;
+  </style><body><div class="art">${art}</div><div class="shade"></div>
+  <div class="t">${c.eyebrow ? `<p class="eb">${esc(c.eyebrow)}</p>` : ''}<h1>${rich(c.title)}</h1><p class="sub">${keep(c.sub)}</p>
+  <p class="foot">${c.foot ? esc(c.foot) : '<strong>Dr. Ozgur Ural</strong> · ozgurural.github.io'}</p></div></body>`;
 }
 
 (async () => {

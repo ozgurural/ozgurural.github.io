@@ -27,12 +27,12 @@ layout: default
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.eyebrow %}<p class="page__crumb"><a href="{{ base_path }}/lab/"><span aria-hidden="true">←</span> Research Lab</a> <span class="page__crumb-topic">{{ page.eyebrow }}</span></p>{% endif %}
-          {% if page.title and page.hide_title != true %}<h1 class="page__title">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+          {% if page.title and page.hide_title != true %}<h1 class="page__title">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" | replace: "Proof-of-Learning", '<span class="nobr">Proof-of-Learning</span>' }}</h1>{% endif %}
           {%- comment -%} One line under the title: when it was written, and how long it takes. {%- endcomment -%}
           {% if page.venue and page.date %}
             {% include pub-head.html %}
           {% elsif page.date %}
-            {% if page.collection == "posts" %}<p class="byline"><img src="{{ base_path }}/images/avatar-192.webp" alt="" width="40" height="40" decoding="async"><span>By <a href="{{ base_path }}/" rel="author">{{ site.author.name }}</a>, {{ site.author.bio | split: " | " | first | escape }} at Avion</span></p>{% endif %}
+            {% if page.collection == "posts" %}<p class="byline"><img src="{{ base_path }}/images/avatar-192.webp" alt="" width="40" height="40" decoding="async"><span>By <a href="{{ base_path }}/" rel="author">{{ site.author.name }}</a>, {{ site.author.bio | split: " | " | first | escape }}</span></p>{% endif %}
             <p class="page__meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.read_time %} &middot; {% include read-time.html %}{% endif %}</p>
           {% elsif page.modified %}
             <p class="page__meta">Updated <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%-d %B %Y" }}</time></p>

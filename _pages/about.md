@@ -2,7 +2,7 @@
 permalink: /
 title: "Trustworthy AI for Mission-Critical Systems"
 hide_title: true
-excerpt: "AI research scientist and senior software engineer: trustworthy AI for mission-critical systems. U.S. Ph.D., three first-author IEEE Access papers."
+excerpt: "AI research scientist and senior software engineer: trustworthy AI for mission-critical systems. Leads AI research and development at Avion. U.S. Ph.D."
 redirect_from:
   - /about/
   - /about.html
@@ -15,7 +15,7 @@ redirect_from:
   "name": "Dr. Ozgur Ural",
   "honorificPrefix": "Dr.",
   "jobTitle": {{ site.data.person.job_title | jsonify }},
-  "description": "AI research scientist and senior software engineer at Avion working on trustworthy AI for mission-critical systems: verifiable training and model provenance, adversarial robustness, and AI inside real-time loops. Ph.D. in Electrical Engineering and Computer Science, Embry-Riddle Aeronautical University, USA; three first-author IEEE Access papers.",
+  "description": "AI research scientist and senior software engineer working on trustworthy AI for mission-critical systems: verifiable training and model provenance, adversarial robustness, and AI inside real-time loops. Leads AI research and development at Avion. Ph.D. in Electrical Engineering and Computer Science, Embry-Riddle Aeronautical University, USA.",
   "url": "https://ozgurural.github.io",
   "image": "https://ozgurural.github.io/images/ozgururalpp.webp",
   "email": "drozgurural@gmail.com",
@@ -42,7 +42,7 @@ redirect_from:
     <p class="ep-hero__role">AI Research Scientist &amp; Senior Software Engineer</p>
     <div class="ep-hero__photo"><img src="/images/ozgururalpp.webp" srcset="/images/avatar-350.webp 350w, /images/ozgururalpp.webp 500w" sizes="(min-width: 1024px) 380px, 148px" alt="Dr. Ozgur Ural" width="500" height="500" fetchpriority="high" decoding="async"></div>
     <p class="ep-hero__motto">Trustworthy AI for mission-critical systems.</p>
-    <p class="ep-hero__lede">At <a href="https://www.aviongroup.aero/">Avion</a> I lead the company's AI research and development and build real-time software for Level D flight simulators. U.S. Ph.D. in Electrical Engineering and Computer Science (2025), with three first-author IEEE Access papers.</p>
+    <p class="ep-hero__lede">At <a href="https://www.aviongroup.aero/">Avion</a> I lead the company's AI research and development and build real-time software for Level D flight simulators. Ph.D. in Electrical Engineering and Computer Science from Embry-Riddle Aeronautical University, USA (2025).</p>
     <div class="ep-hero__cta">
       <a href="#research-agenda">Research agenda</a>
       <a href="/projects/">Projects</a>
@@ -71,7 +71,7 @@ redirect_from:
     <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/level-d.webp" srcset="/images/cards/level-d.webp 640w, /images/cards/level-d-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
     <div class="meta">2026 · Research film</div>
     <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
-    <p class="desc">These are the machines I write software for. A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same. Every rule in the film is cited from the regulation text, and no employer design is shown.</p>
+    <p class="desc">These are the machines I write software for. A Level D simulator has to show two things: that it behaves like the real aircraft, and that it answers on time, every frame. A learned model inside one would have to show the same.</p>
     <p class="pub__links"><a href="/lab/level-d-60hz/">Film</a><a href="/projects/#industry">What I build at Avion</a></p>
   </li>
   <li>
@@ -166,7 +166,7 @@ redirect_from:
   </li>
   <li>
     <span class="when">2021–2025</span>
-    <span class="what"><strong>Ph.D. in Electrical Engineering &amp; Computer Science, Embry-Riddle Aeronautical University</strong> (Graduate Research Assistant). Dissertation: <em>Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking</em>, guided by Dr. Kenji Yoshigoe (Committee Chair) and IEEE Fellow <a href="https://umbc.edu/academics/faculty/houbing-song/">Dr. Houbing Song</a>. Three first-author IEEE Access papers (2023, 2024 and 2025). <a href="https://commons.erau.edu/edt/905/">Dissertation</a> · <a href="https://www.parchment.com/u/award/f48bdb435249f1ac871ed66e818ef1ae">Verify diploma</a>.</span>
+    <span class="what"><strong>Ph.D. in Electrical Engineering &amp; Computer Science, Embry-Riddle Aeronautical University</strong> (Graduate Research Assistant). Dissertation: <em>Enhancing Proof-of-Learning Security Against Spoofing Attacks Using Model Watermarking</em>, guided by Dr. Kenji Yoshigoe (Committee Chair) and IEEE Fellow <a href="https://umbc.edu/academics/faculty/houbing-song/">Dr. Houbing Song</a>. <a href="https://commons.erau.edu/edt/905/">Dissertation</a> · <a href="/publications/">Papers</a> · <a href="https://www.parchment.com/u/award/f48bdb435249f1ac871ed66e818ef1ae">Verify diploma</a>.</span>
   </li>
   <li>
     <span class="when">2020–2021</span>

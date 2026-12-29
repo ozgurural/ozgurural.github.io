@@ -128,7 +128,7 @@
 
   var N = 240, MARKS = 8, run = null, craft = null;
   function point(p, up) { return [p[0], height(p[0], p[1]) + (up || 0.012), p[1]]; }
-  function route(p) { var marks = []; for (var i = 1; i <= MARKS; i++) marks.push([p[Math.round(N * i / MARKS)], i / MARKS]); return { p: p, marks: marks, buffer: ribbon(p), len: p.length_ }; }
+  function route(p) { var marks = []; for (var i = 1; i <= MARKS; i++) { var m = p[Math.round(N * i / MARKS)]; if (i === MARKS || !behind(m[0], m[1], height(m[0], m[1]))) marks.push([m, i / MARKS]); } return { p: p, marks: marks, buffer: ribbon(p), len: p.length_ }; }
   function ribbon(path) {
     var d = new Float32Array(path.length * 2 * 8), i, j = 0;
     for (i = 0; i < path.length; i++) {
@@ -214,12 +214,17 @@
     view.dens = Math.max(8, Math.min(22, 0.095 * H * 1.62 / (view.far * 0.309)));
   }
   function project(p) { var w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [(M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w, (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w, w]; }
+  // is this point of the ground behind a hill?
+  function behind(x, z, y) {
+    for (var s = 0.02; s < 0.3; s += 0.02) if (surveyed(x + (eye[0] - x) * s, z + (eye[2] - z) * s) > y + 0.02 + (eye[1] - y) * s) return true;
+    return false;
+  }
   // which ground a route may use: in the frame, clear of the words and the photograph, and rather not behind a hill
   function survey(covered) {
     for (var k = 0; k < tall.length; k++) {
-      var x = XA + (k % GX) * STEP, z = ZA + Math.floor(k / GX) * STEP, q = project([x, tall[k], z]), px = (q[0] + 1) / 2 * W, py = (1 - q[1]) / 2 * H, s;
+      var x = XA + (k % GX) * STEP, z = ZA + Math.floor(k / GX) * STEP, q = project([x, tall[k], z]), px = (q[0] + 1) / 2 * W, py = (1 - q[1]) / 2 * H;
       open[k] = px > 24 && px < W - 24 && py > view.top + 14 && py < Math.min(H - 16, view.low + 8) && !covered.some(function (b) { return px > b.left - 18 && px < b.right + 18 && py > b.top - 16 && py < b.bottom + 16; }) ? 2 : 0;
-      if (open[k]) for (s = 0.02; s < 0.3; s += 0.02) if (surveyed(x + (eye[0] - x) * s, z + (eye[2] - z) * s) > tall[k] + 0.02 + (eye[1] - tall[k]) * s) { open[k] = 1; break; }
+      if (open[k] && behind(x, z, tall[k])) open[k] = 1;
     }
   }
   // where the line of sight through a point of the frame meets the ground
@@ -255,8 +260,6 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, r.buffer); attribute(pen, 'p', 3, 32, 0); attribute(pen, 'q', 3, 32, 12); attribute(pen, 's', 2, 32, 24);
     gl.uniform3fv(pen.u.col, col); gl.uniform1f(pen.u.w, width * ratio); gl.uniform1f(pen.u.head, head); gl.uniform1f(pen.u.tail, tail); gl.uniform1f(pen.u.hard, hard); gl.uniform1f(pen.u.dart, dart ? 1 : 0);
     gl.uniform1f(pen.u.alpha, alpha); gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.p.length * 2);
-    // a stretch behind a hill is drawn faintly, as on a chart
-    gl.depthFunc(gl.GREATER); gl.uniform1f(pen.u.alpha, alpha * 0.42); gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.p.length * 2); gl.depthFunc(gl.LESS);
   }
   var RISE = 2.2, PROPOSE = 2.5, BEAT = 0.5, CHECK = 2.4, DROP = 1.7, BACKUP = 1.7, STAY = 2.2, OUT = 0.8;
 

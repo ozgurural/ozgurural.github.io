@@ -142,11 +142,14 @@ body { background-color: transparent; }
 .page__content h2,
 .page__content h3,
 .page__content h4,
-.archive__item-title {
+.archive__item-title,
+.pub__title {
   font-family: var(--ds-font-display);
   letter-spacing: -0.015em;
   color: var(--ds-ink);
+  text-wrap: balance;                       // two even lines rather than one word left over
 }
+.nobr { white-space: nowrap; }              // a name with hyphens is not broken at one of them
 
 .page__title {
   font-size: clamp(1.9rem, 1.35rem + 1.9vw, 2.6rem);
