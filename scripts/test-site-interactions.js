@@ -299,41 +299,58 @@ const ROOT = path.resolve(__dirname, '..');
       }, least);
     }
 
-    // The scenes of the research agenda play by themselves when they come into the window: once
-    // each, never two at a time, for less than five seconds, and then they rest on their picture.
+    // The scenes of the research agenda go round by themselves, the one in the middle of the window
+    // and never two at a time, and one press stops everything on the page that moves by itself.
     await page.mouse.move(1, 1);
     const quick = await page.evaluateOnNewDocument(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.playbackRate = 3; return play.call(this); }; });
     await go('/');
     await page.evaluate(() => {
       window.scenes = [...document.querySelectorAll('.ep-agenda__scene')];
-      window.played = scenes.map(() => 0);
+      window.films = scenes.map(scene => scene.querySelector('video'));
+      window.rounds = scenes.map(() => 0);
       window.most = 0;
-      let before = [];
+      const was = scenes.map(() => 0);
       setInterval(() => {
-        const now = [...document.querySelectorAll('[data-preview].is-previewing')];
-        most = Math.max(most, now.length);
-        now.forEach(one => { if (scenes.includes(one) && !before.includes(one)) played[scenes.indexOf(one)]++; });
-        before = now;
+        most = Math.max(most, document.querySelectorAll('[data-preview].is-moving').length);
+        films.forEach((film, i) => { if (film.currentTime + 1 < was[i] && scenes[i].matches('.is-moving')) rounds[i]++; was[i] = film.currentTime; });
       }, 25);
     });
     for (const i of [0, 1, 2]) {
       await page.evaluate(i => scenes[i].scrollIntoView({ block: 'center', behavior: 'instant' }), i);
       // the still steps aside while the clip plays, or it shines through the picture's faded edges
-      await page.waitForFunction(i => scenes[i].matches('.is-previewing') && getComputedStyle(scenes[i].querySelector('img')).opacity === '0', { timeout: 20000, polling: 25 }, i);
-      await page.waitForFunction(i => played[i] > 0 && !scenes[i].matches('.is-previewing'), { timeout: 20000, polling: 100 }, i);
+      await page.waitForFunction(i => scenes[i].matches('.is-moving') && getComputedStyle(scenes[i].querySelector('img')).opacity === '0' && rounds[i] > 0, { timeout: 20000, polling: 25 }, i);
     }
-    await new Promise(done => setTimeout(done, 600));
-    await check('the three scenes of the agenda play once each, one at a time, and come to rest', () => scenes.length === 3 && played.every(times => times === 1) && most === 1
-      && scenes.every(scene => { const clip = scene.querySelector('video'); return clip.paused && clip.currentTime === 0 && clip.duration < 5 && getComputedStyle(scene.querySelector('img')).opacity === '1'; }));
+    await check('the scene in the middle goes round, and only that one', () => scenes.length === 3 && most === 1 && !films[0].currentTime && films[0].paused && scenes[2].querySelector('.ep-motion').getAttribute('aria-label') === 'Pause the motion');
+    await page.click('.ep-agenda > li:nth-child(3) .ep-motion');
+    const stoppedAt = await page.evaluate(() => films[2].currentTime);
+    await new Promise(done => setTimeout(done, 400));
+    await check('one press stops it where it is, and the opening with it', at => films.every(film => film.paused) && films[2].currentTime === at && scenes[2].matches('.is-previewing') && document.documentElement.getAttribute('data-motion') === 'off' && !(window.ROUTE && window.ROUTE.moving()), stoppedAt);
+    await page.evaluate(() => scenes[1].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await new Promise(done => setTimeout(done, 500));
+    await check('and nothing starts by itself after that', () => films.every(film => film.paused));
+    await page.click('.ep-agenda > li:nth-child(2) .ep-motion');
+    await page.waitForFunction(() => scenes[1].matches('.is-moving') && !document.documentElement.hasAttribute('data-motion'), { timeout: 15000, polling: 50 });
+    checked++;
+    console.log('PASS: until the button starts it again');
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    if (await page.evaluate(() => !document.querySelector('.ep-hero .ep-motion').hidden)) {
+      await page.waitForFunction(() => window.ROUTE.moving(), { timeout: 15000, polling: 50 });
+      await page.click('.ep-hero .ep-motion');
+      await check('the opening has the same button', () => !window.ROUTE.moving() && document.querySelector('.ep-hero .ep-motion').getAttribute('aria-label') === 'Play');
+      await page.click('.ep-hero .ep-motion');
+      await page.waitForFunction(() => window.ROUTE.moving(), { timeout: 15000, polling: 50 });
+      checked++;
+      console.log('PASS: and goes on when it is pressed again');
+    }
     await page.removeScriptToEvaluateOnNewDocument(quick.identifier);
 
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await go('/');
     await page.evaluate(() => document.querySelector('.ep-agenda__scene').scrollIntoView({ block: 'center', behavior: 'instant' }));
     await new Promise(done => setTimeout(done, 700));
-    await check('a visitor who asked for less motion is shown the pictures', () => [...document.querySelectorAll('[data-preview] video')].every(clip => clip.paused && !clip.currentTime));
-    await page.click('.ep-agenda__again');
-    await page.waitForFunction(() => document.querySelector('.ep-agenda__scene').matches('.is-previewing'), { timeout: 15000, polling: 100 });
+    await check('a visitor who asked for less motion is shown the pictures', () => [...document.querySelectorAll('[data-preview] video')].every(clip => clip.paused && !clip.currentTime) && document.querySelector('.ep-hero .ep-motion').hidden);
+    await page.click('.ep-agenda__scene .ep-motion');
+    await page.waitForFunction(() => document.querySelector('.ep-agenda__scene').matches('.is-moving'), { timeout: 15000, polling: 100 });
     checked++;
     console.log('PASS: and the button plays a scene for them all the same');
 

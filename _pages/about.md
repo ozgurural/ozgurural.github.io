@@ -58,7 +58,7 @@ redirect_from:
     <div class="ep-scene__now" aria-hidden="true"></div>
     <div class="ep-scene__say">
       <p class="ep-scene__note">Trustworthy AI, on a map: the AI proposes a route, a fixed rule checks it, and a backup takes over when the rule says no.<span class="sr-only"> The map is an illustration on made-up ground.</span></p>
-      <p class="ep-scene__more"><button type="button" class="ep-scene__again">Fool the AI</button> <button type="button" popovertarget="scene-how">How it works</button> <a href="/lab/determinism/">Watch the film</a></p>
+      <p class="ep-scene__more"><button type="button" class="ep-scene__again">Fool the AI</button> <button type="button" popovertarget="scene-how">How it works</button> <a href="/lab/determinism/">Watch the film</a> <button type="button" class="ep-motion" hidden></button></p>
     </div>
   </div>
   <div class="ep-how" id="scene-how" popover>
@@ -81,7 +81,7 @@ redirect_from:
 
 <ul class="ep-cards ep-cards--two">
   <li class="ep-cards__lead">
-    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="once"><img src="/images/cards/level-d.webp" srcset="/images/cards/level-d.webp 640w, /images/cards/level-d-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
+    <a class="media" href="/lab/level-d-60hz/" tabindex="-1" aria-hidden="true" data-preview="self"><img src="/images/cards/level-d.webp" srcset="/images/cards/level-d.webp 640w, /images/cards/level-d-lead.webp 1200w" sizes="(min-width: 1024px) 780px, 92vw" alt="" width="1200" height="630" decoding="async">{% include film-preview.html film="level-d" %}<span class="media__badge media__badge--play">Film · 4:39</span></a>
     <div class="meta">2026 · Research film</div>
     <h3 class="title"><a href="/lab/level-d-60hz/">Inside a Level D flight simulator</a></h3>
     <p class="desc">The machines I write software for have to show two things: that they behave like the real aircraft, and that they answer on time, every frame.</p>
@@ -118,7 +118,7 @@ redirect_from:
   <p class="ep-stage__lead">What does it take to trust a model? Three problems, and how far each has got.</p>
 <ol class="ep-agenda">
   <li>
-    <div class="ep-agenda__scene" data-preview="once"><img src="/images/cards/agenda-record.webp" srcset="/images/cards/agenda-record.webp 640w, /images/cards/agenda-record-lead.webp 1200w" sizes="(min-width: 1000px) 720px, 100vw" alt="Drawing: two records of a training run. Both pass the first check, which replays them. Only the real one carries the mark the second check looks for, and the forged one fails." width="1200" height="630" loading="lazy" decoding="async">{% include film-preview.html film="agenda-record" %}</div>
+    <div class="ep-agenda__scene" data-preview="self"><img src="/images/cards/agenda-record.webp" srcset="/images/cards/agenda-record.webp 640w, /images/cards/agenda-record-lead.webp 1200w" sizes="(min-width: 1000px) 720px, 100vw" alt="Drawing: two records of a training run. Both pass the first check, which replays them. Only the real one carries the mark the second check looks for, and the forged one fails." width="1200" height="630" loading="lazy" decoding="async">{% include film-preview.html film="agenda-record" %}</div>
     <div class="ep-agenda__text">
       <p class="ep-agenda__status">Published · IEEE Access 2024 and 2025</p>
       <h3>Proving how a model was trained, and who owns it</h3>
@@ -127,7 +127,7 @@ redirect_from:
     </div>
   </li>
   <li>
-    <div class="ep-agenda__scene" data-preview="once"><img src="/images/cards/agenda-frames.webp" srcset="/images/cards/agenda-frames.webp 640w, /images/cards/agenda-frames-lead.webp 1200w" sizes="(min-width: 1000px) 720px, 100vw" alt="Drawing: frames move along a track through a curtain of light, the deadline. An AI sends an answer to each. One answer is too late, and its frame goes through on the backup." width="1200" height="630" loading="lazy" decoding="async">{% include film-preview.html film="agenda-frames" %}</div>
+    <div class="ep-agenda__scene" data-preview="self"><img src="/images/cards/agenda-frames.webp" srcset="/images/cards/agenda-frames.webp 640w, /images/cards/agenda-frames-lead.webp 1200w" sizes="(min-width: 1000px) 720px, 100vw" alt="Drawing: frames move along a track through a curtain of light, the deadline. An AI sends an answer to each. One answer is too late, and its frame goes through on the backup." width="1200" height="630" loading="lazy" decoding="async">{% include film-preview.html film="agenda-frames" %}</div>
     <div class="ep-agenda__text">
       <p class="ep-agenda__status">Open direction · Not yet published</p>
       <h3>AI inside real-time, safety-critical loops</h3>
@@ -136,7 +136,7 @@ redirect_from:
     </div>
   </li>
   <li>
-    <div class="ep-agenda__scene" data-preview="once"><img src="/images/cards/agenda-oversight.webp" srcset="/images/cards/agenda-oversight.webp 640w, /images/cards/agenda-oversight-lead.webp 1200w" sizes="(min-width: 1000px) 720px, 100vw" alt="Drawing: an agent proposes a change, a person approves it, and it joins a chain of records in which tampering would show." width="1200" height="630" loading="lazy" decoding="async">{% include film-preview.html film="agenda-oversight" %}</div>
+    <div class="ep-agenda__scene" data-preview="self"><img src="/images/cards/agenda-oversight.webp" srcset="/images/cards/agenda-oversight.webp 640w, /images/cards/agenda-oversight-lead.webp 1200w" sizes="(min-width: 1000px) 720px, 100vw" alt="Drawing: an agent proposes a change, a person approves it, and it joins a chain of records in which tampering would show." width="1200" height="630" loading="lazy" decoding="async">{% include film-preview.html film="agenda-oversight" %}</div>
     <div class="ep-agenda__text">
       <p class="ep-agenda__status">In industry · Avion, 2026</p>
       <h3>AI that an engineering company can check</h3>

@@ -138,9 +138,10 @@
 .page__content .ep-scene__bar p { margin: 0; font-size: 0.95rem; line-height: 1.45; }
 .page__content .ep-scene__note { max-width: 37em; color: var(--ds-ink); font-weight: 500; text-wrap: balance; }
 .ep-scene:not(.is-on) ~ .ep-scene__bar .ep-scene__note { visibility: hidden; }          // no picture, nothing to explain
-.ep-scene__more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; }
-.ep-scene__more button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ds-accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
-.ep-scene__more button:hover { color: var(--ds-accent); }
+.ep-scene__more { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(0.6rem, 18vw - 55px, 1.4rem); }
+.ep-scene__more > .ep-motion { margin: 0 -0.45rem 0 -0.5rem; }
+.ep-scene__more button:not(.ep-motion) { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ds-accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
+.ep-scene__more button:not(.ep-motion):hover { color: var(--ds-accent); }
 
 // What assets/js/route.js puts on the picture. Three labels, as a map would carry them, and a fourth over a hill under the pointer.
 .ep-scene__tag { position: absolute; left: 0; top: 0; padding: 0.1rem 0.42rem; border-radius: 4px; background: var(--ds-bg); color: var(--ds-ink); font: 600 0.86rem/1.35 var(--ds-font-sans); white-space: nowrap; opacity: 0; will-change: transform; @media (min-width: 1024px) { font-size: 1rem; } }
@@ -173,7 +174,8 @@
   .page__content .ep-scene__bar .ep-scene__note { grid-row: 2; margin-top: 0.7rem; }
   .ep-scene__now { grid-row: 4; max-width: 34rem; min-height: 6.2rem; margin-top: 0.4rem; }
   .ep-gauge { height: 48px; }
-  .page__content .ep-scene__bar .ep-scene__more { grid-row: 5; padding-bottom: 1.1rem; margin-top: 0.3rem; }
+  .page__content .ep-scene__bar .ep-scene__more { grid-row: 5; padding-bottom: 1.1rem; padding-right: calc(var(--gutter) + 2rem); margin-top: 0.3rem; }
+  .ep-scene__more > .ep-motion { position: absolute; top: 0.1rem; right: calc(var(--gutter) - 0.45rem); margin: 0; }   // at the end of the line, which keeps its room
 }
 // For whoever wants to know why: opened by a button, closed by Escape, a press beside it, or its own button.
 .ep-how { width: min(37rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; margin: auto; padding: 1.5rem 1.7rem 1.4rem; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-surface); color: var(--ds-body); box-shadow: 0 24px 70px rgba(6, 10, 18, 0.35);
@@ -316,9 +318,8 @@
 /* --------------------------------------------------------------------------
    Research agenda: three questions, each beside a scene that shows it. The
    scenes have no frame: their edges fade into the dark they stand on, and on a
-   phone they run from one side of the glass to the other. A scene plays once
-   when it comes into the window (_main.js) and rests on the picture it began
-   with; the button plays it again.
+   phone they run from one side of the glass to the other. The scene nearest to
+   the middle of the window goes round for as long as it is there (_main.js).
    -------------------------------------------------------------------------- */
 .ep-stage { padding-top: clamp(3rem, 6vw, 5.25rem); padding-bottom: clamp(3rem, 6vw, 5.25rem); background: var(--ds-bg); }
 .page__content .ep-stage > h2 { font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.85rem); }
@@ -358,25 +359,26 @@
 .page__content .ep-agenda p { margin: 0; max-width: 34em; line-height: 1.6; text-wrap: pretty; }
 .page__content .ep-agenda__status { color: var(--ds-muted); }
 .page__content .ep-agenda p.ep-agenda__links { margin-top: 0.85rem; }
-.ep-agenda__again {
-  position: absolute;
-  right: calc(var(--gutter) - 0.35rem);          // on the line under the picture, clear of what it shows
-  bottom: -3.15rem;
+/* What moves by itself stops with this button and starts again with it. Quiet on purpose: a way out, not an invitation. */
+.ep-motion {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 0;
   border-radius: 50%;
-  background: rgba(6, 10, 19, 0.62);
-  color: #f4f3ef;
+  background: none;
+  color: var(--ds-muted);
   cursor: pointer;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
-  svg { display: block; width: 1.15rem; height: 1.15rem; }
-  &:hover { border-color: var(--ds-accent); color: var(--ds-accent); }
+  &[hidden] { display: none; }
+  svg { display: block; width: 1.35rem; height: 1.35rem; fill: currentColor; }
+  .is-pause { display: none; }
+  @media (hover: hover) { &:hover { color: var(--ds-ink); } }
 }
-.is-previewing > .ep-agenda__again:not(:focus-visible) { opacity: 0; }
+:is(.is-moving > .ep-motion, :root:not([data-motion="off"]) .ep-scene__more .ep-motion) { .is-pause { display: inline; } .is-play { display: none; } }
+// on the line under the picture, clear of what it shows; on a wide page there is room in its corner
+.ep-agenda__scene > .ep-motion { position: absolute; right: calc(var(--gutter) - 0.45rem); bottom: -2.85rem; }
 @media (min-width: 1000px) {
   .ep-agenda > li { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); column-gap: clamp(1.25rem, 2.6vw, 2.5rem); align-items: center; }
   .ep-agenda__scene {
@@ -388,7 +390,7 @@
       mask-composite: intersect;
     }
   }
-  .ep-agenda__again { right: 7%; bottom: 9%; }
+  .ep-agenda__scene > .ep-motion { right: 7%; bottom: 9%; background: rgba(6, 10, 19, 0.5); }
 }
 
 /* --------------------------------------------------------------------------

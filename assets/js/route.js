@@ -593,11 +593,13 @@
     if (gauge) { var g = gauge.svg.getBoundingClientRect(); gauge.w = Math.round(g.width); gauge.h = Math.round(g.height); }
     survey(covered); can = {}; return true;
   }
+  // stopped, with everything else on the page that moves by itself, by the button of _main.js
+  var root = document.documentElement, motion = document.querySelector('.ep-hero .ep-motion'), stopped = function () { return root.getAttribute('data-motion') === 'off'; };
   var seenNow = false, frame = 0, clock = 0, last = 0, restAt = 1e9, resting = false, pace = 0.016, frames = 0;
   function tick(ms) {
-    frame = 0; var dt = Math.min(0.1, (ms - last) / 1000 || 0.016); last = ms; clock += dt;
+    frame = 0; if (stopped()) return; var dt = Math.min(0.1, (ms - last) / 1000 || 0.016); last = ms; clock += dt;
     // a weak graphics card gets a coarser picture, and one that still cannot follow gets a still one
-    pace += (dt - pace) * 0.08; if (++frames > 50 && pace > 0.045) { frames = 0; pace = 0.016; if (coarse > 0.4) { coarse *= 0.65; fit(); } else { slow = true; still(); if (again) again.hidden = true; return; } }
+    pace += (dt - pace) * 0.08; if (++frames > 50 && pace > 0.045) { frames = 0; pace = 0.016; if (coarse > 0.4) { coarse *= 0.65; fit(); } else { slow = true; still(); if (again) again.hidden = true; if (motion) motion.hidden = true; return; } }
     look[0] += (aim[0] - look[0]) * Math.min(1, dt * 2.4); look[1] += (aim[1] - look[1]) * Math.min(1, dt * 2.4);
     var g = touch.want ? under(touch.x, touch.y) : null;
     if (touch.want) { if (g) touch.h += (height(g[0], g[1]) - touch.h) * Math.min(1, dt * 14); touch.want = g ? 1 : 0.001; }
@@ -611,7 +613,7 @@
     draw(clock);
     if (clock < restAt) wake();
   }
-  function wake() { if (!frame && seenNow && !document.hidden && !slow) { last = performance.now(); frame = requestAnimationFrame(tick); } }
+  function wake() { if (!frame && seenNow && !document.hidden && !slow && !stopped()) { last = performance.now(); frame = requestAnimationFrame(tick); } }
   function still() { craft = null; turn = 1; start('missing', spot(HOME), spot(GOALS[0]), 0, true); clock = run.T.end - 0.1; draw(clock); }
   // the hill a point of the ground belongs to, if the rule keeps routes off it
   function hillAt(g) { if (height(g[0], g[1]) < LIMIT) return -1; var best = -1, top = 0; HILLS.forEach(function (q, i) { var h = hill(i, g[0], g[1]); if (h > top) { top = h; best = i; } }); return best; }
@@ -626,12 +628,12 @@
 
   colours(); host.appendChild(canvas); if (!fit()) return;
   var quiet = function () { return stillWanted.matches || slow; };
-  var recolour = function () { colours(); if (quiet()) still(); else if (begun) { restAt = Math.max(restAt, clock + 1); wake(); } else draw(0); };
+  var recolour = function () { colours(); if (quiet()) still(); else if (stopped()) draw(clock); else if (begun) { restAt = Math.max(restAt, clock + 1); wake(); } else draw(0); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour); addEventListener('groundchange', recolour);
   var known = W + 'x' + H + 'x' + view.top, begun = false;
   var watch = new ResizeObserver(function () {
     if (!fit()) return; var now = W + 'x' + H + 'x' + view.top;
-    if (quiet()) { known = now; return still(); }
+    if (quiet() || begun && stopped()) { known = now; return still(); }
     if (!begun) { known = now; return draw(0); }
     if (now !== known) { known = now; craft = null; turn = runs = 0; resting = false; next(clock + 0.2); }
     restAt = resting ? clock + 1 : 1e9; wake();
@@ -657,12 +659,12 @@
       var r = { kind: run.kind, dropped: !!run.breach && !run.blind || run.late, blind: run.blind, none: run.none, clear: run.none || !breach((run.backup || run.ai).p), words: told(), what: run.what, why: run.why, seconds: +(run.T.end).toFixed(1), straight: !bends(run.ai.p) && !(run.backup && bends(run.backup.p)), labels: window.ROUTE.labels() };
       LIMIT = keepL; swell = keepS; return r;
     },
-    cases: SHOW, hills: HILLS.length,
+    cases: SHOW, hills: HILLS.length, moving: function () { return !!frame && !stopped(); },
     // where a hill is on the page, for a hand that wants to press it
     where: function (i) { var c = canvas.getBoundingClientRect(), s = screen(face(centre(i))); return [c.left + s[0], c.top + s[1]]; }
   };
   if (quiet()) { still(); host.classList.add('is-on'); if (again) again.hidden = true; return; }
-  draw(0); host.classList.add('is-on');
+  draw(0); host.classList.add('is-on'); if (motion) motion.hidden = false; addEventListener('motionchange', wake);
   // the ground is there at once; the first run starts when half of it is in view: on a phone it lies below the words,
   // and began before anybody saw it
   new IntersectionObserver(function (e) { e = e[e.length - 1]; if (!begun && e.intersectionRatio >= 0.5) { begun = true; next(clock + 0.25); } seenNow = begun && e.isIntersecting; wake(); }, { threshold: [0, 0.5] }).observe(host);
@@ -670,7 +672,7 @@
   var words = 'a, button, p, h1, h2, img, li, .ep-scene__sees';
   if (matchMedia('(hover: hover)').matches) stage.addEventListener('pointermove', function (e) { aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; var q = canvas.getBoundingClientRect(); touch.x = (e.clientX - q.left) / q.width * 2 - 1; touch.y = 1 - (e.clientY - q.top) / q.height * 2; touch.want = 1; touch.free = !e.target.closest(words); if (restAt < 1e9) restAt = clock + 4; wake(); }, { passive: true });
   stage.addEventListener('pointerleave', function () { touch.want = 0; });
-  function ask(kind, to) { begun = true; runs = 0; resting = false; restAt = 1e9; start(kind, craft || spot(HOME), to, clock, false, true); wake(); }
+  function ask(kind, to) { if (stopped()) { root.removeAttribute('data-motion'); dispatchEvent(new Event('motionchange')); } begun = true; runs = 0; resting = false; restAt = 1e9; start(kind, craft || spot(HOME), to, clock, false, true); wake(); }
   // the next hill, of those that can be seen and that a way from here leads over
   var lastHill = -1;
   function fool(i) { var made = trick(i); if (made) { lastHill = i; ask(made, made.to); } return !!made; }

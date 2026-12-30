@@ -68,74 +68,118 @@
     layOut();
   }
 
+  /* ------------------------------------------------------------------ motion
+     Whatever moves by itself stops with one press and starts again with another: the
+     opening of the home page (route.js listens to motionchange), the scenes of its
+     agenda and, on a touch screen, the cards. data-motion on the document says so. */
+  var root = document.documentElement;
+  var moving = function () { return root.getAttribute('data-motion') !== 'off'; };
+  var setMotion = function (on) {
+    if (on) root.removeAttribute('data-motion'); else root.setAttribute('data-motion', 'off');
+    window.dispatchEvent(new Event('motionchange'));
+  };
+  var MOTION = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M8 6h2.6v12H8zM13.4 6H16v12h-2.6z"/><path class="is-play" d="M8.8 5.8v12.4L18.4 12z"/></svg>';
+  var sayMotion = function (button, on) { button.setAttribute('aria-label', on ? 'Pause the motion' : 'Play'); };
+  all('.ep-scene__more .ep-motion').forEach(function (button) {
+    button.innerHTML = MOTION;
+    button.addEventListener('click', function () { setMotion(!moving()); });
+    var say = function () { sayMotion(button, moving()); };
+    window.addEventListener('motionchange', say);
+    say();
+  });
+
   /* ----------------------------------------------------------- film previews
-     A silent clip of four seconds that begins and ends on its picture, for a visitor
-     who has not asked for less motion or less data. A card plays it wherever the
-     pointer rests on it, or while the keyboard is on its link; in the list of papers
-     only the picture does, so that nothing moves beside a paragraph being read. A
-     pointer passing over fetches nothing: it has to stay for a moment.
-     The scenes of the research agenda and the leading card (data-preview="once"), and
-     every card where there is no pointer to rest, play theirs by themselves: once, when
-     the picture has come into the window, one after another and never two at a time. */
+     A silent clip of four seconds that begins and ends on its picture, so it goes
+     round without a seam. A card plays it wherever the pointer rests on it, or while
+     the keyboard is on its link; in the list of papers only the picture does, so that
+     nothing moves beside a paragraph being read. A pointer passing over fetches
+     nothing: it has to stay for a moment.
+     The scenes of the agenda and the leading card (data-preview="self"), and every card
+     where there is no pointer to rest, move by themselves: the one nearest to the middle
+     of the window, for as long as it is there, and never two at a time. A visitor who
+     asked for less motion or less data, and a phone that saves its battery, start one
+     with its button. */
   var saveData = navigator.connection && navigator.connection.saveData;
   var pointer = window.matchMedia('(hover: hover)').matches;
+  var held = reducedMotion.matches || !!saveData;             // no clip starts by itself
   var clips = all('[data-preview]').map(function (media) {
-    return { media: media, video: media.querySelector('.media__preview'), arrives: media.getAttribute('data-preview') === 'once', scene: !media.closest('a') };
+    return { media: media, video: media.querySelector('.media__preview'), self: !pointer || media.getAttribute('data-preview') === 'self' };
   }).filter(function (clip) { return clip.video; });
-  var turn = null, queue = [];                                // the clip that is playing by itself, and those that wait
-  var rest = function (clip) {
+  var turn = null, pointed = null, chosen = null, seen = [];  // what plays, what the pointer is on, what a button started, what is in the window
+  var hold = function (clip) {                                // stops where it is
     clip.video.pause();
+    clip.media.classList.remove('is-moving');
+    if (clip.button) sayMotion(clip.button, false);
+  };
+  var rest = function (clip) {                                // and goes back to its picture
+    hold(clip);
     clip.media.classList.remove('is-previewing');
     try { clip.video.currentTime = 0; } catch (error) {}
-    if (turn === clip) { turn = null; next(); }
   };
-  var play = function (clip, again) {
-    clip.video.loop = again;
-    clip.video.play().then(function () { if (clip.over || turn === clip) clip.media.classList.add('is-previewing'); }, function () { if (turn === clip) rest(clip); });
+  var play = function (clip) {
+    clip.video.play().then(function () {
+      if (turn !== clip) return;
+      clip.media.classList.add('is-previewing', 'is-moving');
+      if (clip.button) sayMotion(clip.button, true);
+    }, function (error) {
+      if (turn === clip && error.name === 'NotAllowedError') { turn = null; held = true; }
+    });
   };
-  var next = function () { if (!turn && queue.length) { turn = queue.shift(); play(turn, false); } };
-  var forget = function (clip) { queue = queue.filter(function (other) { return other !== clip; }); };
+  var choose = function () {
+    var best = pointed || chosen, middle = window.innerHeight / 2, least = 1e9;
+    if (best && best.self && !moving()) best = null;
+    if (!best && moving() && !held) seen.forEach(function (clip) {
+      var box = clip.media.getBoundingClientRect(), far = Math.abs(box.top + box.height / 2 - middle) - (clip === turn ? 60 : 0);
+      if (far < least) { least = far; best = clip; }
+    });
+    if (best === turn) return;
+    if (turn) (moving() ? rest : hold)(turn);
+    turn = best;
+    if (!turn) return;
+    clips.forEach(function (clip) { if (clip !== turn && clip.media.classList.contains('is-previewing')) rest(clip); });
+    play(turn);
+  };
+  window.addEventListener('motionchange', choose);
 
   clips.forEach(function (clip) {
-    clip.video.addEventListener('ended', function () { rest(clip); });
-    if (clip.scene) {
-      var button = make('button', { type: 'button', 'class': 'ep-agenda__again', 'aria-label': 'Play this scene again' },
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.2 3.6v4.2h4.2"/></svg>');
-      button.addEventListener('click', function () {
-        var was = turn;
-        forget(clip);
-        turn = clip;
-        if (was && was !== clip) rest(was);
-        play(clip, false);
+    if (!clip.media.closest('a')) {                           // a card is a link, and a link holds no button
+      clip.button = make('button', { type: 'button', 'class': 'ep-motion' }, MOTION);
+      sayMotion(clip.button, false);
+      clip.button.addEventListener('click', function () {
+        if (clip.media.classList.contains('is-moving')) { chosen = null; setMotion(false); return; }
+        chosen = clip;
+        if (moving()) choose(); else setMotion(true);
       });
-      clip.media.appendChild(button);
+      clip.media.appendChild(clip.button);
     }
     if (reducedMotion.matches || saveData || !pointer) return;
     var wait;
-    var start = function () {
-      if (clip.over) return;
-      clip.over = true;
-      wait = setTimeout(function () { forget(clip); if (turn === clip) turn = null; play(clip, true); }, 120);
-    };
-    var stop = function () { clip.over = false; clearTimeout(wait); if (turn !== clip) rest(clip); next(); };
+    var start = function () { clearTimeout(wait); wait = setTimeout(function () { pointed = clip; choose(); }, 120); };
+    var stop = function () { clearTimeout(wait); if (pointed === clip) { pointed = null; choose(); } };
     var card = clip.media.closest('.ep-cards > li') || clip.media;
     card.addEventListener('mouseenter', start);
     card.addEventListener('mouseleave', stop);
-    if (clip.scene) return;                                   // its button is there for the keyboard
+    if (clip.button) return;                                  // it is there for the keyboard
     card.addEventListener('focusin', start);
     card.addEventListener('focusout', function (event) { if (!card.contains(event.relatedTarget)) stop(); });
   });
-  if (!reducedMotion.matches && !saveData && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     var arrivals = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        var clip = clips.filter(function (each) { return each.media === entry.target; })[0], share = entry.intersectionRatio;
-        if (share > 0) clip.video.preload = 'auto';
-        if (share >= 0.7 && !clip.shown) { clip.shown = true; if (!clip.over) queue.push(clip); }
-        if (share < 0.25) { clip.shown = false; forget(clip); if (turn === clip) rest(clip); }
+        var clip = clips.filter(function (each) { return each.media === entry.target; })[0], share = entry.intersectionRatio, at = seen.indexOf(clip);
+        if (share > 0 && moving() && !held) clip.video.preload = 'auto';
+        if (share >= 0.6 && at < 0) seen.push(clip);
+        if (share < 0.35) {
+          if (at >= 0) seen.splice(at, 1);
+          if (chosen === clip) chosen = null;
+          if (turn !== clip && clip.media.classList.contains('is-previewing')) rest(clip);
+        }
       });
-      next();
-    }, { threshold: [0, 0.25, 0.7] });
-    clips.forEach(function (clip) { if (clip.arrives || !pointer) arrivals.observe(clip.media); });
+      choose();
+    }, { threshold: [0, 0.35, 0.6] });
+    clips.forEach(function (clip) { if (clip.self) arrivals.observe(clip.media); });
+    var soon;
+    window.addEventListener('scroll', function () { if (seen.length > 1 && !soon) soon = setTimeout(function () { soon = 0; choose(); }, 150); }, { passive: true });
   }
 
   /* ------------------------------------------- tables, row by row on a phone */
