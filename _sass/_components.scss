@@ -617,6 +617,9 @@ h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any l
   transition: opacity 0.18s ease;
 }
 :is(.media, .pub__media, .ep-agenda__scene).is-previewing .media__preview { opacity: 1; }
+// Where the edges of a picture fade out, the still under its clip shone through them: a name that had left the
+// moving picture stayed there as a shadow. The still steps aside once the clip has covered it.
+:is(.ep-agenda__scene, .ep-cards__lead > .media).is-previewing > img { opacity: 0; transition: opacity 0s linear 0.2s; }
 // A film's picture answers with its clip; growing under it as well would double the edges.
 .ep-cards > li:hover .media:not([data-preview]) img { transform: scale(1.03); }
 .ep-cards .media__badge {

@@ -318,11 +318,13 @@ const ROOT = path.resolve(__dirname, '..');
     });
     for (const i of [0, 1, 2]) {
       await page.evaluate(i => scenes[i].scrollIntoView({ block: 'center', behavior: 'instant' }), i);
+      // the still steps aside while the clip plays, or it shines through the picture's faded edges
+      await page.waitForFunction(i => scenes[i].matches('.is-previewing') && getComputedStyle(scenes[i].querySelector('img')).opacity === '0', { timeout: 20000, polling: 25 }, i);
       await page.waitForFunction(i => played[i] > 0 && !scenes[i].matches('.is-previewing'), { timeout: 20000, polling: 100 }, i);
     }
     await new Promise(done => setTimeout(done, 600));
     await check('the three scenes of the agenda play once each, one at a time, and come to rest', () => scenes.length === 3 && played.every(times => times === 1) && most === 1
-      && scenes.every(scene => { const clip = scene.querySelector('video'); return clip.paused && clip.currentTime === 0 && clip.duration < 5; }));
+      && scenes.every(scene => { const clip = scene.querySelector('video'); return clip.paused && clip.currentTime === 0 && clip.duration < 5 && getComputedStyle(scene.querySelector('img')).opacity === '1'; }));
     await page.removeScriptToEvaluateOnNewDocument(quick.identifier);
 
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
