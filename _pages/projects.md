@@ -48,13 +48,13 @@ header:
 
 <ul class="ep-cards ep-cards--two">
   <li>
-    <a class="media" href="/projects/avion-assistant/" tabindex="-1" aria-hidden="true"><img src="/images/cards/avion-assistant.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Case study · Slides</span></a>
+    <a class="media" href="/projects/avion-assistant/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/avion-assistant.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="avion-assistant" %}<span class="media__badge media__badge--right">Case study · Slides</span></a>
     <div class="meta">2026 · Avion · Applied AI</div>
     <h3 class="title"><a href="/projects/avion-assistant/">Avion Assistant</a></h3>
     <p class="desc">An engineering knowledge assistant I designed and built alone, in daily use by colleagues as a proof of concept. It answers from the company's own documents, with every source one click away. A release that fails its checks rolls itself back, and every reported problem is replayed against each new build.</p>
   </li>
   <li>
-    <a class="media" href="/enterprise-ai-architecture.html" tabindex="-1" aria-hidden="true"><img src="/images/cards/enterprise-ai.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Interactive</span></a>
+    <a class="media" href="/enterprise-ai-architecture.html" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/enterprise-ai.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="enterprise-ai" %}<span class="media__badge media__badge--right">Interactive</span></a>
     <div class="meta">2026 · Avion · Enterprise AI</div>
     <h3 class="title"><a href="/enterprise-ai-architecture.html">AI strategy and reference architecture</a></h3>
     <p class="desc">Avion's AI adoption roadmap, and a reference architecture that sets out what runs on company machines, what may use a hosted model and what runs at the edge. I wrote both and built the portal that presents them. The interactive view shows what runs, and names the rest as proposals.</p>

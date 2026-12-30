@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8">
 <!-- The site's own drawings, for work that has no film to take a frame from: the
-     cards of the three older lab films and of the assistant, and a figure for
+     cards of the three older lab films, and a figure for
      each publication, project and field note without a film. Drawn on a canvas in
      the films' light. A project's figure shows the idea of the work, never an
      employer's real design.
@@ -72,27 +72,6 @@ const scenes={
   title('Dr. Ozgur Ural · After Nakamoto, §11','Six confirmations:<br>a <b>probability</b>,<br>not a promise.','',0)},
 };
 
-// ---- the assistant: an answer whose citation opens the passage it rests on ----
-scenes.assistant=()=>{
-  root.style.background='#04070f';g.save();g.translate(0,-22);root.insertAdjacentHTML('beforeend','<style>.chipup{margin-top:-22px}</style>');glow(1010,315,520,'24,90,160',.30);glow(250,120,420,'20,70,130',.18);
-  const rr=(x,y,w,h,r,fill,st,lw=1.5)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw;g.stroke()}};
-  const bar=(x,y,w,c,h=10)=>rr(x,y,w,h,h/2,c);
-  // question
-  rr(90,92,430,78,20,'#0f2036','rgba(125,211,252,.35)');bar(122,125,300,'#7f93ad',12);
-  // answer: three claims, each ending on its source number
-  rr(90,206,520,330,20,'#0b1424','rgba(125,165,215,.28)');
-  const chip=(x,y,n,on)=>{rr(x,y,40,32,9,on?'#38bdf8':'rgba(56,189,248,.10)',on?'#bfe8ff':'rgba(125,211,252,.55)');add(`<div class="chipup" style="position:absolute;left:${x}px;top:${y}px;width:40px;height:32px;display:grid;place-items:center;font:500 18px 'JetBrains Mono';color:${on?'#04101c':'#9fdcff'}">${n}</div>`)};
-  [[250,430,372,1],[344,408,250,2],[438,440,306,3]].forEach(([y,w1,w2,n])=>{bar(124,y,w1,'#8fa2bb',12);bar(124,y+30,w2,'#8fa2bb',12);chip(124+w2+16,y+20,n,n===1)});
-  // the source page, two more behind it
-  g.save();g.translate(980,320);g.rotate(.11);rr(-150,-228,340,450,10,'#0c1729','rgba(125,165,215,.22)');g.restore();
-  g.save();g.translate(966,318);g.rotate(.055);rr(-158,-230,340,452,10,'#0e1b30','rgba(125,165,215,.28)');g.restore();
-  rr(800,86,340,460,10,'#13233c','rgba(160,200,240,.55)');
-  bar(832,122,170,'#c9d6e8',14);[156,182,208].forEach((y,i)=>bar(832,y,[276,262,188][i],'#4b617f'));
-  rr(816,240,308,104,8,'rgba(56,189,248,.20)','#38bdf8',2);[260,286,312].forEach((y,i)=>bar(832,y,[272,276,196][i],'#e3f3ff'));
-  [368,394,420,446,472,498].forEach((y,i)=>bar(832,y,[276,258,270,160,274,220][i],'#4b617f'));
-  // the link from the citation to the passage
-  g.save();g.shadowColor='rgba(56,189,248,.9)';g.shadowBlur=22;g.strokeStyle='#7dd3fc';g.lineWidth=2.6;g.beginPath();g.moveTo(552+4,286);g.bezierCurveTo(660,286,700,292,812,292);g.stroke();g.restore();pulse(690,290,5);g.restore();
-};
 // ---- figures for /publications/: no words, since the title stands beside them ----
 const AM='251,191,36',BL='125,190,250',WH='205,232,255';
 const dot=(x,y,r,rgb,a=1,gl=0)=>{g.save();if(gl){g.shadowColor=`rgba(${rgb},1)`;g.shadowBlur=gl*2}g.fillStyle=`rgba(${rgb},${a})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()};

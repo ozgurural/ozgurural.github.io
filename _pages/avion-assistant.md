@@ -9,7 +9,7 @@ reading: true
 
 <p class="ep-lead">Engineers at Avion ask the company's own documents a question in plain English and get an answer with its sources one click away: retrieval-augmented generation (RAG), built so that every answer can be checked. I designed and built it alone, from the first commit in September 2026: the ingestion, the search, the answering service, the interface, the deployment and the checks that keep it working. It is a proof of concept, in daily use by colleagues. It runs only inside the company, so there is no public demo; the slides show it at work.</p>
 
-<a class="work-hero" href="/projects/avion-assistant/slides/"><img src="/images/cards/avion-assistant-wide.webp" alt="Drawing: an answer with three numbered citations. The first is joined by a line to the passage it rests on, marked on the source page." width="1200" height="504" fetchpriority="high" decoding="async"><span class="media__badge">Open the slides</span></a>
+<a class="work-hero work-hero--right" href="/projects/avion-assistant/slides/"><img src="/images/cards/avion-assistant-wide.webp" alt="Drawing: a wall of document pages. One has stepped forward with a passage marked on it, joined by a line to the numbered source in the answer beside it. The question and the page are an example." width="1200" height="504" fetchpriority="high" decoding="async"><span class="media__badge">Open the slides</span></a>
 
 <p><strong>Slides:</strong> <a href="/projects/avion-assistant/slides/">the presentation I gave inside the company</a>, with names, document counts and addresses taken out and screens blurred. Click or press the right arrow for each step. Like the slides, this page gives no document, customer, model, hardware or security details.</p>
 

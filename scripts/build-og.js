@@ -42,8 +42,6 @@ const CARDS = [
   { key: 'blog', eyebrow: 'Field Notes', title: 'Short notes,| each from| *a measurement*', sub: 'What I expected, what the numbers said, and what I changed.', art: { draw: 'passage' } },
   { key: 'services', eyebrow: 'Advisory & service', title: 'Advisory,| speaking and| *peer review*', sub: 'Model provenance, and AI inside real-time systems.', art: { film: 'deadline', t: 50, x: 235, y: 40, s: 1.1 } },
   { key: 'essays', eyebrow: 'Essays', title: 'Five| fictional| *parables*', sub: 'On making, seeing and trusting.', art: { img: 'essays/watchmaker.webp' } },
-  { key: 'enterprise-ai', eyebrow: 'Avion · AI strategy', title: 'AI that an| engineering| company| *can check*', sub: 'The architecture, shown as what runs.', shade: 46, art: { img: 'cards/enterprise-ai.webp', fit: 'right' } },
-  { key: 'avion-assistant', eyebrow: 'Avion · Case study', title: 'Every| answer| *cited*', sub: 'A RAG assistant for engineers.', shade: 46, art: { img: 'cards/avion-assistant.webp', fit: 'right' } },
 
   // papers
   { key: 'securepol', eyebrow: 'IEEE Access · 2025', title: 'SecurePoL:| two checks,| *one claim*', sub: 'Watermarking joined to Proof-of-Learning.', foot: 'Ozgur Ural, Kenji Yoshigoe', art: { film: 'securepol', t: 62, x: 110, s: 1 } },
@@ -101,7 +99,9 @@ const DRAW = {
 /* covers.html draws these: the card on the site (640x336 WebP) and, for a film,
    its share picture (1200x630 JPEG) in the same frame as the other films'. */
 const COVERS = {
-  assistant: { card: 'avion-assistant', wide: 'avion-assistant-wide' },   // the wide one opens its own page
+  // these two are drawn in three dimensions, by cards.html; the wide one opens its own page, which has the title
+  assistant: { page: 'cards.html', card: 'avion-assistant', sharp: true, wide: 'avion-assistant-wide', share: 'avion-assistant' },
+  architecture: { page: 'cards.html', card: 'enterprise-ai', sharp: true, share: 'enterprise-ai' },
   oracles: { card: 'oracles', og: 'og-oracles' },
   market: { card: 'universal-jira', og: 'og-universal-jira' },
   blockrace: { card: 'block-race', og: 'og-block-race' },
@@ -123,10 +123,11 @@ async function covers(browser, names) {
   for (const [key, out] of Object.entries(COVERS)) {
     if (names.length && !names.includes(key)) continue;
     const p = await browser.newPage();
-    for (const [file, type, scale, quality, y = 0, height = 630] of [[out.card && `images/cards/${out.card}.webp`, 'webp', 640 / 1200, 84], [out.og && `images/lab-og/${out.og}.jpg`, 'jpeg', 1, 86], [out.wide && `images/cards/${out.wide}.webp`, 'webp', 1.4, 82, 46, 504], [out.large && `images/cards/${out.card}-large.webp`, 'webp', 1.3, 82]]) {
+    for (const [file, type, scale, quality, y = 0, height = 630] of [[out.card && `images/cards/${out.card}.webp`, 'webp', 640 / 1200, 84], [out.og && `images/lab-og/${out.og}.jpg`, 'jpeg', 1, 86], [out.wide && `images/cards/${out.wide}.webp`, 'webp', 1.4, 82, 46, 504], [out.large && `images/cards/${out.card}-large.webp`, 'webp', 1.3, 82],
+      [out.sharp && `images/cards/${out.card}-lead.webp`, 'webp', 1, 86], [out.share && `images/og/${out.share}.jpg`, 'jpeg', 1, 88]]) {
       if (!file) continue;
       await p.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-      await p.goto('file://' + path.join(__dirname, 'covers.html') + '?c=' + key, { waitUntil: 'load' });
+      await p.goto('file://' + path.join(__dirname, out.page || 'covers.html') + '?c=' + key + (out.page && file.includes('-wide') ? '&plain' : ''), { waitUntil: 'load' });
       await p.waitForFunction(() => window.READY === 1);
       await p.screenshot({ path: path.join(ROOT, file), type, quality, clip: { x: 0, y, width: 1200, height, scale } });
       console.log(`${file}  ${Math.round(fs.statSync(path.join(ROOT, file)).size / 1024)} KB`);
@@ -169,7 +170,7 @@ function html(c, art) {
   const drawings = only.filter(k => COVERS[k]);
   if (!cards.length && !only.includes('covers') && !drawings.length) throw new Error('no such card: ' + only.join(', '));
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await puppeteer.launch({ headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu'] });
+  const browser = await puppeteer.launch({ headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', '--allow-file-access-from-files'] });   // cards.html loads three.js from the repository
   if (!only.length || only.includes('covers') || drawings.length) await covers(browser, drawings);
   const films = {}, frames = {};
   const frame = async (film, t) => {

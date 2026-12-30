@@ -1,0 +1,169 @@
+<!doctype html><meta charset="utf-8">
+<!-- Two cards of the home page that have no film to take a frame from, drawn with
+     the films' own library and light: the assistant (?c=assistant) and the
+     architecture (?c=architecture). Nothing in them is an employer's: the question
+     and the page are an example from public regulation, the building is made up.
+
+     window.DRAW(t) draws the moment t of a loop of four seconds; at 0 and at 4 it is
+     the picture of the card. `npm run build:og -- assistant architecture` writes the
+     pictures and `npm run build:previews -- avion-assistant enterprise-ai` the clips
+     a card plays under a pointer. &plain leaves the words of the title out. -->
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:500 700;src:url("../assets/webfonts/gf/space-grotesk-500-600-700-latin.woff2")}
+@font-face{font-family:"Inter";font-weight:400 700;src:url("../assets/webfonts/gf/inter-400-500-600-700-latin.woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400 500;src:url("../assets/webfonts/gf/jetbrains-mono-400-500-latin.woff2")}
+*{box-sizing:border-box}html,body{margin:0;background:#000}
+#c{position:relative;width:1200px;height:630px;overflow:hidden;background:#03050a;color:#fff;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:1200px;height:630px}
+#c::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 95% at 12% 8%,rgba(3,5,10,.86),rgba(3,5,10,.5) 34%,transparent 58%),radial-gradient(120% 120% at 50% 48%,transparent 62%,rgba(2,4,8,.72))}
+.eb,h1,.lab{z-index:1}.plain#c::after{background:radial-gradient(120% 120% at 50% 48%,transparent 62%,rgba(2,4,8,.72))}
+.eb{position:absolute;left:62px;top:38px;font:500 14.5px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:#7dd3fc}
+h1{position:absolute;left:62px;top:74px;margin:0;font:600 54px/1.06 "Space Grotesk";letter-spacing:-.02em}
+h1 b{font-weight:600;color:#7dd3fc}
+.lab{position:absolute;left:0;top:0;padding:5px 12px;border-radius:6px;background:rgba(3,8,18,.78);border:1px solid rgba(125,165,215,.3);font:500 21px/1.25 Inter;color:#e6f0fb;white-space:nowrap}
+.lab.stay{color:#ffc46b;border-color:rgba(255,180,80,.45)}.lab.go{color:#8fd8ff;border-color:rgba(110,205,255,.45)}
+.plain .eb,.plain h1{display:none}
+</style>
+<div id="c"></div>
+<script type="importmap">{"imports":{"three":"../assets/vendor/three/build/three.module.js","three/addons/":"../assets/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+
+await Promise.all(['500 60px "Space Grotesk"', '600 60px "Space Grotesk"', '700 60px "Space Grotesk"', '500 60px Inter', '600 60px Inter', '500 60px "JetBrains Mono"'].map(f => document.fonts.load(f)));
+const asked = new URLSearchParams(location.search), root = document.getElementById('c'), W = 1200, H = 630;
+if (asked.has('plain')) root.classList.add('plain');
+const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = v => Math.min(1, Math.max(0, v)), ease = v => { v = clamp(v); return v * v * (3 - 2 * v); }, lerp = (a, b, u) => a + (b - a) * u;
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(2); renderer.setSize(W, H, false); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.setClearColor(0x03050a, 1); root.appendChild(renderer.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 200);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * 2, H * 2, { type: THREE.HalfFloatType, samples: 4 }));
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.55, 0.55, 0.96); composer.addPass(bloom); composer.addPass(new OutputPass());
+
+const add = html => { root.insertAdjacentHTML('beforeend', html); return root.lastElementChild; };
+const place = (el, p, dx = 0, dy = 0) => { const q = p.clone().project(camera); el.style.transform = `translate(${(q.x + 1) / 2 * W + dx}px,${(1 - q.y) / 2 * H + dy}px) translate(-50%,-50%)`; };
+// thin light, as in the films: lines of one width on the picture, brighter than white where they matter
+const pen = (color, width, opacity = 1, light = 1) => { const m = new LineMaterial({ color: new THREE.Color(color).multiplyScalar(light), linewidth: width, transparent: true, opacity, worldUnits: false }); m.resolution.set(W, H); return m; };
+const edges = (geometry, material) => { const g = new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(geometry, 20)); return new LineSegments2(g, material); };
+const curve = (points, material, n = 60) => { const c = new THREE.CatmullRomCurve3(points), g = new LineGeometry(); g.setPositions(c.getPoints(n).flatMap(p => [p.x, p.y, p.z])); const l = new Line2(g, material); l.computeLineDistances(); l.path = c; return l; };
+const sprite = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); for (let i = 0; i <= 24; i++) r.addColorStop(i / 24, `rgba(255,255,255,${(Math.exp(-5.2 * (i / 24) ** 2) * (1 - (i / 24) ** 4)).toFixed(4)})`); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const glow = (color, size, opacity = 1) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprite, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false })); s.scale.setScalar(size); return s; };
+const dust = (n, box, color = 0x9cc8ff) => { const p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = (rnd() - .5) * box[0]; p[i * 3 + 1] = (rnd() - .5) * box[1]; p[i * 3 + 2] = (rnd() - .5) * box[2]; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ color, size: 0.025, map: sprite, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); };
+
+const SCENES = { assistant, architecture };
+
+/* ------------------------------------------------------------------ the assistant
+   A question, a wall of pages, a search that runs over all of them, and the one that
+   holds the answer stepping out with its line lit. */
+function assistant() {
+  if (!asked.has('plain')) add('<div class="eb">Dr. Ozgur Ural · Case study</div>'), add('<h1>Which page<br><b>says so?</b></h1>');
+  const page = (kind, lit, room) => {
+    const c = document.createElement('canvas'); c.width = 384; c.height = 512; const g = c.getContext('2d'); let s = kind * 97 + 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = lit ? '#14233c' : '#0c1629'; g.fillRect(0, 0, 384, 512); g.strokeStyle = lit ? '#b9dcff' : '#6d90bd'; g.lineWidth = lit ? 5 : 6; g.strokeRect(3, 3, 378, 506);
+    const bar = (x, y, w, h, f) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); };
+    bar(36, 40, 120 + r() * 120, 18, lit ? '#e3eefb' : '#a9bfdc');
+    for (let y = 86, i = 0; y < 470; y += 25, i++) {
+      if (room && y > 180 && y < 340) continue;
+      if (!lit && kind % 4 === 1 && i === 5) { g.strokeStyle = '#5d7ea9'; g.lineWidth = 3; g.strokeRect(36, y, 312, 104); for (let k = 0; k < 6; k++) bar(54 + k * 48, y + 84 - r() * 56, 22, 8, '#5d7ea9'); y += 100; continue; }
+      bar(36, y, 312 * (0.55 + r() * 0.45), 9, lit ? '#6f89ab' : '#4d6688');
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  };
+  const passage = () => {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 400; const g = c.getContext('2d'); g.fillStyle = 'rgba(40,150,220,.30)'; g.strokeStyle = '#8fe0ff'; g.lineWidth = 9; g.beginPath(); g.roundRect(8, 8, 1008, 384, 34); g.fill(); g.stroke();
+    g.fillStyle = '#dff4ff'; g.font = '600 74px Inter'; g.fillText('Response to the pilot:', 56, 128); g.fillStyle = '#ffffff'; g.font = '700 150px "Space Grotesk"'; g.fillText('150 ms', 52, 300); g.fillStyle = '#a8d8f4'; g.font = '500 60px Inter'; g.fillText('or less', 590, 296);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  };
+  const maps = Array.from({ length: 8 }, (_, i) => page(i, false)), sheet = new THREE.PlaneGeometry(1.2, 1.6), wall = [];
+  // the wall: seven rows on the inside of a drum, the pages facing its middle
+  for (let row = 0; row < 7; row++) for (let col = 0; col < 19; col++) {
+    const a = (col - 9) * 0.135 + 0.14 + (row % 2) * 0.03, R = 11 + (rnd() - 0.5) * 0.5, m = new THREE.Mesh(sheet, new THREE.MeshBasicMaterial({ map: maps[Math.floor(rnd() * 8)], transparent: true }));
+    m.position.set(Math.sin(a) * R, (row - 3) * 1.74 + (rnd() - 0.5) * 0.1, -Math.cos(a) * R + 1.6); m.rotation.y = -a; m.rotation.z = (rnd() - 0.5) * 0.02; m.home = m.position.clone(); m.a = a; m.jit = rnd(); scene.add(m); wall.push(m);
+  }
+  // the page that has it
+  const found = new THREE.Group(), body = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.8), new THREE.MeshBasicMaterial({ map: page(3, true, true), transparent: true })), lit = new THREE.Mesh(new THREE.PlaneGeometry(1.94, 0.76), new THREE.MeshBasicMaterial({ map: passage(), transparent: true, color: 0xf2f6fb }));
+  lit.position.set(0, 0.02, 0.03); found.add(body, lit); const halo = glow(0x2f8fe0, 6.4, 0.34); halo.position.z = -0.6; found.add(halo); scene.add(found);
+  const from = V(4.1, 1.9, -7.2), to = V(2.35, -0.28, 0.2), others = [[V(5.7, -1.2, -6.6), V(4.55, -1.0, -1.7), 2], [V(5.2, 3.0, -7.0), V(4.5, 1.45, -2.0), 6]].map(([a, b, k]) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.27), new THREE.MeshBasicMaterial({ map: page(k, true), transparent: true })); m.a0 = a; m.b0 = b; scene.add(m); return m; });
+  // the answer: what was asked, and one line with its source
+  const card = document.createElement('canvas'); card.width = 1200; card.height = 620; const cg = card.getContext('2d'), ct = new THREE.CanvasTexture(card); ct.colorSpace = THREE.SRGBColorSpace; ct.anisotropy = 8;
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.86), new THREE.MeshBasicMaterial({ map: ct, transparent: true, color: 0xe4e9f0 })); panel.position.set(-1.82, -0.9, 0.75); panel.rotation.y = 0.17; scene.add(panel);
+  const write = (typed, said, on) => {
+    cg.clearRect(0, 0, 1200, 620); cg.fillStyle = 'rgba(16,30,52,.94)'; cg.strokeStyle = 'rgba(150,195,240,.55)'; cg.lineWidth = 4; cg.beginPath(); cg.roundRect(4, 4, 1192, 170, 44); cg.fill(); cg.stroke();
+    cg.fillStyle = '#e9f3ff'; cg.font = '500 62px Inter'; const q = 'How fast must a Level D simulator answer?'.slice(0, Math.round(41 * typed)); cg.font = '500 54px Inter'; cg.fillText(q, 54, 108);
+    cg.globalAlpha = clamp(said * 3); cg.fillStyle = 'rgba(9,18,34,.95)'; cg.strokeStyle = 'rgba(130,175,225,.42)'; cg.beginPath(); cg.roundRect(4, 214, 1192, 400, 44); cg.fill(); cg.stroke();
+    cg.save(); cg.beginPath(); cg.rect(0, 214, 60 + 1140 * said, 400); cg.clip(); cg.fillStyle = '#ffffff'; cg.font = '600 92px "Space Grotesk"'; cg.fillText('Within 150 ms.', 54, 350); cg.fillStyle = '#5c7698'; [[54, 430, 800], [54, 480, 940], [54, 530, 520]].forEach(([x, y, w]) => { cg.beginPath(); cg.roundRect(x, y, w, 18, 9); cg.fill(); }); cg.restore();
+    cg.globalAlpha = 1; if (on > 0) { cg.globalAlpha = on; cg.fillStyle = '#4cc6fb'; cg.shadowColor = '#38bdf8'; cg.shadowBlur = 40; cg.beginPath(); cg.roundRect(760, 270, 104, 104, 26); cg.fill(); cg.shadowBlur = 0; cg.fillStyle = '#03101c'; cg.font = '600 66px "JetBrains Mono"'; cg.fillText('1', 792, 346); cg.globalAlpha = 1; } ct.needsUpdate = true;
+  };
+  const thread = curve([V(-1.02, -0.93, 0.66), V(-0.25, -0.86, 1.35), V(0.62, -0.42, 1.2), V(1.42, -0.27, 0.42)], pen(0x54c8ff, 4.4, 1, 1.9), 80); scene.add(thread); const total = 80;
+  const pulse = glow(0xe8f8ff, 0.42), beam = glow(0x3aa8ff, 5, 0); scene.add(pulse, beam); scene.add(dust(260, [16, 9, 12]));
+  return t => {
+    // 0 the page stands there; 0.7 it goes back; 1.3 to 2.4 the search runs over the wall; 2.4 to 3.3 it comes out
+    const back = ease((t - 0.55) / 0.6), out = ease((t - 2.35) / 0.75), here = t < 1.6 ? 1 - back : out, sweep = (t - 1.15) / 1.25, turn = Math.sin(t * Math.PI / 2);
+    camera.position.set(0.25 + 0.16 * turn, 0.05, 8.1); camera.lookAt(0.32, 0.02, -2);
+    wall.forEach(m => { const u = clamp((m.a + 1.15) / 2.45), d = (sweep * 1.3 - 0.15 - u) / 0.09, wave = Math.exp(-d * d) * (sweep > -0.1 && sweep < 1.1 ? 1 : 0), hit = m.jit > 0.86 ? 2.1 : 0.95; const dim = 0.17 + 0.16 * (1 - Math.abs(m.home.y) / 6); m.material.color.setScalar(dim + wave * hit); m.position.copy(m.home).multiplyScalar(1 - 0.05 * wave * (hit > 1 ? 1 : 0.35)); });
+    found.position.lerpVectors(from, to, here); found.scale.setScalar(lerp(0.45, 1, here)); found.rotation.set(0, lerp(-0.5, -0.24, here), 0.012 * turn); body.material.opacity = lit.material.opacity = clamp(here * 2.5); halo.material.opacity = 0.34 * here; found.visible = here > 0.01;
+    others.forEach((m, i) => { const h = ease(here * 1.15 - 0.1 * i); m.position.lerpVectors(m.a0, m.b0, h); m.rotation.y = lerp(-0.5, -0.34, h); m.material.opacity = clamp(h * 2); m.material.color.setScalar(0.5); m.visible = h > 0.01; });
+    const typed = t < 0.9 ? 1 : t < 1.05 ? 0 : clamp((t - 1.05) / 0.75), said = t < 0.75 ? 1 : t < 2.6 ? 0 : ease((t - 2.6) / 0.6), on = t < 0.65 ? 1 : clamp((t - 3.05) / 0.2); write(typed, said, on);
+    const link = t < 0.45 ? 1 : t < 0.7 ? 1 - (t - 0.45) / 0.25 : clamp((t - 3.1) / 0.45); thread.geometry.instanceCount = Math.max(1, Math.round(total * link)); thread.visible = link > 0.01;
+    const run = (t / 1.0) % 1; pulse.position.copy(thread.path.getPoint(run)); pulse.material.opacity = link > 0.98 ? Math.sin(run * Math.PI) : 0;
+  };
+}
+
+/* --------------------------------------------------------------- the architecture
+   A building with its own machines, a gate, and what lies outside. What is public may
+   go through; what is restricted is turned round at the gate and answered inside. */
+function architecture() {
+  if (!asked.has('plain')) add('<div class="eb">Dr. Ozgur Ural · Interactive</div>'), add('<h1>What may leave<br><b>the company?</b></h1>');
+  bloom.strength = 0.6; camera.fov = 38; camera.updateProjectionMatrix();
+  const line = pen(0x86c4ff, 2.2, 0.95), faint = pen(0x5d8fc4, 1.4, 0.5), dark = new THREE.MeshBasicMaterial({ color: 0x0a1424 });
+  // the floor, a grid that thins out
+  const grid = new THREE.GridHelper(64, 80, 0x2d5a8e, 0x234a76); grid.material.transparent = true; grid.material.opacity = 0.75; grid.position.y = -1.6; scene.add(grid); scene.fog = new THREE.Fog(0x03050a, 9, 26);
+  // the building: glass, so that the machines in it are seen
+  const house = new THREE.Group(), shell = new THREE.BoxGeometry(4.5, 2.5, 3.0); const glass = new THREE.Mesh(shell, new THREE.MeshBasicMaterial({ color: 0x12304f, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false })); house.add(glass, edges(shell, line)); house.position.set(-2.35, -0.35, -0.5); scene.add(house);
+  const leds = [];
+  [[-1.35, -0.55], [-0.3, -0.55], [0.75, -0.55]].forEach(([x, z], k) => {
+    const g = new THREE.BoxGeometry(0.82, 2.0, 0.8), r = new THREE.Group(); r.add(new THREE.Mesh(g, dark), edges(g, pen(0xb4dcff, 2, 0.95)));
+    for (let i = 0; i < 7; i++) { const s = new THREE.BoxGeometry(0.68, 0.17, 0.02), m = new THREE.Mesh(s, new THREE.MeshBasicMaterial({ color: 0x1b3a5c })); m.position.set(0, 0.76 - i * 0.255, 0.41); r.add(m); const l = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.05), new THREE.MeshBasicMaterial({ color: 0x7fe0ff, toneMapped: false })); l.position.set(0.25, 0.76 - i * 0.255, 0.43); l.k = k * 7 + i; r.add(l); leds.push(l); }
+    r.position.set(x, -0.24, z); house.add(r);
+  });
+  const core = glow(0xffa63d, 4.4, 0); core.position.set(-2.6, -0.5, -0.2); scene.add(core);
+  // the gate
+  const gate = new THREE.Group(), frame = new THREE.TorusGeometry(1.18, 0.035, 10, 6), rim = new THREE.Mesh(frame, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.75, 1.35, 1.9) })); rim.rotation.z = Math.PI / 6; gate.add(rim);
+  const veil = new THREE.Mesh(new THREE.CircleGeometry(1.15, 6), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: { value: 0 }, stop: { value: 0 }, at: { value: new THREE.Vector2() } }, vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 p;uniform float t,stop;uniform vec2 at;void main(){float s=.5+.5*sin(p.y*34.-t*6.2832);float d=distance(p,at);float ripple=exp(-pow((d-stop*1.1)*7.,2.))*stop*(1.-stop)*4.;vec3 c=mix(vec3(.10,.34,.62),vec3(1.,.55,.16),clamp(ripple*1.6,0.,1.));gl_FragColor=vec4(c*(1.+2.*ripple),.16+.12*s+.7*ripple);}' })); veil.rotation.z = Math.PI / 6; gate.add(veil); gate.position.set(1.35, -0.4, 0.35); gate.rotation.y = Math.PI / 2 - 0.7; scene.add(gate); gate.add(glow(0x2f86e8, 4.6, 0.3)); const inner = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.012, 8, 6), new THREE.MeshBasicMaterial({ color: 0x7fc4ff })); inner.rotation.z = Math.PI / 6; gate.add(inner);
+  // what is outside: a model somewhere else
+  const orb = new THREE.Group(), ico = new THREE.IcosahedronGeometry(1.02, 1); orb.add(new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(ico, 1)), pen(0xa9dcff, 2, 0.95)), glow(0x3f98f0, 5.4, 0.42), glow(0xcfeaff, 1.5, 0.55)); orb.position.set(4.7, 0.5, -1.7); scene.add(orb);
+  const stars = dust(420, [26, 12, 18]); scene.add(stars);
+  // the ways: out through the gate, or up to it and back to the machines
+  const out = curve([V(-1.0, -0.75, 1.0), V(0.1, -0.62, 0.9), V(1.35, -0.4, 0.35), V(2.7, 0.02, -0.55), V(3.95, 0.42, -1.35)], pen(0x58c0ff, 2.4, 0.9, 1.25)), home = curve([V(-1.0, -1.1, 1.35), V(0.0, -1.02, 1.3), V(1.02, -0.86, 0.75), V(0.72, -1.1, 0.0), V(-0.5, -1.12, -0.1), V(-2.1, -0.95, 0.1)], pen(0xffa040, 2.4, 0.95, 1.25)); scene.add(out, home);
+  const box = new THREE.BoxGeometry(0.22, 0.22, 0.22), parcel = c => { const g = new THREE.Group(); g.add(new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.7) })), glow(c, 1.1, 0.6)); scene.add(g); return g; };
+  const blue = Array.from({ length: 4 }, () => parcel(0x5cc4ff)), amber = Array.from({ length: 3 }, () => parcel(0xffa03a));
+  const stay = add('<div class="lab stay">restricted: answered inside</div>'), go = add('<div class="lab go">public: may go out</div>');
+  return t => {
+    const u = t / 4, turn = Math.sin(t * Math.PI / 2);
+    camera.position.set(0.45 + 0.3 * turn, 1.5, 9.5); camera.lookAt(0.62, 0.3, -0.6);
+    blue.forEach((g, i) => { const f = (u + i / 4) % 1; g.position.copy(out.path.getPointAt(f)); g.rotation.set(f * 9, f * 12, 0); const s = Math.min(1, f * 9, (1 - f) * 9); g.scale.setScalar(Math.max(0.001, s)); });
+    let stop = 0; amber.forEach((g, i) => { const f = (u + i / 3 + 0.02) % 1; g.position.copy(home.path.getPointAt(f)); g.rotation.set(f * 9, -f * 12, 0); const s = Math.min(1, f * 9, (1 - f) * 8); g.scale.setScalar(Math.max(0.001, s)); const near = (f - 0.4) * 5; if (near > 0 && near < 1) stop = near; });
+    veil.material.uniforms.t.value = u; veil.material.uniforms.stop.value = stop; veil.material.uniforms.at.value.set(0.1, -0.35);
+    orb.rotation.set(0.25, 0.42 * turn, 0.1 * turn); core.material.opacity = 0.16 + 0.07 * Math.sin(u * Math.PI * 6);
+    leds.forEach(l => { const v = Math.sin(u * Math.PI * 2 * (2 + l.k % 3) + l.k * 1.7); l.material.color.setRGB(...(v > 0.2 ? [0.9, 1.6, 2.1] : [0.12, 0.3, 0.45])); });
+    place(stay, V(-2.35, -1.6, 1.0), 0, 38); place(go, V(3.3, 0.1, -0.9), 30, 62);
+  };
+}
+
+const step = SCENES[asked.get('c') || 'assistant']();
+window.DRAW = t => { step(t % 4); composer.render(); };
+await document.fonts.ready;
+window.DRAW(0); window.DRAW(0); window.READY = 1;
+</script>

@@ -88,25 +88,25 @@ redirect_from:
     <p class="pub__links"><a href="/lab/level-d-60hz/">Film</a><a href="/projects/#industry">What I build in industry</a></p>
   </li>
   <li>
-    <a class="media" href="/projects/avion-assistant/" tabindex="-1" aria-hidden="true"><img src="/images/cards/avion-assistant.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Case study · Slides</span></a>
+    <a class="media" href="/projects/avion-assistant/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/avion-assistant.webp" srcset="/images/cards/avion-assistant.webp 640w, /images/cards/avion-assistant-lead.webp 1200w" sizes="(min-width: 1024px) 560px, (min-width: 640px) 46vw, 92vw" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="avion-assistant" %}<span class="media__badge media__badge--right">Case study · Slides</span></a>
     <div class="meta">2026 · Avion Assistant · RAG</div>
     <h3 class="title"><a href="/projects/avion-assistant/">An assistant that cites every answer</a></h3>
     <p class="desc">An engineering assistant I designed and built alone; colleagues use it daily as a proof of concept. It searches the company's documents by meaning and by exact words, cites the page for every claim, and rolls back a release that loses a source.</p>
   </li>
   <li>
-    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge media__badge--play">Film · 2:02</span></a>
+    <a class="media" href="/lab/training-fingerprint/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/securepol.webp" srcset="/images/cards/securepol.webp 640w, /images/cards/securepol-lead.webp 1200w" sizes="(min-width: 1024px) 560px, (min-width: 640px) 46vw, 92vw" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="securepol" %}<span class="media__badge media__badge--play">Film · 2:02</span></a>
     <div class="meta">2025 · IEEE Access · Ph.D. research</div>
     <h3 class="title"><a href="/publication/2025-secureproofoflearning">SecurePoL: who trained a model, and whose is it?</a></h3>
     <p class="desc">A training record can be forged, and a watermark does not show how a model was trained. SecurePoL learns the watermark inside the recorded run, so a claim has to pass both checks. In the experiments, forged records that passed the first failed the second. <a href="https://github.com/ozgurural/SecurePoL-with-Watermarking">Code</a> · <a href="/lab/training-fingerprint/">Film</a></p>
   </li>
   <li>
-    <a class="media" href="/enterprise-ai-architecture.html" tabindex="-1" aria-hidden="true"><img src="/images/cards/enterprise-ai.webp" alt="" width="640" height="336" loading="lazy" decoding="async"><span class="media__badge">Interactive</span></a>
+    <a class="media" href="/enterprise-ai-architecture.html" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/enterprise-ai.webp" srcset="/images/cards/enterprise-ai.webp 640w, /images/cards/enterprise-ai-lead.webp 1200w" sizes="(min-width: 1024px) 560px, (min-width: 640px) 46vw, 92vw" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="enterprise-ai" %}<span class="media__badge media__badge--right">Interactive</span></a>
     <div class="meta">2026 · Avion · Architecture</div>
     <h3 class="title"><a href="/enterprise-ai-architecture.html">AI strategy and reference architecture</a></h3>
     <p class="desc">The plan I wrote for an engineering company: what runs on its own machines, what may use a hosted model and what runs at the edge. The interactive view walks through what is built, and marks each step as in use, on a lab deployment or on synthetic data.</p>
   </li>
   <li>
-    <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/deadline.webp" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="deadline" %}<span class="media__badge media__badge--play">Film · 1:54</span></a>
+    <a class="media" href="/lab/determinism/" tabindex="-1" aria-hidden="true" data-preview="true"><img src="/images/cards/deadline.webp" srcset="/images/cards/deadline.webp 640w, /images/cards/deadline-lead.webp 1200w" sizes="(min-width: 1024px) 560px, (min-width: 640px) 46vw, 92vw" alt="" width="640" height="336" loading="lazy" decoding="async">{% include film-preview.html film="deadline" %}<span class="media__badge media__badge--play">Film · 1:54</span></a>
     <div class="meta">2026 · Design experiment</div>
     <h3 class="title"><a href="/lab/determinism/">AI meets the deadline</a></h3>
     <p class="desc">A controller acts sixty times a second and the model it relies on is slow. Run both designs in the browser: one waits for the model, the other never does, drops an answer that is too old and has a backup for when none arrives.</p>

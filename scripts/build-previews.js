@@ -7,7 +7,8 @@
  * on its card (_includes/film-preview.html, _main.js). Nine are cut from the
  * cinema films, between the two film seconds given below; the three films that
  * have no cinema version are drawn from the scene of their card in covers.html,
- * which moves with the time it is given.
+ * which moves with the time it is given, and the two cards of the home page that
+ * have no film at all from theirs in cards.html.
  *
  * Needs the dev server (FILM_BASE for another port) and a Mac: the encoder is
  * the system's own (encode-preview.swift). Writes assets/video/<name>-preview.mp4
@@ -39,6 +40,8 @@ const CLIPS = {
   'oracles':          { scene: 'oracles',   kbits: 560 },
   'universal-jira':   { scene: 'market',    kbits: 560 },
   'block-race':       { scene: 'blockrace', kbits: 560 },
+  'avion-assistant':  { scene: 'assistant',    page: 'cards.html', kbits: 900 },
+  'enterprise-ai':    { scene: 'architecture', page: 'cards.html', kbits: 900 },
 };
 
 async function capture(page, name, clip, folder) {
@@ -48,7 +51,7 @@ async function capture(page, name, clip, folder) {
     : { x: 0, y: 36, width: 1920, height: 1008 };   // the card's shape out of a 16:9 picture
   if (clip.scene) {
     await page.setViewport({ width: 1200, height: 630 });
-    await page.goto(pathToFileURL(path.join(__dirname, 'covers.html')).href + '?c=' + clip.scene, { waitUntil: 'load' });
+    await page.goto(pathToFileURL(path.join(__dirname, clip.page || 'covers.html')).href + '?c=' + clip.scene, { waitUntil: 'load' });
     await page.waitForFunction(() => window.READY === 1);
   } else {
     await page.setViewport({ width: 1920, height: 1080 });
@@ -77,7 +80,7 @@ async function capture(page, name, clip, folder) {
     const folder = path.join(ROOT, 'dist/cache/previews', name);
     fs.rmSync(folder, { recursive: true, force: true });
     fs.mkdirSync(folder, { recursive: true });
-    const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--ignore-gpu-blocklist', '--enable-gpu'] });
+    const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox', '--ignore-gpu-blocklist', '--enable-gpu', '--allow-file-access-from-files'] });
     try {
       await capture(await browser.newPage(), name, clip, folder);
     } finally {
