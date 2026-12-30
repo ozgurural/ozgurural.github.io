@@ -218,8 +218,8 @@ function record() {
 
 /* --------------------------------------------------------------------- the frames
    Frames on a track, and a curtain of light each has to pass in time. The AI sends an
-   answer to every one. One in eight is late: its frame goes through on the backup, and
-   the answer is thrown away. */
+   answer to every one. One in eight is late: its frame goes through on the backup, white
+   as the backup is in the opening of the page, and the answer turns red and is dropped. */
 function frames() {
   agenda(-1.32, 0.4); const S = 1.35, SPEED = 2 * S, LATE = 2;
   const rail = pen(0x6fb6ff, 2.2, 0.8); [-0.55, 0.55].forEach(z => scene.add(curve([V(-16, -1.02, z), V(0, -1.02, z), V(16, -1.02, z)], rail, 2)));
@@ -228,25 +228,25 @@ function frames() {
     const g = new THREE.Group(), fill = new THREE.MeshBasicMaterial({ color: 0x0e1c31, transparent: true, opacity: 0.8 }), rim = pen(0x7fb4ea, 2.2, 0.95), halo = glow(0xffffff, 2.3, 0); g.add(new THREE.Mesh(shape, fill), edges(shape, rim), halo);
     const tail = Array.from({ length: TAIL }, (_, k) => { const s = glow(0xffffff, 0.62 - 0.045 * k, 0); s.material.depthTest = false; scene.add(s); return s; }); Object.assign(g, { i, k: ((i % 8) + 8) % 8, fill, rim, halo, tail }); scene.add(g); panes.push(g);
   }
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 3.3), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, hit: { value: 0 }, amber: { value: 0 } }, vertexShader: 'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying vec2 p;uniform float t,hit,amber;void main(){float l=pow(.5+.5*sin(p.x*70.),6.),e=smoothstep(0.,.12,p.x)*smoothstep(1.,.88,p.x)*smoothstep(0.,.1,p.y)*smoothstep(1.,.5,p.y);float rim=smoothstep(.03,.0,min(p.x,1.-p.x))*smoothstep(1.,.55,p.y);vec3 c=mix(vec3(.40,.74,1.),vec3(1.,.62,.22),amber);gl_FragColor=vec4(c*(.07+.16*l+.34*hit)*e+c*rim*.85,1.);}' })); wall.rotation.y = Math.PI / 2; wall.position.set(0, 0.3, 0); scene.add(wall);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 3.3), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, hit: { value: 0 }, safe: { value: 0 } }, vertexShader: 'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 p;uniform float t,hit,safe;void main(){float l=pow(.5+.5*sin(p.x*70.),6.),e=smoothstep(0.,.12,p.x)*smoothstep(1.,.88,p.x)*smoothstep(0.,.1,p.y)*smoothstep(1.,.5,p.y);float rim=smoothstep(.03,.0,min(p.x,1.-p.x))*smoothstep(1.,.55,p.y);vec3 c=mix(vec3(.40,.74,1.),vec3(.92,.96,1.),safe);gl_FragColor=vec4(c*(.07+.16*l+.34*hit)*e+c*rim*.85,1.);}' })); wall.rotation.y = Math.PI / 2; wall.position.set(0, 0.3, 0); scene.add(wall);
   const orb = new THREE.Group(), ico = new THREE.IcosahedronGeometry(0.72, 1), HOME = V(4.15, 2.0, -1.7); orb.add(new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(ico, 1)), pen(0xa9dcff, 2, 0.95)), glow(0x3f98f0, 3.4, 0.4), glow(0xdff2ff, 0.9, 0.5)); orb.position.copy(HOME); scene.add(orb);
-  const deadline = add('<div class="lab">the deadline</div>'), ai = add('<div class="lab go">the AI</div>'), backup = add('<div class="lab stay">too late: the backup is used</div>');
-  const BLUE = new THREE.Color(0x2f9be8), AMBER = new THREE.Color(0xffa63a), DARK = new THREE.Color(0x0e1c31), LINE = new THREE.Color(0x7fb4ea), RED = new THREE.Color(0xff5f78);
+  const deadline = add('<div class="lab">the deadline</div>'), ai = add('<div class="lab go">the AI</div>'), backup = add('<div class="lab">too late: the backup is used</div>');
+  const BLUE = new THREE.Color(0x2f9be8), SAFE = new THREE.Color(0xe6edf6), DARK = new THREE.Color(0x0e1c31), LINE = new THREE.Color(0x7fb4ea), RED = new THREE.Color(0xff5f78);
   return t => {
     const turn = Math.sin(t * Math.PI / 2); camera.position.set(-3.9 + 0.3 * turn, 1.55, 7.9); camera.lookAt(0.72, 0.28, -0.3);
-    let hit = 0, amber = 0, seen = null;
+    let hit = 0, safe = 0, seen = null;
     panes.forEach(g => {
       // at 0 the late frame is one place past the curtain
-      const x = (g.i - LATE) * S - t * SPEED - S * 0.98 + 0, late = g.k === LATE, at = late ? -2.1 : 1.95 + 0.45 * Math.sin(g.k * 2.4), lit = late ? clamp((0.75 - x) / 0.35) : clamp((at - x) / 0.3), color = late ? AMBER : BLUE;
+      const x = (g.i - LATE) * S - t * SPEED - S * 0.98 + 0, late = g.k === LATE, at = late ? -2.1 : 1.95 + 0.45 * Math.sin(g.k * 2.4), lit = late ? clamp((0.75 - x) / 0.35) : clamp((at - x) / 0.3), color = late ? SAFE : BLUE;
       g.position.set(x, -0.2, 0); g.fill.color.lerpColors(DARK, color, lit * 0.6); g.rim.color.lerpColors(LINE, color, lit).multiplyScalar(1 + 0.6 * lit); g.halo.material.color.copy(color); g.halo.material.opacity = (late ? 0.3 : 0.12) * lit;
-      const near = Math.exp(-((x / 0.16) ** 2)); hit += near; if (late) amber += near;
+      const near = Math.exp(-((x / 0.16) ** 2)); hit += near; if (late) safe += near;
       // its answer, from the AI to the frame; the late one turns red once its frame has gone, and dies
       const u = 1 - (x - at) / (1.6 * SPEED), gone = late ? clamp((x - at) / 1.1) : 1;
-      g.tail.forEach((s, k) => { const v = u - k * 0.022, flying = v > 0.02 && u < 1, e = ease(v), p = HOME.clone().lerp(V(x, 0.05, 0), e); p.y += Math.sin(e * Math.PI) * 0.35; s.position.copy(p); s.material.color.copy(late && x < 0 ? RED : late ? AMBER : BLUE).lerp(new THREE.Color(0xffffff), k ? 0.12 : 0.7); s.material.opacity = flying ? (k ? 0.5 * (1 - k / TAIL) : 1) * clamp(v * 7) * gone : 0; });
+      g.tail.forEach((s, k) => { const v = u - k * 0.022, flying = v > 0.02 && u < 1, e = ease(v), p = HOME.clone().lerp(V(x, 0.05, 0), e); p.y += Math.sin(e * Math.PI) * 0.35; s.position.copy(p); s.material.color.copy(late && x < 0 ? RED : BLUE).lerp(new THREE.Color(0xffffff), k ? 0.12 : 0.7); s.material.opacity = flying ? (k ? 0.5 * (1 - k / TAIL) : 1) * clamp(v * 7) * gone : 0; });
       if (late && x < 0.7 && x > -3.6) seen = g;
     });
-    const m = wall.material.uniforms; m.t.value = t; m.hit.value = Math.min(1, hit); m.amber.value = clamp(amber); orb.rotation.set(0.2, 0.5 * turn, 0.1 * turn);
+    const m = wall.material.uniforms; m.t.value = t; m.hit.value = Math.min(1, hit); m.safe.value = clamp(safe); orb.rotation.set(0.2, 0.5 * turn, 0.1 * turn);
     place(deadline, V(0, 1.98, 0), 0, -14); place(ai, HOME, 150, 0); show(backup, seen ? clamp((0.7 - seen.position.x) / 0.5) * clamp((seen.position.x + 2.9) / 0.6) : 0); if (seen) { const q = V(seen.position.x, -0.95, 0.65).project(camera); backup.style.transform = `translate(${Math.max(262, (q.x + 1) / 2 * W + 40)}px,566px) translate(-50%,-50%)`; }
   };
 }

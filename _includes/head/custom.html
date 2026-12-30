@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon-180x180.png">
 <link rel="manifest" href="{{ base_path }}/images/manifest.json">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f151d" media="(prefers-color-scheme: dark)">
 <!-- Light or dark: the device decides, unless the visitor has picked one at the
      foot of a page. Their choice is put on the document here, before anything is
      drawn, so that no page opens on the other ground first. -->
@@ -18,7 +18,7 @@
     var root = document.documentElement, own = pick === 'light' || pick === 'dark';
     if (own) root.setAttribute('data-ground', pick); else root.removeAttribute('data-ground');
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-      meta.content = (own ? pick === 'dark' : /dark/.test(meta.media)) ? '#111316' : '#ffffff';
+      meta.content = (own ? pick === 'dark' : /dark/.test(meta.media)) ? '#0f151d' : '#ffffff';
     });
   };
   try { window.setGround(localStorage.getItem('ground')); } catch (e) {}

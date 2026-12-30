@@ -52,23 +52,25 @@
   --ds-shadow-1: 0 1px 2px rgba(15, 27, 45, 0.06);
   --ds-shadow-2: 0 18px 40px -18px rgba(15, 27, 45, 0.28), 0 3px 10px rgba(15, 27, 45, 0.06);
 }
+/* Dark is the navy of the ink with the light taken out, and not a grey: the films, the scenes and the stretch of
+   the agenda are navy too, and on grey they looked like another site's. */
 @mixin ground-dark {
   color-scheme: dark;
-  --ds-bg: #111316;
-  --ds-surface: #191b1f;
-  --ds-surface-elev: #1c1f23;
-  --ds-surface-hover: #272a30;
+  --ds-bg: #0f151d;
+  --ds-surface: #161e29;
+  --ds-surface-elev: #19222e;
+  --ds-surface-hover: #242f3e;
   --ds-ink: #f4f3ef;
-  --ds-body: #d3d5d9;
-  --ds-muted: #a5a8af;
-  --ds-soft: #7e838c;
-  --ds-line: #31343a;
-  --ds-line-soft: #25282d;
+  --ds-body: #d1d7e0;
+  --ds-muted: #a5aebc;
+  --ds-soft: #7e899a;
+  --ds-line: #2b3647;
+  --ds-line-soft: #202a38;
   --ds-accent: #ff9a5c;
   --ds-accent-2: #f4f3ef;
   --ds-accent-soft: rgba(255, 154, 92, 0.13);
   --ds-bad: #ff6b81;
-  --ds-panel: #1c1f23;
+  --ds-panel: #172b48;
   --ds-on-panel: #f4f3ef;
   --ds-net: #6b7688;
   --ds-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);

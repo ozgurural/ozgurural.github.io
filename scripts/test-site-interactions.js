@@ -263,7 +263,7 @@ const ROOT = path.resolve(__dirname, '..');
       document.querySelector('[data-ground-is][aria-pressed="true"]').textContent, [...document.querySelectorAll('meta[name="theme-color"]')].map(m => m.content).join()].join(' '));
     const pickGround = name => page.evaluate(name => document.querySelector(`[data-ground-is="${name}"]`).click(), name);
     const stands = async (label, expected) => { assert.equal(await ground(), expected, label); checked++; console.log('PASS: ' + label); };
-    await stands('without a choice the page follows a dark device', '#111316 dark Auto #ffffff,#111316');
+    await stands('without a choice the page follows a dark device', '#0f151d dark Auto #ffffff,#0f151d');
     await pickGround('light');
     await stands('Light is light on a dark device', '#ffffff light Light #ffffff,#ffffff');
     // the choice is on the document before the body exists, so no page opens on the other ground first
@@ -279,9 +279,9 @@ const ROOT = path.resolve(__dirname, '..');
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
     await go('/publications/');
     await pickGround('dark');
-    await stands('Dark is dark on a light device', '#111316 dark Dark #111316,#111316');
+    await stands('Dark is dark on a light device', '#0f151d dark Dark #0f151d,#0f151d');
     await pickGround('auto');
-    await stands('Auto goes back to the device', '#ffffff light Auto #ffffff,#111316');
+    await stands('Auto goes back to the device', '#ffffff light Auto #ffffff,#0f151d');
     await check('and leaves nothing behind', () => localStorage.getItem('ground') === null);
     await page.emulateMediaFeatures([]);
 
