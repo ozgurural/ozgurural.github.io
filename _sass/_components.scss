@@ -130,34 +130,59 @@
   --scene-bad: var(--ds-bad);
   &.is-on { opacity: 1; }
   canvas { display: block; width: 100%; height: 100%; }
-  @media (max-width: 1023px) { inset: auto 0 0; height: 318px; }
+  @media (max-width: 1023px) { position: relative; inset: auto; grid-row: 3; height: 300px; margin-top: -2rem; }
   @media (prefers-reduced-motion: reduce) { transition: none; }
   @media print { display: none; }
 }
-.ep-scene__bar {
-  grid-row: 3;
-  padding-bottom: 1.1rem;
-}
+.ep-scene__bar { grid-row: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-bottom: 1.1rem; }
 .page__content .ep-scene__bar p { margin: 0; font-size: 0.95rem; line-height: 1.45; }
 .page__content .ep-scene__note { max-width: 37em; color: var(--ds-ink); font-weight: 500; text-wrap: balance; }
 .ep-scene:not(.is-on) ~ .ep-scene__bar .ep-scene__note { visibility: hidden; }          // no picture, nothing to explain
-// three labels on the picture (assets/js/route.js puts them there): what a map would write on itself
-.ep-scene__tag { position: absolute; left: 0; top: 0; padding: 0.1rem 0.42rem; border-radius: 4px; background: var(--ds-bg); color: var(--ds-ink); font: 600 0.86rem/1.35 var(--ds-font-sans); white-space: nowrap; opacity: 0; will-change: transform; @media (min-width: 1024px) { font-size: 1rem; } }
-.ep-scene__tag--ai { color: var(--ds-accent); }
-.ep-scene__tag.is-hit { color: var(--ds-bad); }
-@media (min-width: 1024px) { .ep-scene__bar { justify-self: end; text-align: right; } .page__content .ep-scene__note { margin-left: auto; } .ep-scene__more { justify-content: flex-end; } }   // the hollow, where every run ends, is on the left
 .ep-scene__more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; }
-.ep-scene__again { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ds-accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
-.ep-scene__again:hover { color: var(--ds-accent); }
-// on a phone the sentence comes before the picture, where the first screen still shows it
-@media (max-width: 1023px) {
-  .ep-hero { grid-template-rows: auto auto 264px auto; }
-  .ep-scene__bar { display: contents; }
-  .page__content .ep-scene__bar > p { padding-inline: var(--gutter); }
-  .page__content .ep-scene__bar .ep-scene__note { grid-row: 2; margin-top: 0.7rem; }
-  .page__content .ep-scene__bar .ep-scene__more { grid-row: 4; padding-bottom: 1.1rem; }
+.ep-scene__more button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ds-accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
+.ep-scene__more button:hover { color: var(--ds-accent); }
+
+// What assets/js/route.js puts on the picture. Three labels, as a map would carry them, and a fourth over a hill under the pointer.
+.ep-scene__tag { position: absolute; left: 0; top: 0; padding: 0.1rem 0.42rem; border-radius: 4px; background: var(--ds-bg); color: var(--ds-ink); font: 600 0.86rem/1.35 var(--ds-font-sans); white-space: nowrap; opacity: 0; will-change: transform; @media (min-width: 1024px) { font-size: 1rem; } }
+.ep-scene__tag--ai { color: var(--ds-accent); background: linear-gradient(currentColor, currentColor) 0 100% / calc(var(--left, 0) * 100%) 2px no-repeat var(--ds-bg); }   // the line under it runs out with the time the AI has
+.ep-scene__tag--hint { background: var(--ds-ink); color: var(--ds-bg); font-weight: 500; font-size: 0.86rem; }
+.ep-scene__tag.is-hit { color: var(--ds-bad); }
+.ep-hero.is-on-hill { cursor: pointer; }
+// Under it, for whoever stays: what this run is about, and what the rule sees of it.
+.ep-scene__now { flex: 0 1 23.5rem; opacity: 0; &:empty { display: none; } }
+.page__content .ep-scene__bar .ep-scene__case { min-height: 2.9em; color: var(--ds-body); opacity: 0; transition: opacity 0.4s ease; &.is-said { opacity: 1; } b { color: var(--ds-ink); font-weight: 600; } }
+.ep-scene__sees { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.9rem; margin-top: 0.4rem; > span { font-size: 0.8rem; line-height: 1.25; color: var(--ds-muted); } }
+.ep-gauge { display: block; width: 100%; height: 36px; overflow: visible;
+  path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .g-high { fill: var(--ds-bad); opacity: 0.07; }
+  .g-limit { stroke: var(--ds-ink); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .g-ai { stroke: var(--ds-accent); }
+  .g-bad { stroke: var(--ds-bad); stroke-width: 3; }
+  .g-back { stroke: var(--ds-ink); }
+  .g-at { fill: var(--ds-ink); stroke: var(--ds-bg); stroke-width: 2; }
 }
-@media (hover: hover) and (min-width: 1024px) { .ep-scene.is-on ~ .ep-scene__bar { pointer-events: none; > * { pointer-events: auto; } } }
+@media (min-width: 1024px) { .ep-scene__say { flex: 0 1 37rem; text-align: right; } .page__content .ep-scene__bar .ep-scene__note { margin-left: auto; } .ep-scene__more { justify-content: flex-end; } }
+@media print { .ep-scene__bar { display: none; } }
+@media (hover: hover) and (min-width: 1024px) { .ep-scene.is-on ~ .ep-scene__bar { pointer-events: none; :is(p, a, button) { pointer-events: auto; } } }
+// On a phone the sentence comes before the picture, where the first screen still shows it, and the rest after it.
+@media (max-width: 1023px) {
+  .ep-hero { grid-template-rows: auto auto 268px auto auto; }
+  .ep-scene__bar, .ep-scene__say { display: contents; }
+  .page__content .ep-scene__bar :is(.ep-scene__note, .ep-scene__more), .ep-scene__now { padding-inline: var(--gutter); }
+  .page__content .ep-scene__bar .ep-scene__note { grid-row: 2; margin-top: 0.7rem; }
+  .ep-scene__now { grid-row: 4; max-width: 34rem; margin-top: 0.4rem; }
+  .ep-gauge { height: 48px; }
+  .page__content .ep-scene__bar .ep-scene__more { grid-row: 5; padding-bottom: 1.1rem; margin-top: 0.3rem; }
+}
+// For whoever wants to know why: opened by a button, closed by Escape, a press beside it, or its own button.
+.ep-how { width: min(37rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; margin: auto; padding: 1.5rem 1.7rem 1.4rem; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-surface); color: var(--ds-body); box-shadow: 0 24px 70px rgba(6, 10, 18, 0.35);
+  &::backdrop { background: rgba(6, 10, 18, 0.45); }
+  ul { margin: 0 0 1rem; padding: 0; list-style: none; }
+  > button { min-height: 40px; padding: 0 1.1rem; border: 1px solid var(--ds-line); border-radius: 8px; background: none; color: var(--ds-ink); font: 500 0.95rem/1 var(--ds-font-sans); cursor: pointer; &:hover { border-color: var(--ds-ink); } }
+}
+.page__content .ep-how :is(p, li) { margin: 0 0 0.75rem; font-size: 0.98rem; line-height: 1.55; }
+.page__content .ep-how strong { color: var(--ds-ink); }
+.page__content .ep-how .ep-how__title { font: 600 1.35rem/1.2 var(--ds-font-display); letter-spacing: -0.02em; color: var(--ds-ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 .ep-hero__cta {

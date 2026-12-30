@@ -114,20 +114,45 @@ const ROOT = path.resolve(__dirname, '..');
       for (const [width, height] of [[390, 844], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) {
         await page.setViewport({ width, height });
         await page.waitForFunction(w => Math.abs(document.querySelector('.ep-scene canvas').clientWidth - w) < 20, {}, width);
-        await check(`every route that is used keeps to the rule at ${width} x ${height}`, () => { const all = window.ROUTE.all(); return all.length === 5 && all.every(r => r.clear) && all[0].dropped && !all[1].dropped; });
         // a visitor gives an opening three to five seconds, and needs some of them to read it
-        await check(`the story is told within four seconds, with its three labels, at ${width} x ${height}`, () => { window.ROUTE.at(0, true); return window.ROUTE.told() <= 4 && window.ROUTE.labels().length === 3; });
+        await check(`the story is told within four seconds, with its three labels, at ${width} x ${height}`, () => { window.ROUTE.at(0, true); return window.ROUTE.told() <= 4 && window.ROUTE.labels().length === 3 && window.ROUTE.now().straight; });
+        // then come the cases of ROUTE.cases, as somebody meets them who stays for four minutes
+        await check(`a long visit shows six cases or more, each whole, at ${width} x ${height}`, () => {
+          const runs = window.ROUTE.visit(18);
+          return new Set(runs.map(run => run.kind)).size >= 6 && runs.every((run, i) => !i || run.kind !== runs[i - 1].kind) &&
+            // one case shows the rule's own limit: a hill on nobody's map, which it lets through
+            runs.every(run => run.clear === !run.blind && run.straight && run.what && run.why && run.labels.length === (run.dropped || run.none ? 3 : 2));
+        });
         await check(`labels keep clear of each other, of the words and of the edge at ${width} x ${height}`, () => {
           const box = document.querySelector('.ep-scene').getBoundingClientRect(), apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
-          const words = [...document.querySelectorAll('.ep-hero__in > *, .ep-scene__note, .ep-scene__more')].map(e => e.getBoundingClientRect()).map(r => ({ left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top }));
-          return window.ROUTE.all().every(({ labels }) => labels.every((a, i) => a.left >= 0 && a.right <= box.width && a.top >= 0 && a.bottom <= box.height && labels.every((b, j) => i === j || apart(a, b)) && words.every(w => apart(a, w))));
+          const words = [...document.querySelectorAll('.ep-hero__in > *, .ep-scene__note, .ep-scene__more, .ep-scene__case, .ep-scene__sees')].map(e => e.getBoundingClientRect()).map(r => ({ left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top }));
+          return window.ROUTE.visit(18).every(({ labels }) => labels.every((a, i) => a.left >= 0 && a.right <= box.width && a.top >= 0 && a.bottom <= box.height && labels.every((b, j) => i === j || apart(a, b)) && words.every(w => apart(a, w))));
         });
+        await check(`no hill taken off the AI's map gets a route past the rule at ${width} x ${height}`, () => { let tried = 0; for (let i = 0; i < window.ROUTE.hills; i++) { const run = window.ROUTE.fool(i); if (run) { tried++; if (!run.clear || run.kind !== 'fooled') return false; } } return tried >= 2; });
       }
       await page.setViewport({ width: 390, height: 844 });
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await go('/');
       await check('less motion gives one still picture and no button to start it', () => document.querySelector('.ep-scene.is-on') && document.querySelector('.ep-scene__again').hidden && [...document.querySelectorAll('.ep-scene__tag')].filter(e => +e.style.opacity > 0.9).map(e => e.textContent).join(' | ') === 'AI’s route: dropped | Off limits | Backup: in use');
       await page.emulateMediaFeatures([]);
+      // a hand on it, where there is a graphics card to move it: a press on a hill, and the button that does the same
+      await page.setViewport({ width: 1440, height: 900 });
+      await go('/');
+      if (await page.evaluate(() => !document.querySelector('.ep-scene__again').hidden)) {
+        await page.waitForFunction(() => window.ROUTE && window.ROUTE.now());
+        const [x, y] = await page.evaluate(() => window.ROUTE.where(0));
+        await page.mouse.move(x - 12, y); await page.mouse.move(x, y);
+        await page.waitForFunction(() => document.querySelector('.ep-hero').classList.contains('is-on-hill'), { timeout: 5000 });
+        await page.mouse.click(x, y);
+        await check('a press on a hill takes it off the AI\'s map', () => window.ROUTE.now().kind === 'fooled' && /once, the rule never/.test(window.ROUTE.now().why));
+        await page.click('.ep-scene__again');
+        await check('the button does the same with another hill', () => window.ROUTE.now().kind === 'fooled' && /twice, the rule never/.test(window.ROUTE.now().why));
+      }
+      await page.click('.ep-scene__more [popovertarget]');
+      await check('the explanation opens', () => document.querySelector('#scene-how').matches(':popover-open'));
+      await page.keyboard.press('Escape');
+      await check('Escape closes it and the focus is where it was', () => !document.querySelector('#scene-how').matches(':popover-open') && document.activeElement.matches('.ep-scene__more [popovertarget]'));
+      await page.setViewport({ width: 390, height: 844 });
       await go('/');
     } else console.log('SKIP: no WebGL2 here, so the home page is without its scene');
     await page.click('#site-nav > button');

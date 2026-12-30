@@ -55,8 +55,22 @@ redirect_from:
     </ul>
   </div>
   <div class="ep-scene__bar">
-    <p class="ep-scene__note">Trustworthy AI, on a map: the AI proposes a route, a fixed rule checks it, and a backup takes over when the rule says no.<span class="sr-only"> The map is an illustration on made-up ground.</span></p>
-    <p class="ep-scene__more"><a href="/lab/determinism/">The idea as a short film</a> <button type="button" class="ep-scene__again">Try another route</button></p>
+    <div class="ep-scene__now" aria-hidden="true"></div>
+    <div class="ep-scene__say">
+      <p class="ep-scene__note">Trustworthy AI, on a map: the AI proposes a route, a fixed rule checks it, and a backup takes over when the rule says no.<span class="sr-only"> The map is an illustration on made-up ground.</span></p>
+      <p class="ep-scene__more"><button type="button" class="ep-scene__again">Fool the AI</button> <button type="button" popovertarget="scene-how">How it works</button> <a href="/lab/determinism/">Watch the film</a></p>
+    </div>
+  </div>
+  <div class="ep-how" id="scene-how" popover>
+    <p class="ep-how__title">How it works</p>
+    <ul>
+      <li><strong>The AI</strong> plans on a map of its own. Now and then a hill is missing from that map, and you can take one off yourself. It is a stand-in here: a search on a worse map, not a neural network.</li>
+      <li><strong>The rule</strong> reads neither that map nor the AI. It sees the height along the route, point by point, and one limit. Checking is far cheaper than planning. <span class="ep-how__ms"></span></li>
+      <li><strong>The backup</strong> is an ordinary shortest-path search on the surveyed ground. Nothing in it is learned, so there is no AI in it to fool.</li>
+      <li><strong>The trust has moved</strong>, from the AI to the survey, the rule and the backup. They have to be right instead, and they are small enough to check. If the survey is wrong, the rule is wrong with it.</li>
+    </ul>
+    <p>Engineers know the pattern as run-time assurance. The ground is made up; the routes, the checks and their times are worked out in your browser.</p>
+    <button type="button" popovertarget="scene-how" popovertargetaction="hide">Close</button>
   </div>
 </section>
 
