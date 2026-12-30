@@ -19,7 +19,7 @@
    The ground is made up. The routes, the checks and the outcomes are computed,
    those times too. What stands in for the AI plans on a map of its own.
 
-   Hand-written WebGL2, about 16 KB on the wire, because one mesh, a few ribbons
+   Hand-written WebGL2, about 22 KB on the wire, because one mesh, a few ribbons
    and some rings do not need a library. Nothing is fetched. It draws only while
    it is on the screen, rests after some minutes, and gives one still picture to a
    visitor who asked for less motion and to a machine without a graphics card,
