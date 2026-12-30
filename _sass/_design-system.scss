@@ -102,11 +102,13 @@
 @media screen and (prefers-color-scheme: dark) { :root:where(:not([data-ground="light"])) { @include ground-dark; } }
 @media screen { :root:where([data-ground="dark"]) { @include ground-dark; } }
 html[data-theme="dark"], .labf, .labf-embed, div.highlighter-rouge, figure.highlight { @include ground-film; }
+// The research agenda stands on a dark stretch of its own, deep enough for its scenes to have no edge.
+@media screen { .ep-stage { @include ground-dark; --ds-bg: #060a13; --ds-line: #232a38; } }
 
 /* What the theme's own partials ask for, in the terms above. They are set on
    every element that changes ground, since a variable that names another is
    worked out where it is declared. */
-:root, html[data-theme="dark"], .labf, .labf-embed, div.highlighter-rouge, figure.highlight {
+:root, html[data-theme="dark"], .labf, .labf-embed, .ep-stage, div.highlighter-rouge, figure.highlight {
   --global-bg-color: var(--ds-bg);
   --global-text-color: var(--ds-body);
   --global-text-color-light: var(--ds-muted);

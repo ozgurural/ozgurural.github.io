@@ -7,8 +7,9 @@
  * on its card (_includes/film-preview.html, _main.js). Nine are cut from the
  * cinema films, between the two film seconds given below; the three films that
  * have no cinema version are drawn from the scene of their card in covers.html,
- * which moves with the time it is given, and the two cards of the home page that
- * have no film at all from theirs in cards.html.
+ * which moves with the time it is given; the two cards of the home page that have
+ * no film at all, and the three scenes of its research agenda, from theirs in
+ * cards.html. The scenes are shown large, so their clips are 1200 wide.
  *
  * Needs the dev server (FILM_BASE for another port) and a Mac: the encoder is
  * the system's own (encode-preview.swift). Writes assets/video/<name>-preview.mp4
@@ -42,6 +43,9 @@ const CLIPS = {
   'block-race':       { scene: 'blockrace', kbits: 560 },
   'avion-assistant':  { scene: 'assistant',    page: 'cards.html', kbits: 900 },
   'enterprise-ai':    { scene: 'architecture', page: 'cards.html', kbits: 900 },
+  'agenda-record':    { scene: 'record',       page: 'cards.html', kbits: 1200, width: 1200 },
+  'agenda-frames':    { scene: 'frames',       page: 'cards.html', kbits: 1300, width: 1200 },
+  'agenda-oversight': { scene: 'oversight',    page: 'cards.html', kbits: 1200, width: 1200 },
 };
 
 async function capture(page, name, clip, folder) {
@@ -89,7 +93,7 @@ async function capture(page, name, clip, folder) {
     // encoded beside the frames and copied: the encoder leaves a scratch file where it writes
     const made = path.join(ROOT, 'dist/cache/previews', name + '-preview.mp4');
     const encoded = spawnSync('swift', [path.join(__dirname, 'encode-preview.swift'), folder, made,
-      String(clip.scene ? 0 : OVERLAP), String(clip.kbits)], { encoding: 'utf8' });
+      String(clip.scene ? 0 : OVERLAP), String(clip.kbits), ...(clip.width ? [String(clip.width)] : [])], { encoding: 'utf8' });
     if (encoded.status !== 0) throw new Error(`${name}: ${encoded.stderr}`);
     fs.copyFileSync(made, path.join(ROOT, 'assets/video', path.basename(made)));
     process.stdout.write(encoded.stdout);

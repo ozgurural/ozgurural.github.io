@@ -102,6 +102,8 @@ const COVERS = {
   // these two are drawn in three dimensions, by cards.html; the wide one opens its own page, which has the title
   assistant: { page: 'cards.html', card: 'avion-assistant', sharp: true, wide: 'avion-assistant-wide', share: 'avion-assistant' },
   architecture: { page: 'cards.html', card: 'enterprise-ai', sharp: true, share: 'enterprise-ai' },
+  // and so are the three scenes of the research agenda
+  record: { page: 'cards.html', card: 'agenda-record', sharp: true }, frames: { page: 'cards.html', card: 'agenda-frames', sharp: true }, oversight: { page: 'cards.html', card: 'agenda-oversight', sharp: true },
   oracles: { card: 'oracles', og: 'og-oracles' },
   market: { card: 'universal-jira', og: 'og-universal-jira' },
   blockrace: { card: 'block-race', og: 'og-block-race' },

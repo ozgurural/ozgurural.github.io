@@ -69,37 +69,73 @@
   }
 
   /* ----------------------------------------------------------- film previews
-     A silent clip of a few seconds, for a visitor who has not asked for less motion
-     or less data. A card plays it wherever the pointer rests on it, or while the
-     keyboard is on its link; in the list of papers only the picture does, so that
-     nothing moves beside a paragraph being read. A pointer passing over fetches
-     nothing: it has to stay for a moment. */
+     A silent clip of four seconds that begins and ends on its picture, for a visitor
+     who has not asked for less motion or less data. A card plays it wherever the
+     pointer rests on it, or while the keyboard is on its link; in the list of papers
+     only the picture does, so that nothing moves beside a paragraph being read. A
+     pointer passing over fetches nothing: it has to stay for a moment.
+     The scenes of the research agenda and the leading card (data-preview="once"), and
+     every card where there is no pointer to rest, play theirs by themselves: once, when
+     the picture has come into the window, one after another and never two at a time. */
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (!reducedMotion.matches && !saveData && window.matchMedia('(hover: hover)').matches) {
-    all('[data-preview]').forEach(function (media) {
-      var video = media.querySelector('.media__preview');
-      if (!video) return;
-      var over = false, wait;
-      var start = function () {
-        if (over) return;
-        over = true;
-        wait = setTimeout(function () {
-          video.play().then(function () { if (over) media.classList.add('is-previewing'); }, function () {});
-        }, 120);
-      };
-      var stop = function () {
-        over = false;
-        clearTimeout(wait);
-        video.pause();
-        media.classList.remove('is-previewing');
-        try { video.currentTime = 0; } catch (error) {}
-      };
-      var card = media.closest('.ep-cards > li') || media;
-      card.addEventListener('mouseenter', start);
-      card.addEventListener('mouseleave', stop);
-      card.addEventListener('focusin', start);
-      card.addEventListener('focusout', function (event) { if (!card.contains(event.relatedTarget)) stop(); });
-    });
+  var pointer = window.matchMedia('(hover: hover)').matches;
+  var clips = all('[data-preview]').map(function (media) {
+    return { media: media, video: media.querySelector('.media__preview'), arrives: media.getAttribute('data-preview') === 'once', scene: !media.closest('a') };
+  }).filter(function (clip) { return clip.video; });
+  var turn = null, queue = [];                                // the clip that is playing by itself, and those that wait
+  var rest = function (clip) {
+    clip.video.pause();
+    clip.media.classList.remove('is-previewing');
+    try { clip.video.currentTime = 0; } catch (error) {}
+    if (turn === clip) { turn = null; next(); }
+  };
+  var play = function (clip, again) {
+    clip.video.loop = again;
+    clip.video.play().then(function () { if (clip.over || turn === clip) clip.media.classList.add('is-previewing'); }, function () { if (turn === clip) rest(clip); });
+  };
+  var next = function () { if (!turn && queue.length) { turn = queue.shift(); play(turn, false); } };
+  var forget = function (clip) { queue = queue.filter(function (other) { return other !== clip; }); };
+
+  clips.forEach(function (clip) {
+    clip.video.addEventListener('ended', function () { rest(clip); });
+    if (clip.scene) {
+      var button = make('button', { type: 'button', 'class': 'ep-agenda__again', 'aria-label': 'Play this scene again' },
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.2 3.6v4.2h4.2"/></svg>');
+      button.addEventListener('click', function () {
+        var was = turn;
+        forget(clip);
+        turn = clip;
+        if (was && was !== clip) rest(was);
+        play(clip, false);
+      });
+      clip.media.appendChild(button);
+    }
+    if (reducedMotion.matches || saveData || !pointer) return;
+    var wait;
+    var start = function () {
+      if (clip.over) return;
+      clip.over = true;
+      wait = setTimeout(function () { forget(clip); if (turn === clip) turn = null; play(clip, true); }, 120);
+    };
+    var stop = function () { clip.over = false; clearTimeout(wait); if (turn !== clip) rest(clip); next(); };
+    var card = clip.media.closest('.ep-cards > li') || clip.media;
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', stop);
+    if (clip.scene) return;                                   // its button is there for the keyboard
+    card.addEventListener('focusin', start);
+    card.addEventListener('focusout', function (event) { if (!card.contains(event.relatedTarget)) stop(); });
+  });
+  if (!reducedMotion.matches && !saveData && 'IntersectionObserver' in window) {
+    var arrivals = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var clip = clips.filter(function (each) { return each.media === entry.target; })[0], share = entry.intersectionRatio;
+        if (share > 0) clip.video.preload = 'auto';
+        if (share >= 0.7 && !clip.shown) { clip.shown = true; if (!clip.over) queue.push(clip); }
+        if (share < 0.25) { clip.shown = false; forget(clip); if (turn === clip) rest(clip); }
+      });
+      next();
+    }, { threshold: [0, 0.25, 0.7] });
+    clips.forEach(function (clip) { if (clip.arrives || !pointer) arrivals.observe(clip.media); });
   }
 
   /* ------------------------------------------- tables, row by row on a phone */

@@ -298,7 +298,42 @@ const ROOT = path.resolve(__dirname, '..');
         return films.length >= least && films.every(link => link.matches('[data-preview]')) && there.every(Boolean);
       }, least);
     }
+
+    // The scenes of the research agenda play by themselves when they come into the window: once
+    // each, never two at a time, for less than five seconds, and then they rest on their picture.
+    await page.mouse.move(1, 1);
+    const quick = await page.evaluateOnNewDocument(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.playbackRate = 3; return play.call(this); }; });
+    await go('/');
+    await page.evaluate(() => {
+      window.scenes = [...document.querySelectorAll('.ep-agenda__scene')];
+      window.played = scenes.map(() => 0);
+      window.most = 0;
+      let before = [];
+      setInterval(() => {
+        const now = [...document.querySelectorAll('[data-preview].is-previewing')];
+        most = Math.max(most, now.length);
+        now.forEach(one => { if (scenes.includes(one) && !before.includes(one)) played[scenes.indexOf(one)]++; });
+        before = now;
+      }, 25);
+    });
+    for (const i of [0, 1, 2]) {
+      await page.evaluate(i => scenes[i].scrollIntoView({ block: 'center', behavior: 'instant' }), i);
+      await page.waitForFunction(i => played[i] > 0 && !scenes[i].matches('.is-previewing'), { timeout: 20000, polling: 100 }, i);
+    }
+    await new Promise(done => setTimeout(done, 600));
+    await check('the three scenes of the agenda play once each, one at a time, and come to rest', () => scenes.length === 3 && played.every(times => times === 1) && most === 1
+      && scenes.every(scene => { const clip = scene.querySelector('video'); return clip.paused && clip.currentTime === 0 && clip.duration < 5; }));
+    await page.removeScriptToEvaluateOnNewDocument(quick.identifier);
+
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await go('/');
+    await page.evaluate(() => document.querySelector('.ep-agenda__scene').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await new Promise(done => setTimeout(done, 700));
+    await check('a visitor who asked for less motion is shown the pictures', () => [...document.querySelectorAll('[data-preview] video')].every(clip => clip.paused && !clip.currentTime));
+    await page.click('.ep-agenda__again');
+    await page.waitForFunction(() => document.querySelector('.ep-agenda__scene').matches('.is-previewing'), { timeout: 15000, polling: 100 });
+    checked++;
+    console.log('PASS: and the button plays a scene for them all the same');
 
     await go('/essays/');
     await check('essay contents links reach all five essays', () => {

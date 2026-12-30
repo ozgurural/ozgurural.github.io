@@ -1,18 +1,18 @@
-// swift scripts/encode-preview.swift <folder of PNG frames> <out.mp4> <overlap> <kbit/s>
+// swift scripts/encode-preview.swift <folder of PNG frames> <out.mp4> <overlap> <kbit/s> [width]
 //
 // Called by build-previews.js. Encodes numbered frames as a silent H.264 clip of
-// 800x420 at 24 frames a second with the encoder that macOS carries, so nothing
+// 800x420, or of the width asked for, at 24 frames a second with the encoder that macOS carries, so nothing
 // has to be installed. The last <overlap> frames dissolve into the first ones,
 // which is what makes the clip loop without a jump.
 import AVFoundation
 import AppKit
 
 let args = CommandLine.arguments
-guard args.count == 5, let overlap = Int(args[3]), let kbits = Int(args[4]) else {
-  fatalError("usage: encode-preview.swift <frames> <out.mp4> <overlap> <kbit/s>")
+guard args.count == 5 || args.count == 6, let overlap = Int(args[3]), let kbits = Int(args[4]) else {
+  fatalError("usage: encode-preview.swift <frames> <out.mp4> <overlap> <kbit/s> [width]")
 }
 let folder = args[1], out = URL(fileURLWithPath: args[2])
-let width = 800, height = 420, fps: Int32 = 24
+let width = args.count == 6 ? Int(args[5])! : 800, height = width * 21 / 40, fps: Int32 = 24
 let frames = try FileManager.default.contentsOfDirectory(atPath: folder)
   .filter { $0.hasSuffix(".png") }.sorted()
 let count = frames.count - overlap

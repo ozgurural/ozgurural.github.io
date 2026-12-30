@@ -212,16 +212,16 @@
 /* --------------------------------------------------------------------------
    Sections of the home page: a large heading with the way to the rest beside
    it (.ep-head), a heading that stays on the left while its long list scrolls
-   (.ep-split), and one stretch on a lighter ground (.ep-band).
+   (.ep-split), and one dark stretch from edge to edge (.ep-stage).
    -------------------------------------------------------------------------- */
 .ep-home { --gutter: max(var(--page-x), calc(50% - var(--page-w) / 2 + var(--page-x))); }
 .ep-home #main { max-width: none; margin-top: 0; padding: 0; }
-.ep-home .page__content > :is(.ep-head, .ep-cards, .ep-split, .ep-band),
+.ep-home .page__content > :is(.ep-head, .ep-cards, .ep-split, .ep-stage, .ep-practice),
 .ep-hero > :is(.ep-hero__in, .ep-scene__bar) { padding-left: var(--gutter); padding-right: var(--gutter); }
 .ep-home .page__content > .ep-close { margin-left: var(--gutter); margin-right: var(--gutter); }
-.ep-home .page__content > :is(.ep-split, .ep-band, .ep-close) { margin-top: clamp(3.25rem, 6.2vw, 5.25rem); }
+.ep-home .page__content > :is(.ep-split, .ep-stage, .ep-practice, .ep-close) { margin-top: clamp(3.25rem, 6.2vw, 5.25rem); }
 .ep-home .page__content > .ep-head { margin-top: clamp(2.5rem, 4.4vw, 3.5rem); }
-.page__content :is(.ep-head, .ep-split__head, .ep-band) > h2 {
+.page__content :is(.ep-head, .ep-split__head, .ep-stage, .ep-practice) > h2 {
   margin: 0;
   padding: 0;
   border: 0;
@@ -257,9 +257,8 @@
   .ep-split { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
   .ep-split__head { position: sticky; top: calc(var(--masthead-h) + 2rem); }
 }
-.ep-split > :is(.ep-agenda, .ep-timeline) { margin: 1.75rem 0 0; }
-@media (min-width: 1000px) { .ep-split > :is(.ep-agenda, .ep-timeline) { margin-top: 0; } .ep-split > .ep-agenda > li:first-child { padding-top: 0; &::before { top: 0; } } }
-.ep-band { padding-top: clamp(2.5rem, 4.5vw, 3.75rem); padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem); background: var(--ds-surface-elev); }
+.ep-split > .ep-timeline { margin: 1.75rem 0 0; }
+@media (min-width: 1000px) { .ep-split > .ep-timeline { margin-top: 0; } }
 
 /* --------------------------------------------------------------------------
    Pillars grid — four short claims, each with its evidence. No boxes: these
@@ -274,22 +273,17 @@
   list-style: none;
 }
 @media (min-width: 600px) { .ep-pillars { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .ep-pillars { grid-template-columns: repeat(4, 1fr); gap: 0 2.25rem; > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; } } }
+@media (min-width: 1100px) { .ep-pillars { grid-template-columns: repeat(4, 1fr); gap: 0 2.25rem; > li { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; } } }
 .ep-pillar { margin: 0; padding-top: 1.1rem; border-top: 2px solid var(--ds-ink); }
-.ep-pillar__tag {
-  display: inline-block;
-  font-family: var(--ds-font-sans);
-  font-size: 0.82rem;
-  color: var(--ds-muted);
-  margin-bottom: 0.4rem;
-}
 .ep-pillar h3 {
   font-family: var(--ds-font-display);
   font-size: 1.12rem;
   font-weight: 600;
+  max-width: 10.5em;                             // two lines each, so the four texts start together
   margin: 0 0 0.4rem;
   color: var(--ds-ink);
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .ep-pillar p {
   font-size: 0.97rem;
@@ -320,62 +314,81 @@
 .ep-concepts > li strong { color: var(--ds-ink); font-weight: 600; }
 
 /* --------------------------------------------------------------------------
-   Research agenda: numbered questions, each with its problem, the evidence
-   and where it stands (published, open direction, in industry).
+   Research agenda: three questions, each beside a scene that shows it. The
+   scenes have no frame: their edges fade into the dark they stand on, and on a
+   phone they run from one side of the glass to the other. A scene plays once
+   when it comes into the window (_main.js) and rests on the picture it began
+   with; the button plays it again.
    -------------------------------------------------------------------------- */
+.ep-stage { padding-top: clamp(3rem, 6vw, 5.25rem); padding-bottom: clamp(3rem, 6vw, 5.25rem); background: var(--ds-bg); }
+.page__content .ep-stage > h2 { font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.85rem); }
+.page__content .ep-stage__lead { max-width: 46em; text-wrap: balance; margin: 0.85rem 0 0; font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem); line-height: 1.55; color: var(--ds-muted); }
 .ep-agenda {
-  counter-reset: agenda;
   list-style: none;
-  margin: 1.25rem 0 2.5rem;
+  margin: clamp(1.75rem, 3.4vw, 2.75rem) 0 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  gap: clamp(2.5rem, 4.4vw, 3.5rem);
 }
-.ep-agenda > li {
-  counter-increment: agenda;
+.ep-agenda > li { margin: 0; }
+.ep-agenda__scene {
   position: relative;
-  margin: 0;
-  padding: 1.2rem 0 1.5rem 3rem;
-  border-bottom: 1px solid var(--ds-line);
+  aspect-ratio: 1200 / 630;
+  margin: 0 calc(var(--gutter) * -1) 1.1rem;
+  > :is(img, video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    // a clip's black is never quite the page's: a short fade showed it as a box around the picture
+    --rise: linear-gradient(transparent, rgba(0, 0, 0, 0.3) 4%, rgba(0, 0, 0, 0.75) 8%, #000 13%, #000 91%, transparent);
+    -webkit-mask-image: var(--rise);
+    mask-image: var(--rise);
+  }
 }
-.ep-agenda > li::before {
-  content: counter(agenda, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 1.15rem;
-  font-family: var(--ds-font-sans);
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--ds-accent);
-}
-.ep-agenda__status {
-  display: inline-block;
-  font-family: var(--ds-font-sans);
-  font-size: 0.82rem;
-  color: var(--ds-muted);
-  margin-bottom: 0.4rem;
-}
-.ep-agenda h3 {
-  font-family: var(--ds-font-display);
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
+.ep-agenda__status { font-size: 0.87rem; }
+.page__content .ep-agenda h3 {
+  margin: 0.35rem 0 0.7rem;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ds-ink);
-  margin: 0 0 0.5rem;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
 }
-.ep-agenda p {
-  font-size: 0.97rem;
-  line-height: 1.6;
-  color: var(--ds-muted);
-  margin: 0 0 0.65rem;
+.page__content .ep-agenda p { margin: 0; max-width: 34em; line-height: 1.6; text-wrap: pretty; }
+.page__content .ep-agenda__status { color: var(--ds-muted); }
+.page__content .ep-agenda p.ep-agenda__links { margin-top: 0.85rem; }
+.ep-agenda__again {
+  position: absolute;
+  right: calc(var(--gutter) - 0.35rem);          // on the line under the picture, clear of what it shows
+  bottom: -3.15rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 50%;
+  background: rgba(6, 10, 19, 0.62);
+  color: #f4f3ef;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+  svg { display: block; width: 1.15rem; height: 1.15rem; }
+  &:hover { border-color: var(--ds-accent); color: var(--ds-accent); }
 }
-.ep-agenda p.ep-agenda__done {
-  color: var(--ds-body);
-  margin: 0;
-}
-@media (max-width: 599px) {
-  .ep-agenda > li { padding: 1.1rem 0 1.2rem; }
-  .ep-agenda > li::before { position: static; display: block; margin-bottom: 0.3rem; }
+.is-previewing > .ep-agenda__again:not(:focus-visible) { opacity: 0; }
+@media (min-width: 1000px) {
+  .ep-agenda > li { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); column-gap: clamp(1.25rem, 2.6vw, 2.5rem); align-items: center; }
+  .ep-agenda__scene {
+    margin: 0 0 0 -3.25rem;
+    > :is(img, video) {
+      -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.25) 4%, rgba(0, 0, 0, 0.75) 10%, #000 15%, #000 85%, rgba(0, 0, 0, 0.75) 90%, rgba(0, 0, 0, 0.25) 96%, transparent), var(--rise);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.25) 4%, rgba(0, 0, 0, 0.75) 10%, #000 15%, #000 85%, rgba(0, 0, 0, 0.75) 90%, rgba(0, 0, 0, 0.25) 96%, transparent), var(--rise);
+      mask-composite: intersect;
+    }
+  }
+  .ep-agenda__again { right: 7%; bottom: 9%; }
 }
 
 /* --------------------------------------------------------------------------
@@ -603,7 +616,7 @@ h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any l
   pointer-events: none;
   transition: opacity 0.18s ease;
 }
-:is(.media, .pub__media).is-previewing .media__preview { opacity: 1; }
+:is(.media, .pub__media, .ep-agenda__scene).is-previewing .media__preview { opacity: 1; }
 // A film's picture answers with its clip; growing under it as well would double the edges.
 .ep-cards > li:hover .media:not([data-preview]) img { transform: scale(1.03); }
 .ep-cards .media__badge {

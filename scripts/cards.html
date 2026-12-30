@@ -1,8 +1,10 @@
 <!doctype html><meta charset="utf-8">
-<!-- Two cards of the home page that have no film to take a frame from, drawn with
-     the films' own library and light: the assistant (?c=assistant) and the
-     architecture (?c=architecture). Nothing in them is an employer's: the question
-     and the page are an example from public regulation, the building is made up.
+<!-- What the home page shows and has no film for, drawn with the films' own library
+     and light: the assistant (?c=assistant), the architecture (?c=architecture), and the
+     three of the research agenda, a training record that has to pass two checks
+     (?c=record), frames that have to pass a deadline (?c=frames) and changes that need a
+     person's yes (?c=oversight). Nothing in them is an employer's: the question and the
+     page are an example from public regulation, the building is made up.
 
      window.DRAW(t) draws the moment t of a loop of four seconds; at 0 and at 4 it is
      the picture of the card. `npm run build:og -- assistant architecture` writes the
@@ -22,6 +24,7 @@ h1{position:absolute;left:62px;top:74px;margin:0;font:600 54px/1.06 "Space Grote
 h1 b{font-weight:600;color:#7dd3fc}
 .lab{position:absolute;left:0;top:0;padding:5px 12px;border-radius:6px;background:rgba(3,8,18,.78);border:1px solid rgba(125,165,215,.3);font:500 21px/1.25 Inter;color:#e6f0fb;white-space:nowrap}
 .lab.stay{color:#ffc46b;border-color:rgba(255,180,80,.45)}.lab.go{color:#8fd8ff;border-color:rgba(110,205,255,.45)}
+.lab.no{color:#ff9dac;border-color:rgba(255,120,140,.45)}.big#c::after{background:linear-gradient(90deg,#060a13,rgba(6,10,19,0) 13%,rgba(6,10,19,0) 87%,#060a13),linear-gradient(#060a13,rgba(6,10,19,0) 17%,rgba(6,10,19,0) 80%,#060a13),radial-gradient(74% 84% at 50% 50%,rgba(6,10,19,0) 38%,rgba(6,10,19,.8))}.big .lab{padding:6px 15px 7px;border-radius:9px;font-size:33px}
 .plain .eb,.plain h1{display:none}
 </style>
 <div id="c"></div>
@@ -61,7 +64,7 @@ const sprite = (() => { const c = document.createElement('canvas'); c.width = c.
 const glow = (color, size, opacity = 1) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprite, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false })); s.scale.setScalar(size); return s; };
 const dust = (n, box, color = 0x9cc8ff) => { const p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = (rnd() - .5) * box[0]; p[i * 3 + 1] = (rnd() - .5) * box[1]; p[i * 3 + 2] = (rnd() - .5) * box[2]; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ color, size: 0.025, map: sprite, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending })); };
 
-const SCENES = { assistant, architecture };
+const SCENES = { assistant, architecture, record, frames, oversight };
 
 /* ------------------------------------------------------------------ the assistant
    A question, a wall of pages, a search that runs over all of them, and the one that
@@ -159,6 +162,119 @@ function architecture() {
     orb.rotation.set(0.25, 0.42 * turn, 0.1 * turn); core.material.opacity = 0.16 + 0.07 * Math.sin(u * Math.PI * 6);
     leds.forEach(l => { const v = Math.sin(u * Math.PI * 2 * (2 + l.k % 3) + l.k * 1.7); l.material.color.setRGB(...(v > 0.2 ? [0.9, 1.6, 2.1] : [0.12, 0.3, 0.45])); });
     place(stay, V(-2.35, -1.6, 1.0), 0, 38); place(go, V(3.3, 0.1, -0.9), 30, 62);
+  };
+}
+
+/* What the three scenes of the research agenda share: no title, larger labels (they are
+   seen beside their text, and on a phone), a floor, and a verdict that needs no words. */
+function agenda(y, strength = 0.42) {
+  root.classList.add('plain', 'big'); bloom.strength = strength; camera.fov = 32; camera.updateProjectionMatrix(); scene.fog = new THREE.Fog(0x03050a, 9, 21);
+  const grid = new THREE.GridHelper(64, 80, 0x2d5a8e, 0x1c3c61); grid.material.transparent = true; grid.material.opacity = 0.7; grid.position.y = y; scene.add(grid); scene.add(dust(300, [22, 9, 14]));
+}
+const verdict = (good, size) => {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = good ? '#a5e2ff' : '#ff6f86'; g.beginPath(); g.arc(128, 128, 116, 0, 7); g.fill();
+  g.strokeStyle = '#04101e'; g.lineWidth = 32; g.lineCap = g.lineJoin = 'round'; g.beginPath(); if (good) g.moveTo(74, 134), g.lineTo(113, 172), g.lineTo(184, 90); else g.moveTo(86, 86), g.lineTo(170, 170), g.moveTo(170, 86), g.lineTo(86, 170); g.stroke();
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthTest: false, depthWrite: false })); s.renderOrder = 9;
+  s.show = u => { s.visible = u > 0.01; s.material.opacity = clamp(u * 2); s.scale.setScalar(size * (0.6 + 0.4 * ease(u) + 0.12 * Math.sin(Math.PI * clamp(u)))); }; return s;
+};
+const show = (el, u) => { el.style.opacity = clamp(u); };
+const stand = (el, x, y, from = -50) => { el.style.transform = `translate(${x}px,${y}px) translate(${from}%,-50%)`; };   // a name that is read keeps still while the camera drifts
+const between = (t, a, b) => clamp((t - a) / (b - a));
+
+/* --------------------------------------------------------------------- the record
+   Two records of a training run, model after model. The first check replays them, and the
+   forged one gets through; the second looks for the mark that is learned inside a real run. */
+function record() {
+  agenda(-2.3); const N = 6, GAP = 1.16, MID = -0.42, ball = new THREE.IcosahedronGeometry(0.44, 1), net = new THREE.EdgesGeometry(ball, 1), gem = new THREE.OctahedronGeometry(0.2);
+  const rows = [true, false].map((real, r) => {
+    const g = new THREE.Group(); g.position.set(MID, r ? -0.92 : 1.12, 0); scene.add(g);
+    const rail = pen(0x5d8fc4, 2.4, 0.9); g.add(curve([V(-(N - 1) / 2 * GAP, 0, 0), V(0, 0, 0), V((N - 1) / 2 * GAP, 0, 0)], rail, 2));
+    const models = Array.from({ length: N }, (_, i) => {
+      const m = new THREE.Group(), wire = pen(0x8fc4f4, 1.8, 0.9), core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 1), new THREE.MeshBasicMaterial({ color: 0x071226 })), halo = glow(0x3f98f0, 1.7, 0); m.position.x = (i - (N - 1) / 2) * GAP;
+      const mark = new THREE.Mesh(gem, new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc766).multiplyScalar(1.15), transparent: true, depthTest: false })), shine = glow(0xffb84d, 1.15, 0), lines = new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(net), wire); shine.material.depthTest = false; shine.renderOrder = 2; mark.renderOrder = 3; lines.renderOrder = 4;
+      m.add(core, lines, halo, shine, mark); g.add(m); return Object.assign(m, { wire, core, halo, mark, shine, i });
+    });
+    const seal = verdict(real, 0.72); seal.position.set((N - 1) / 2 * GAP + 1.0, 0, 0); g.add(seal); return { real, g, models, seal, y: g.position.y };
+  });
+  const scan = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 4.0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color() }, o: { value: 0 } }, vertexShader: 'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 p;uniform vec3 c;uniform float o;void main(){float x=1.-p.x,e=smoothstep(0.,.14,p.y)*smoothstep(1.,.86,p.y);float edge=exp(-x*70.);gl_FragColor=vec4(c*(edge*1.6+exp(-x*5.)*.34)*e*o,1.);}' })); scan.position.set(0, 0.12, 0.6); scene.add(scan);
+  const names = [add('<div class="lab">a real training run</div>'), add('<div class="lab">a forged record</div>')], ends = [add('<div class="lab go">passes both</div>'), add('<div class="lab no">fails the second</div>')], first = add('<div class="lab go">1: does it replay?</div>'), second = add('<div class="lab stay">2: is the mark in it?</div>');
+  const BLUE = new THREE.Color(0x4db4ff), PLAIN = new THREE.Color(0x7ea9d6), RED = new THREE.Color(0xff5f78), GOLD = new THREE.Color(0xffc56b), reach = (N - 1) / 2 * GAP + 0.6;
+  return t => {
+    const turn = Math.sin(t * Math.PI / 2); camera.position.set(-0.75 + 0.35 * turn, 0.3, 9.7); camera.lookAt(0, -0.02, 0);
+    // the verdict stands; everything goes back to plain; the first check; the second; the verdict
+    const out = between(t, 0.5, 0.85), one = between(t, 0.95, 1.95), two = between(t, 2.15, 3.15), end = t < 0.85 ? 1 - out : between(t, 3.15, 3.5), x1 = lerp(-reach, reach, one), x2 = lerp(-reach, reach, two), run = one > 0 && one < 1 ? 1 : two > 0 && two < 1 ? 2 : 0;
+    rows.forEach(({ real, models, seal, y }, r) => {
+      models.forEach(m => {
+        const x = m.position.x, replayed = t < 0.85 ? 1 - out : clamp((x1 - x) / 0.3), looked = t < 0.85 ? 1 - out : clamp((x2 - x) / 0.3), grown = 0.35 + 0.65 * m.i / (N - 1), learned = real ? looked * grown : 0, wrong = real ? 0 : looked;
+        m.rotation.set(0.12, 0.16 * turn + 0.1, 0); m.wire.color.lerpColors(PLAIN, BLUE, replayed).lerp(RED, wrong).multiplyScalar(0.75 + 0.55 * Math.max(replayed, wrong)); m.halo.material.color.copy(wrong > 0.5 ? RED : BLUE); m.halo.material.opacity = 0.2 * replayed * (1 - wrong) + 0.14 * wrong;
+        m.mark.visible = learned > 0.01; m.mark.material.opacity = clamp(learned * 1.6); m.mark.scale.setScalar(0.25 + 0.95 * learned); m.mark.rotation.set(0.35, 0.8 + 0.5 * turn, 0); m.shine.material.opacity = 0.62 * learned;
+      });
+      seal.show(end); show(ends[r], end); stand(names[r], 158, r ? 328 : 92, 0); stand(ends[r], 1040, r ? 328 : 92, -100);
+    });
+    scan.position.x = MID + (run === 2 ? x2 : x1) - 0.55; scan.material.uniforms.c.value.copy(run === 2 ? GOLD : BLUE); scan.material.uniforms.o.value = run ? Math.sin(Math.PI * clamp((run === 2 ? two : one) * 1.02)) ** 0.35 : 0;
+    const on = (u) => clamp(u * 8) * clamp((1 - u) * 8); show(first, on(one)); show(second, on(two)); place(first, V(MID + lerp(-1.75, 1.75, one), -1.98, 0), 0, 0); place(second, V(MID + lerp(-1.75, 1.75, two), -1.98, 0), 0, 0);
+  };
+}
+
+/* --------------------------------------------------------------------- the frames
+   Frames on a track, and a curtain of light each has to pass in time. The AI sends an
+   answer to every one. One in eight is late: its frame goes through on the backup, and
+   the answer is thrown away. */
+function frames() {
+  agenda(-1.32, 0.4); const S = 1.35, SPEED = 2 * S, LATE = 2;
+  const rail = pen(0x6fb6ff, 2.2, 0.8); [-0.55, 0.55].forEach(z => scene.add(curve([V(-16, -1.02, z), V(0, -1.02, z), V(16, -1.02, z)], rail, 2)));
+  const shape = new THREE.BoxGeometry(0.1, 1.5, 1.3), panes = [], TAIL = 9;
+  for (let i = -8; i < 18; i++) {
+    const g = new THREE.Group(), fill = new THREE.MeshBasicMaterial({ color: 0x0e1c31, transparent: true, opacity: 0.8 }), rim = pen(0x7fb4ea, 2.2, 0.95), halo = glow(0xffffff, 2.3, 0); g.add(new THREE.Mesh(shape, fill), edges(shape, rim), halo);
+    const tail = Array.from({ length: TAIL }, (_, k) => { const s = glow(0xffffff, 0.62 - 0.045 * k, 0); s.material.depthTest = false; scene.add(s); return s; }); Object.assign(g, { i, k: ((i % 8) + 8) % 8, fill, rim, halo, tail }); scene.add(g); panes.push(g);
+  }
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 3.3), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, hit: { value: 0 }, amber: { value: 0 } }, vertexShader: 'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: 'varying vec2 p;uniform float t,hit,amber;void main(){float l=pow(.5+.5*sin(p.x*70.),6.),e=smoothstep(0.,.12,p.x)*smoothstep(1.,.88,p.x)*smoothstep(0.,.1,p.y)*smoothstep(1.,.5,p.y);float rim=smoothstep(.03,.0,min(p.x,1.-p.x))*smoothstep(1.,.55,p.y);vec3 c=mix(vec3(.40,.74,1.),vec3(1.,.62,.22),amber);gl_FragColor=vec4(c*(.07+.16*l+.34*hit)*e+c*rim*.85,1.);}' })); wall.rotation.y = Math.PI / 2; wall.position.set(0, 0.3, 0); scene.add(wall);
+  const orb = new THREE.Group(), ico = new THREE.IcosahedronGeometry(0.72, 1), HOME = V(4.15, 2.0, -1.7); orb.add(new LineSegments2(new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(ico, 1)), pen(0xa9dcff, 2, 0.95)), glow(0x3f98f0, 3.4, 0.4), glow(0xdff2ff, 0.9, 0.5)); orb.position.copy(HOME); scene.add(orb);
+  const deadline = add('<div class="lab">the deadline</div>'), ai = add('<div class="lab go">the AI</div>'), backup = add('<div class="lab stay">too late: the backup is used</div>');
+  const BLUE = new THREE.Color(0x2f9be8), AMBER = new THREE.Color(0xffa63a), DARK = new THREE.Color(0x0e1c31), LINE = new THREE.Color(0x7fb4ea), RED = new THREE.Color(0xff5f78);
+  return t => {
+    const turn = Math.sin(t * Math.PI / 2); camera.position.set(-3.9 + 0.3 * turn, 1.55, 7.9); camera.lookAt(0.72, 0.28, -0.3);
+    let hit = 0, amber = 0, seen = null;
+    panes.forEach(g => {
+      // at 0 the late frame is one place past the curtain
+      const x = (g.i - LATE) * S - t * SPEED - S * 0.98 + 0, late = g.k === LATE, at = late ? -2.1 : 1.95 + 0.45 * Math.sin(g.k * 2.4), lit = late ? clamp((0.75 - x) / 0.35) : clamp((at - x) / 0.3), color = late ? AMBER : BLUE;
+      g.position.set(x, -0.2, 0); g.fill.color.lerpColors(DARK, color, lit * 0.6); g.rim.color.lerpColors(LINE, color, lit).multiplyScalar(1 + 0.6 * lit); g.halo.material.color.copy(color); g.halo.material.opacity = (late ? 0.3 : 0.12) * lit;
+      const near = Math.exp(-((x / 0.16) ** 2)); hit += near; if (late) amber += near;
+      // its answer, from the AI to the frame; the late one turns red once its frame has gone, and dies
+      const u = 1 - (x - at) / (1.6 * SPEED), gone = late ? clamp((x - at) / 1.1) : 1;
+      g.tail.forEach((s, k) => { const v = u - k * 0.022, flying = v > 0.02 && u < 1, e = ease(v), p = HOME.clone().lerp(V(x, 0.05, 0), e); p.y += Math.sin(e * Math.PI) * 0.35; s.position.copy(p); s.material.color.copy(late && x < 0 ? RED : late ? AMBER : BLUE).lerp(new THREE.Color(0xffffff), k ? 0.12 : 0.7); s.material.opacity = flying ? (k ? 0.5 * (1 - k / TAIL) : 1) * clamp(v * 7) * gone : 0; });
+      if (late && x < 0.7 && x > -3.6) seen = g;
+    });
+    const m = wall.material.uniforms; m.t.value = t; m.hit.value = Math.min(1, hit); m.amber.value = clamp(amber); orb.rotation.set(0.2, 0.5 * turn, 0.1 * turn);
+    place(deadline, V(0, 1.98, 0), 0, -14); place(ai, HOME, 150, 0); show(backup, seen ? clamp((0.7 - seen.position.x) / 0.5) * clamp((seen.position.x + 2.9) / 0.6) : 0); if (seen) { const q = V(seen.position.x, -0.95, 0.65).project(camera); backup.style.transform = `translate(${Math.max(262, (q.x + 1) / 2 * W + 40)}px,566px) translate(-50%,-50%)`; }
+  };
+}
+
+/* ------------------------------------------------------------------ the oversight
+   What an agent wants to change comes up as a block and waits; a person approves it; and
+   it joins a chain in which every link holds the one before it. */
+function oversight() {
+  agenda(-1.25, 0.4); const STEP = V(1.92, 0, -1.2), A = V(-0.55, -0.1, 0.9), cube = new THREE.BoxGeometry(1.05, 1.05, 1.05), small = new THREE.PlaneGeometry(0.7, 0.07), blocks = [];
+  for (let i = -3; i < 8; i++) {
+    const g = new THREE.Group(), fill = new THREE.MeshBasicMaterial({ color: 0x0f2038 }), rim = pen(0x9fd4ff, 2.4, 0.95), halo = glow(0xffffff, 2.7, 0); g.add(new THREE.Mesh(cube, fill), edges(cube, rim), halo);
+    const lines = [0.24, 0.06, -0.12].map((y, k) => { const m = new THREE.Mesh(small, new THREE.MeshBasicMaterial({ color: 0x6f9ccc })); m.scale.x = [1, 0.8, 0.55][k]; m.position.set(-0.35 * (1 - m.scale.x), y, 0.531); g.add(m); return m; });
+    const tie = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x7fccff).multiplyScalar(1.25), transparent: true })); scene.add(tie); Object.assign(g, { i, fill, rim, halo, lines, tie }); scene.add(g); blocks.push(g);
+  }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.028, 12, 80), new THREE.MeshBasicMaterial({ color: 0x7fc4ff })), aura = glow(0x55b8ff, 4.2, 0), hold = new THREE.Group(), seal = verdict(true, 0.74); hold.add(ring, aura); scene.add(hold, seal);
+  const agent = add('<div class="lab stay">an agent proposes</div>'), person = add('<div class="lab">a person approves</div>'), chain = add('<div class="lab go">tampering shows</div>');
+  const AMBER = new THREE.Color(0xffa63a), BLUE = new THREE.Color(0x3aa0ee), DARK = new THREE.Color(0x0f2038), RIM = new THREE.Color(0x9fd4ff);
+  return t => {
+    const turn = Math.sin(t * Math.PI / 2), u = t / 4; camera.position.set(-2.2 + 0.3 * turn, 2.75, 8.5); camera.lookAt(-0.05, -0.08, -0.8);
+    // at 0 the block in the ring has its yes; it goes on, the next comes up, waits, and gets its own
+    const go = ease((u - 0.12) / 0.3), old = 1 - clamp((u - 0.1) / 0.08), yes = u < 0.4 ? old : clamp((u - 0.72) / 0.1);
+    blocks.forEach(g => {
+      const n = g.i + go, p = A.clone().addScaledVector(STEP, n), ok = g.i >= 0 ? 1 : g.i === -1 ? (u < 0.5 ? 0 : yes) : 0, c = ok < 0.5 ? AMBER : BLUE; g.position.copy(p); g.visible = n > -1.75 && n < 6.2;
+      g.fill.color.lerpColors(DARK, c, ok < 0.5 ? 0.2 : 0.26); g.rim.color.lerpColors(RIM, c, ok < 0.5 ? 1 : 0.35).multiplyScalar(ok < 0.5 ? 1.3 : 1.05); g.halo.material.color.copy(c); g.halo.material.opacity = ok < 0.5 ? 0.24 : 0.1; g.lines.forEach(m => m.material.color.set(ok < 0.5 ? 0xe0a964 : 0x8dbdea));
+      const held = g.i >= 1 ? 1 : g.i === 0 ? clamp((go - 0.6) / 0.35) : 0, a = p.clone().addScaledVector(STEP, 0.26), b = p.clone().addScaledVector(STEP, 0.74); g.tie.position.copy(a).lerp(b, 0.5); g.tie.scale.y = a.distanceTo(b); g.tie.quaternion.setFromUnitVectors(V(0, 1, 0), STEP.clone().normalize()); g.tie.material.opacity = held; g.tie.visible = held > 0.01 && g.visible;
+    });
+    hold.position.copy(A).add(V(0, 0.03, 0.62)); hold.lookAt(camera.position); ring.material.color.setRGB(lerp(0.4, 0.75, yes), lerp(0.6, 1.25, yes), lerp(0.85, 1.6, yes)); aura.material.opacity = 0.16 * yes; seal.position.copy(hold.position).add(V(0.74, 0.8, 0.1)); seal.show(yes);
+    stand(agent, 306, 330); stand(person, 594, 226); stand(chain, 918, 440);
   };
 }
 
