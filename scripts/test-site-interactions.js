@@ -17,7 +17,9 @@ const ROOT = path.resolve(__dirname, '..');
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setRequestInterception(true);
+    let holdScene = false;                                            // the scene's script comes late, as on a slow line
     page.on('request', request => {
+      if (holdScene && /assets\/js\/route\.js/.test(request.url())) return setTimeout(() => request.continue().catch(() => {}), 700);
       if (/googletagmanager\.com|google-analytics\.com/.test(request.url())) {
         return request.respond({ status: 200, contentType: 'application/javascript', body: '' });
       }
@@ -97,6 +99,17 @@ const ROOT = path.resolve(__dirname, '..');
     }
     checked++;
     console.log('PASS: the constellation paints on an inner page');
+
+    // Nothing on the home page may move while it opens, on a wide screen, a tablet or a phone.
+    const moved = await page.evaluateOnNewDocument(() => { window.moved = 0; new PerformanceObserver(list => list.getEntries().forEach(entry => { if (!entry.hadRecentInput) window.moved += entry.value; })).observe({ type: 'layout-shift', buffered: true }); });
+    holdScene = true;                                                 // so that the page is painted without it first
+    for (const [width, height] of [[1440, 900], [820, 1180], [390, 844]]) {
+      await page.setViewport({ width, height });
+      await go('/');
+      await new Promise(done => setTimeout(done, 1200));
+      await check(`nothing moves while the home page opens at ${width} x ${height}`, () => window.moved < 0.002);
+    }
+    holdScene = false; await page.removeScriptToEvaluateOnNewDocument(moved.identifier);
 
     // The opening of the home page: the scene paints, a route that keeps to the rule is used, one that breaks it is not.
     await go('/');

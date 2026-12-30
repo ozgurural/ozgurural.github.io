@@ -149,7 +149,8 @@
 .ep-scene__tag.is-hit { color: var(--ds-bad); }
 .ep-hero.is-on-hill { cursor: pointer; }
 // Under it, for whoever stays: what this run is about, and what the rule sees of it.
-.ep-scene__now { flex: 0 1 23.5rem; opacity: 0; &:empty { display: none; } }
+// Its room is kept from the start, or everything below would move when the script fills it.
+.ep-scene__now { flex: 0 1 23.5rem; min-height: 5.45rem; opacity: 0; @media (scripting: none) { display: none; } }
 .page__content .ep-scene__bar .ep-scene__case { min-height: 2.9em; color: var(--ds-body); opacity: 0; transition: opacity 0.4s ease; &.is-said { opacity: 1; } b { color: var(--ds-ink); font-weight: 600; } }
 .ep-scene__sees { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.9rem; margin-top: 0.4rem; > span { font-size: 0.8rem; line-height: 1.25; color: var(--ds-muted); } }
 .ep-gauge { display: block; width: 100%; height: 36px; overflow: visible;
@@ -161,7 +162,7 @@
   .g-back { stroke: var(--ds-ink); }
   .g-at { fill: var(--ds-ink); stroke: var(--ds-bg); stroke-width: 2; }
 }
-@media (min-width: 1024px) { .ep-scene__say { flex: 0 1 37rem; text-align: right; } .page__content .ep-scene__bar .ep-scene__note { margin-left: auto; } .ep-scene__more { justify-content: flex-end; } }
+@media (min-width: 1024px) { .ep-scene__say { flex: 0 1 37rem; margin-left: auto; text-align: right; } .page__content .ep-scene__bar .ep-scene__note { margin-left: auto; } .ep-scene__more { justify-content: flex-end; } }
 @media print { .ep-scene__bar { display: none; } }
 @media (hover: hover) and (min-width: 1024px) { .ep-scene.is-on ~ .ep-scene__bar { pointer-events: none; :is(p, a, button) { pointer-events: auto; } } }
 // On a phone the sentence comes before the picture, where the first screen still shows it, and the rest after it.
@@ -170,7 +171,7 @@
   .ep-scene__bar, .ep-scene__say { display: contents; }
   .page__content .ep-scene__bar :is(.ep-scene__note, .ep-scene__more), .ep-scene__now { padding-inline: var(--gutter); }
   .page__content .ep-scene__bar .ep-scene__note { grid-row: 2; margin-top: 0.7rem; }
-  .ep-scene__now { grid-row: 4; max-width: 34rem; margin-top: 0.4rem; }
+  .ep-scene__now { grid-row: 4; max-width: 34rem; min-height: 6.2rem; margin-top: 0.4rem; }
   .ep-gauge { height: 48px; }
   .page__content .ep-scene__bar .ep-scene__more { grid-row: 5; padding-bottom: 1.1rem; margin-top: 0.3rem; }
 }

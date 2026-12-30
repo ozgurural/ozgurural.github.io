@@ -31,7 +31,7 @@
   var wish = { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true };
   var gl = canvas.getContext('webgl2', wish), slow = !gl;
   if (slow) { wish.failIfMajorPerformanceCaveat = wish.antialias = false; gl = canvas.getContext('webgl2', wish); }
-  if (!gl) return;
+  if (!gl) { var room = document.querySelector('.ep-scene__now'); if (room) room.remove(); return; }
   // some browsers draw with the processor and do not say so when asked
   var card = gl.getExtension('WEBGL_debug_renderer_info');
   if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(card ? card.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) slow = true;
