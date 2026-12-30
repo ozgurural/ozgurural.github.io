@@ -300,7 +300,7 @@ const ROOT = path.resolve(__dirname, '..');
     }
 
     // The scenes of the research agenda go round by themselves, the one in the middle of the window
-    // and never two at a time, and one press stops everything on the page that moves by itself.
+    // and never two at a time, and a press on one holds it.
     await page.mouse.move(1, 1);
     const quick = await page.evaluateOnNewDocument(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.playbackRate = 3; return play.call(this); }; });
     await go('/');
@@ -320,28 +320,33 @@ const ROOT = path.resolve(__dirname, '..');
       // the still steps aside while the clip plays, or it shines through the picture's faded edges
       await page.waitForFunction(i => scenes[i].matches('.is-moving') && getComputedStyle(scenes[i].querySelector('img')).opacity === '0' && rounds[i] > 0, { timeout: 20000, polling: 25 }, i);
     }
-    await check('the scene in the middle goes round, and only that one', () => scenes.length === 3 && most === 1 && !films[0].currentTime && films[0].paused && scenes[2].querySelector('.ep-motion').getAttribute('aria-label') === 'Pause the motion');
-    await page.click('.ep-agenda > li:nth-child(3) .ep-motion');
-    const stoppedAt = await page.evaluate(() => films[2].currentTime);
-    await new Promise(done => setTimeout(done, 400));
-    await check('one press stops it where it is, and the opening with it', at => films.every(film => film.paused) && films[2].currentTime === at && scenes[2].matches('.is-previewing') && document.documentElement.getAttribute('data-motion') === 'off' && !(window.ROUTE && window.ROUTE.moving()), stoppedAt);
-    await page.evaluate(() => scenes[1].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await check('the scene in the middle goes round, and only that one', () => scenes.length === 3 && most === 1 && !films[0].currentTime && films[0].paused);
+    await page.click('.ep-agenda > li:nth-child(3) .ep-agenda__scene img');
+    const heldAt = await page.evaluate(() => films[2].currentTime);
     await new Promise(done => setTimeout(done, 500));
-    await check('and nothing starts by itself after that', () => films.every(film => film.paused));
-    await page.click('.ep-agenda > li:nth-child(2) .ep-motion');
-    await page.waitForFunction(() => scenes[1].matches('.is-moving') && !document.documentElement.hasAttribute('data-motion'), { timeout: 15000, polling: 50 });
+    await check('a press holds it where it is, and starts and opens nothing else', at => !document.querySelector('dialog[open]') && films.every(film => film.paused) && films[2].currentTime === at && scenes[2].matches('.is-previewing') && !document.documentElement.hasAttribute('data-motion'), heldAt);
+    await page.click('.ep-agenda > li:nth-child(3) .ep-agenda__scene img');
+    await page.waitForFunction(() => scenes[2].matches('.is-moving'), { timeout: 15000, polling: 50 });
     checked++;
-    console.log('PASS: until the button starts it again');
+    console.log('PASS: and another lets it go on');
+    // the mark in the opening stops everything on the page that moves by itself
+    await page.mouse.move(1, 1);
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-    if (await page.evaluate(() => !document.querySelector('.ep-hero .ep-motion').hidden)) {
-      await page.waitForFunction(() => window.ROUTE.moving(), { timeout: 15000, polling: 50 });
-      await page.click('.ep-hero .ep-motion');
-      await check('the opening has the same button', () => !window.ROUTE.moving() && document.querySelector('.ep-hero .ep-motion').getAttribute('aria-label') === 'Play');
-      await page.click('.ep-hero .ep-motion');
-      await page.waitForFunction(() => window.ROUTE.moving(), { timeout: 15000, polling: 50 });
-      checked++;
-      console.log('PASS: and goes on when it is pressed again');
-    }
+    await new Promise(done => setTimeout(done, 400));
+    const mapMoved = await page.evaluate(() => !!window.ROUTE && window.ROUTE.moving());
+    await page.click('.ep-hero .ep-motion');
+    await page.mouse.move(1, 1);
+    await page.evaluate(() => scenes[1].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await new Promise(done => setTimeout(done, 700));
+    await check('the mark in the opening stops everything that moves by itself', () => films.every(film => film.paused) && document.querySelector('.ep-hero .ep-motion').getAttribute('aria-label') === 'Play' && !(window.ROUTE && window.ROUTE.moving()));
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    await page.click('.ep-hero .ep-motion');
+    await page.mouse.move(1, 1);
+    if (mapMoved) await page.waitForFunction(() => window.ROUTE.moving(), { timeout: 15000, polling: 50 });
+    await page.evaluate(() => scenes[1].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForFunction(() => scenes[1].matches('.is-moving'), { timeout: 15000, polling: 50 });
+    checked++;
+    console.log('PASS: and starts it again');
     await page.removeScriptToEvaluateOnNewDocument(quick.identifier);
 
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
@@ -349,10 +354,10 @@ const ROOT = path.resolve(__dirname, '..');
     await page.evaluate(() => document.querySelector('.ep-agenda__scene').scrollIntoView({ block: 'center', behavior: 'instant' }));
     await new Promise(done => setTimeout(done, 700));
     await check('a visitor who asked for less motion is shown the pictures', () => [...document.querySelectorAll('[data-preview] video')].every(clip => clip.paused && !clip.currentTime) && document.querySelector('.ep-hero .ep-motion').hidden);
-    await page.click('.ep-agenda__scene .ep-motion');
+    await page.click('.ep-agenda__scene img');
     await page.waitForFunction(() => document.querySelector('.ep-agenda__scene').matches('.is-moving'), { timeout: 15000, polling: 100 });
     checked++;
-    console.log('PASS: and the button plays a scene for them all the same');
+    console.log('PASS: and a press plays a scene for them all the same');
 
     await go('/essays/');
     await check('essay contents links reach all five essays', () => {

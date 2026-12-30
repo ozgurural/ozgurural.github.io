@@ -599,7 +599,7 @@
   function tick(ms) {
     frame = 0; if (stopped()) return; var dt = Math.min(0.1, (ms - last) / 1000 || 0.016); last = ms; clock += dt;
     // a weak graphics card gets a coarser picture, and one that still cannot follow gets a still one
-    pace += (dt - pace) * 0.08; if (++frames > 50 && pace > 0.045) { frames = 0; pace = 0.016; if (coarse > 0.4) { coarse *= 0.65; fit(); } else { slow = true; still(); if (again) again.hidden = true; if (motion) motion.hidden = true; return; } }
+    pace += (dt - pace) * 0.08; if (++frames > 50 && pace > 0.045) { frames = 0; pace = 0.016; if (coarse > 0.4) { coarse *= 0.65; fit(); } else { slow = true; still(); if (again) again.hidden = true; return; } }
     look[0] += (aim[0] - look[0]) * Math.min(1, dt * 2.4); look[1] += (aim[1] - look[1]) * Math.min(1, dt * 2.4);
     var g = touch.want ? under(touch.x, touch.y) : null;
     if (touch.want) { if (g) touch.h += (height(g[0], g[1]) - touch.h) * Math.min(1, dt * 14); touch.want = g ? 1 : 0.001; }

@@ -79,11 +79,10 @@
     window.dispatchEvent(new Event('motionchange'));
   };
   var MOTION = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-pause" d="M8 6h2.6v12H8zM13.4 6H16v12h-2.6z"/><path class="is-play" d="M8.8 5.8v12.4L18.4 12z"/></svg>';
-  var sayMotion = function (button, on) { button.setAttribute('aria-label', on ? 'Pause the motion' : 'Play'); };
   all('.ep-scene__more .ep-motion').forEach(function (button) {
     button.innerHTML = MOTION;
     button.addEventListener('click', function () { setMotion(!moving()); });
-    var say = function () { sayMotion(button, moving()); };
+    var say = function () { button.setAttribute('aria-label', moving() ? 'Pause the motion' : 'Play'); };
     window.addEventListener('motionchange', say);
     say();
   });
@@ -96,20 +95,19 @@
      nothing: it has to stay for a moment.
      The scenes of the agenda and the leading card (data-preview="self"), and every card
      where there is no pointer to rest, move by themselves: the one nearest to the middle
-     of the window, for as long as it is there, and never two at a time. A visitor who
-     asked for less motion or less data, and a phone that saves its battery, start one
-     with its button. */
+     of the window, for as long as it is there, and never two at a time. A press on a
+     scene holds it, and another lets it go on; that is also how a visitor who asked for
+     less motion or less data starts one, and a phone that saves its battery. */
   var saveData = navigator.connection && navigator.connection.saveData;
   var pointer = window.matchMedia('(hover: hover)').matches;
   var held = reducedMotion.matches || !!saveData;             // no clip starts by itself
   var clips = all('[data-preview]').map(function (media) {
     return { media: media, video: media.querySelector('.media__preview'), self: !pointer || media.getAttribute('data-preview') === 'self' };
   }).filter(function (clip) { return clip.video; });
-  var turn = null, pointed = null, chosen = null, seen = [];  // what plays, what the pointer is on, what a button started, what is in the window
+  var turn = null, pointed = null, chosen = null, seen = [];  // what plays, what the pointer is on, what a press started, what is in the window
   var hold = function (clip) {                                // stops where it is
     clip.video.pause();
     clip.media.classList.remove('is-moving');
-    if (clip.button) sayMotion(clip.button, false);
   };
   var rest = function (clip) {                                // and goes back to its picture
     hold(clip);
@@ -120,38 +118,34 @@
     clip.video.play().then(function () {
       if (turn !== clip) return;
       clip.media.classList.add('is-previewing', 'is-moving');
-      if (clip.button) sayMotion(clip.button, true);
     }, function (error) {
       if (turn === clip && error.name === 'NotAllowedError') { turn = null; held = true; }
     });
   };
   var choose = function () {
-    var best = pointed || chosen, middle = window.innerHeight / 2, least = 1e9;
-    if (best && best.self && !moving()) best = null;
+    var best = pointed && (moving() || !pointed.self) ? pointed : chosen, middle = window.innerHeight / 2, least = 1e9;
     if (!best && moving() && !held) seen.forEach(function (clip) {
       var box = clip.media.getBoundingClientRect(), far = Math.abs(box.top + box.height / 2 - middle) - (clip === turn ? 60 : 0);
       if (far < least) { least = far; best = clip; }
     });
+    if (best && best.stopped) best = null;
     if (best === turn) return;
-    if (turn) (moving() ? rest : hold)(turn);
+    if (turn) (turn.stopped || !moving() ? hold : rest)(turn);
     turn = best;
     if (!turn) return;
     clips.forEach(function (clip) { if (clip !== turn && clip.media.classList.contains('is-previewing')) rest(clip); });
     play(turn);
   };
   window.addEventListener('motionchange', choose);
+  if (!held && clips.some(function (clip) { return clip.self; })) all('.ep-scene__more .ep-motion').forEach(function (button) { button.hidden = false; });
 
   clips.forEach(function (clip) {
-    if (!clip.media.closest('a')) {                           // a card is a link, and a link holds no button
-      clip.button = make('button', { type: 'button', 'class': 'ep-motion' }, MOTION);
-      sayMotion(clip.button, false);
-      clip.button.addEventListener('click', function () {
-        if (clip.media.classList.contains('is-moving')) { chosen = null; setMotion(false); return; }
-        chosen = clip;
-        if (moving()) choose(); else setMotion(true);
-      });
-      clip.media.appendChild(clip.button);
-    }
+    var scene = !clip.media.closest('a');                     // a card is a link: a press on it opens its page
+    if (scene) clip.media.addEventListener('click', function () {
+      clip.stopped = clip.media.classList.contains('is-moving');
+      chosen = clip.stopped ? null : clip;
+      choose();
+    });
     if (reducedMotion.matches || saveData || !pointer) return;
     var wait;
     var start = function () { clearTimeout(wait); wait = setTimeout(function () { pointed = clip; choose(); }, 120); };
@@ -159,7 +153,7 @@
     var card = clip.media.closest('.ep-cards > li') || clip.media;
     card.addEventListener('mouseenter', start);
     card.addEventListener('mouseleave', stop);
-    if (clip.button) return;                                  // it is there for the keyboard
+    if (scene) return;
     card.addEventListener('focusin', start);
     card.addEventListener('focusout', function (event) { if (!card.contains(event.relatedTarget)) stop(); });
   });
@@ -172,7 +166,9 @@
         if (share < 0.35) {
           if (at >= 0) seen.splice(at, 1);
           if (chosen === clip) chosen = null;
-          if (turn !== clip && clip.media.classList.contains('is-previewing')) rest(clip);
+          if (turn === clip) turn = null;
+          clip.stopped = false;
+          if (clip.media.classList.contains('is-previewing')) rest(clip);
         }
       });
       choose();
@@ -265,10 +261,11 @@
 
   /* -------------------------------------------------------------- image zoom
      A native modal dialog makes the page behind it inert and handles Escape.
-     Zoom is announced only where it exists. */
+     Zoom is announced only where it exists. A scene of the agenda has none: a press
+     on it holds it. */
   if (typeof HTMLDialogElement !== 'undefined') {
     all('.page__content img').forEach(function (img) {
-      if (img.matches('a img, .no-lightbox, [alt=""], [role="button"]') || img.getBoundingClientRect().width < 100) return;
+      if (img.matches('a img, .ep-agenda__scene img, .no-lightbox, [alt=""], [role="button"]') || img.getBoundingClientRect().width < 100) return;
       img.classList.add('ep-zoomable');
       img.setAttribute('role', 'button');
       img.setAttribute('aria-haspopup', 'dialog');

@@ -319,7 +319,8 @@
    Research agenda: three questions, each beside a scene that shows it. The
    scenes have no frame: their edges fade into the dark they stand on, and on a
    phone they run from one side of the glass to the other. The scene nearest to
-   the middle of the window goes round for as long as it is there (_main.js).
+   the middle of the window goes round for as long as it is there, and a press
+   on it holds it (_main.js).
    -------------------------------------------------------------------------- */
 .ep-stage { padding-top: clamp(3rem, 6vw, 5.25rem); padding-bottom: clamp(3rem, 6vw, 5.25rem); background: var(--ds-bg); }
 .page__content .ep-stage > h2 { font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.85rem); }
@@ -334,6 +335,7 @@
 .ep-agenda > li { margin: 0; }
 .ep-agenda__scene {
   position: relative;
+  cursor: pointer;
   aspect-ratio: 1200 / 630;
   margin: 0 calc(var(--gutter) * -1) 1.1rem;
   > :is(img, video) {
@@ -371,14 +373,13 @@
   background: none;
   color: var(--ds-muted);
   cursor: pointer;
-  &[hidden] { display: none; }
+  &[hidden] { visibility: hidden; }                // its room is kept, or the links beside it would move when it comes
   svg { display: block; width: 1.35rem; height: 1.35rem; fill: currentColor; }
   .is-pause { display: none; }
   @media (hover: hover) { &:hover { color: var(--ds-ink); } }
 }
-:is(.is-moving > .ep-motion, :root:not([data-motion="off"]) .ep-scene__more .ep-motion) { .is-pause { display: inline; } .is-play { display: none; } }
-// on the line under the picture, clear of what it shows; on a wide page there is room in its corner
-.ep-agenda__scene > .ep-motion { position: absolute; right: calc(var(--gutter) - 0.45rem); bottom: -2.85rem; }
+:root:not([data-motion="off"]) .ep-motion { .is-pause { display: inline; } .is-play { display: none; } }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .ep-motion { display: none; } }
 @media (min-width: 1000px) {
   .ep-agenda > li { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); column-gap: clamp(1.25rem, 2.6vw, 2.5rem); align-items: center; }
   .ep-agenda__scene {
@@ -390,7 +391,6 @@
       mask-composite: intersect;
     }
   }
-  .ep-agenda__scene > .ep-motion { right: 7%; bottom: 9%; background: rgba(6, 10, 19, 0.5); }
 }
 
 /* --------------------------------------------------------------------------
