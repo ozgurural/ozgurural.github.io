@@ -213,6 +213,10 @@ scenes['note-three']=()=>{base();const X=[215,600,985];X.forEach(x=>glow(x,315,2
   [408,792].forEach(x=>line([x,150],[x,480],1.4,BL,.18))};
 // twenty ratings, and the four that came with a reason
 scenes['note-ratings']=()=>{base();const on=new Set([3,7,12,18]);for(let i=0;i<20;i++){const x=158+(i%7)*130,y=96+Math.floor(i/7)*156,k=on.has(i);if(k)glow(x+46,y+58,110,CY,.42);box(x,y,92,116,16,{fill:k?'#10304a':'#0b172b',rgb:k?'125,211,252':BL,a:k?1:.32,lw:k?3.6:2.2});if(k)[30,54,78].forEach((d,j)=>line([x+20,y+d],[x+(j===2?52:72),y+d],7,'214,240,255',.95));else dot(x+46,y+58,9,'90,120,165',.9)}};
+// sixty frames to a square, on the busy computer: every one late and empty, or on time and solid, with what ran on the backup
+scenes['note-frames']=()=>{base();glow(314,315,380,RO,.17);glow(886,315,400,CY,.26);const lay=(x0,f)=>{for(let i=0;i<60;i++)f(i,x0+(i%10)*53,160+Math.floor(i/10)*53)};
+ lay(54,(i,x,y)=>box(x,y,44,44,9,{fill:'#1d0d17',rgb:RO,a:.95,lw:2.8}));
+ lay(625,(i,x,y)=>{box(x,y,44,44,9,{fill:'#2aa7e0',rgb:'186,230,253',a:.9,lw:2});const part=i===23?1:i===46?.47:0;if(part){g.save();g.beginPath();g.roundRect(x,y,44,44,9);g.clip();g.fillStyle='#fbbf24';g.fillRect(x,y,44*part,44);g.restore();if(part===1){g.beginPath();g.roundRect(x,y,44,44,9);g.strokeStyle='#fde68a';g.lineWidth=2;g.stroke()}}})};
 // 700 characters of 1,500: the part of the passage the model had read
 scenes['note-passage']=()=>{base();const L=[.98,.94,1,.9,.96,.62,.99,.92,.97,.93,1,.88,.95,.48],T=L.reduce((a,b)=>a+b),R0=T*700/1500;let u=0;box(170,50,860,530,22,{fill:'rgba(10,22,42,.85)',a:.3});L.forEach((w,i)=>{const y=96+i*34,full=w*770,k=Math.max(0,Math.min(w,R0-u))*770;line([215,y],[215+full,y],13,'70,96,136',.62);if(k>4)line([215,y],[215+k,y],13,'125,211,252',1,9);u+=w})};
 // a caliper on the trace, set once against the paper's own grid

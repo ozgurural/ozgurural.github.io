@@ -17,7 +17,7 @@ const puppeteer = require('puppeteer');
   await page.goto((process.env.FILM_BASE || 'http://localhost:4000') + '/', { waitUntil: 'networkidle2' });
   // the words of a card are read at a third of its size: the name, what he does, and no buttons
   await page.addStyleTag({ content: `
-    .masthead, .ep-hero__lede, .ep-hero__cta, .ep-hero__links, .ep-scene__bar { display: none !important; }
+    .masthead, .ep-hero__lede, .ep-hero__cta, .ep-hero__links, .ep-scene__bar, .ep-scene__tag { display: none !important; }
     body { padding-top: 0 !important; }
     .ep-hero { min-height: 630px !important; height: 630px; padding-top: 52px !important; --gutter: 64px !important; }
     .ep-hero__in { grid-template-columns: minmax(0, 1fr) 268px !important; column-gap: 40px !important; }

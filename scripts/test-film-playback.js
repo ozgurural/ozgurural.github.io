@@ -136,6 +136,9 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.deepEqual(errors, [], 'uncaught player errors');
     console.log(`${slugs.length}/${slugs.length} players passed.`);
   } finally {
-    await browser.close();
+    // now and then Chrome does not answer its last request, and a run that had passed waited minutes for it
+    const browserProcess = browser.process();
+    await Promise.race([browser.close(), new Promise(done => setTimeout(done, 8000).unref())]);
+    if (browserProcess && browserProcess.exitCode === null) browserProcess.kill('SIGKILL');
   }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => process.exit());

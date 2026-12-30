@@ -6,7 +6,7 @@ header:
   og_image: "talks/2026-11-who-trained-this-model-share.jpg"
 ---
 
-<p class="ep-lead">My latest talk, with its slides. The same work is explained in short narrated films in the <a href="/lab/">Research Lab</a>.</p>
+<p class="ep-lead">Talks on my research, with their slides or a recording. The same work is explained in short narrated films in the <a href="/lab/">Research Lab</a>.</p>
 
 ## Who Trained This Model? Securing <span class="nobr">Proof-of-Learning</span> with Model Watermarking
 
@@ -22,3 +22,11 @@ In this talk I present my doctoral work, published in IEEE Access in 2024 and 20
 - **Papers:** [Enhancing Security of Proof-of-Learning Against Spoofing Attacks Using Feature-Based Model Watermarking](/publication/2024-ieee-access-watermarking) (IEEE Access, 2024); [SecurePoL: Integration of Watermarking With Proof-of-Learning to Enhance Security Against Spoofing Attacks](/publication/2025-secureproofoflearning) (IEEE Access, 2025); the [doctoral dissertation](/publication/2025-dissertation) (Embry-Riddle, 2025).
 - **Code:** [github.com/ozgurural/SecurePoL-with-Watermarking](https://github.com/ozgurural/SecurePoL-with-Watermarking).
 - **The same work as a film:** [SecurePoL: proving how a model was trained](/lab/training-fingerprint/), a two-minute narrated explainer, with a technical version below it.
+
+## Automatic Detection of Cyber Security Events from Turkish Twitter Stream and Newspaper Data
+
+**ICISSP 2021, International Conference on Information Systems Security and Privacy** · February 2021 · conference talk
+
+The talk on the paper I wrote with Prof. Cengiz Acartürk: how to find rare security events in Turkish posts and news without a labelled corpus, and why the false-alarm rate decides whether anybody keeps using such a detector.
+
+There is a [recording on YouTube](https://www.youtube.com/watch?v=MTFimNPxAKw&t=25s), and a short note on [the two points that drew the most discussion](/posts/2021/02/icissp-presentation/). The [paper](/publication/AutomaticDetectionCyberSecurity) is in the proceedings, and a [two-minute film](/lab/cyber-events/) explains the same work.

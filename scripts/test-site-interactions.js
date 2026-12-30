@@ -108,18 +108,25 @@ const ROOT = path.resolve(__dirname, '..');
         x.drawImage(document.querySelector('.ep-scene canvas'), 0, 0, 48, 48);
         return x.getImageData(0, 0, 48, 48).data.filter((v, i) => i % 4 === 3 && v > 0).length > 400;
       });
-      await check('a route that keeps to the rule is used', () => /so it is used/.test(window.ROUTE.at(-1, false)));
-      await check('a route that breaks the rule is dropped for the backup', () => /backup/.test(window.ROUTE.at(-1, true)));
+      await check('a route that keeps to the rule is used', () => window.ROUTE.at(-1, false) === 'AI’s route: in use | Off limits' || window.ROUTE.at(-1, false) === 'AI’s route: in use');
+      await check('a route that breaks the rule is dropped for the backup', () => window.ROUTE.at(-1, true) === 'AI’s route: dropped | Off limits | Backup: in use');
       // the backup must never break the rule itself, at any size the page is seen at
       for (const [width, height] of [[390, 844], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]]) {
         await page.setViewport({ width, height });
         await page.waitForFunction(w => Math.abs(document.querySelector('.ep-scene canvas').clientWidth - w) < 20, {}, width);
-        await check(`every route that is used keeps to the rule at ${width} x ${height}`, () => { const all = window.ROUTE.all(); return all.length === 5 && all.every(r => r.clear) && !all[0].dropped && all[1].dropped; });
+        await check(`every route that is used keeps to the rule at ${width} x ${height}`, () => { const all = window.ROUTE.all(); return all.length === 5 && all.every(r => r.clear) && all[0].dropped && !all[1].dropped; });
+        // a visitor looks at an opening for a few seconds, so its first route has to say everything by then
+        await check(`the story is told within five seconds, with its three labels, at ${width} x ${height}`, () => { window.ROUTE.at(0, true); return window.ROUTE.told() <= 5 && window.ROUTE.labels().length === 3; });
+        await check(`labels keep clear of each other, of the words and of the edge at ${width} x ${height}`, () => {
+          const box = document.querySelector('.ep-scene').getBoundingClientRect(), apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+          const words = [...document.querySelectorAll('.ep-hero__in > *, .ep-scene__note, .ep-scene__more')].map(e => e.getBoundingClientRect()).map(r => ({ left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top }));
+          return window.ROUTE.all().every(({ labels }) => labels.every((a, i) => a.left >= 0 && a.right <= box.width && a.top >= 0 && a.bottom <= box.height && labels.every((b, j) => i === j || apart(a, b)) && words.every(w => apart(a, w))));
+        });
       }
       await page.setViewport({ width: 390, height: 844 });
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await go('/');
-      await check('less motion gives one still picture and no button to start it', () => document.querySelector('.ep-scene.is-on') && document.querySelector('.ep-scene__again').hidden && /backup/.test(document.querySelector('.ep-scene__note').textContent));
+      await check('less motion gives one still picture and no button to start it', () => document.querySelector('.ep-scene.is-on') && document.querySelector('.ep-scene__again').hidden && [...document.querySelectorAll('.ep-scene__tag')].filter(e => +e.style.opacity > 0.9).map(e => e.textContent).join(' | ') === 'AI’s route: dropped | Off limits | Backup: in use');
       await page.emulateMediaFeatures([]);
       await go('/');
     } else console.log('SKIP: no WebGL2 here, so the home page is without its scene');
@@ -332,6 +339,9 @@ const ROOT = path.resolve(__dirname, '..');
     assert.deepEqual(errors, [], 'uncaught browser errors');
     console.log(`${checked} interaction checks passed; no uncaught browser errors.`);
   } finally {
-    await browser.close();
+    // now and then Chrome does not answer its last request, and a run that had passed waited minutes for it
+    const browserProcess = browser.process();
+    await Promise.race([browser.close(), new Promise(done => setTimeout(done, 8000).unref())]);
+    if (browserProcess && browserProcess.exitCode === null) browserProcess.kill('SIGKILL');
   }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => process.exit());

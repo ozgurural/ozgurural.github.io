@@ -1,0 +1,28 @@
+10 layers, 41.9 million weights, 168 million multiply-adds per answer
+20 s per case, frame 16.67 ms, answers up to 50 ms old, 8 threads of other work
+
+run design priority  machine frames | model ms: median   mean    99%    max | late frames  in a row  worst frame | backup  answer age: median   99%
+  1 waits  ordinary  quiet     1200 |             8.46   8.49   8.99   9.31 |           0         0        11.65 |      0                0.00   0.00
+  1 never  ordinary  quiet     1200 |             8.36   8.39   8.85  12.76 |           0         0         4.92 |      0               12.41  16.69
+  1 waits  real-time quiet     1200 |             8.46   8.47   8.72   8.95 |           0         0         9.96 |      0                0.00   0.00
+  1 never  real-time quiet     1200 |             8.39   8.44   8.97  24.00 |           0         0         1.01 |      0               12.38  17.01
+  1 waits  ordinary  busy      1200 |            21.08  21.69  39.38  91.23 |        1200      1200      7979.38 |      0                0.00   0.00
+  1 never  ordinary  busy      1200 |            18.43  18.53  33.87  40.55 |           0         0         9.10 |     13               28.17  48.19
+  1 waits  real-time busy      1200 |            10.56  10.57  11.26  11.73 |           0         0        12.73 |      0                0.00   0.00
+  1 never  real-time busy      1200 |            19.04  19.81  38.40  55.89 |           0         0         1.02 |     48               29.33  49.17
+  2 waits  ordinary  quiet     1200 |             8.42   8.43   8.56   9.01 |           0         0        11.47 |      0                0.00   0.00
+  2 never  ordinary  quiet     1200 |             8.35   8.38   8.76  11.09 |           0         0         4.92 |      0               12.64  16.69
+  2 waits  real-time quiet     1200 |             8.52   8.52   8.74   8.86 |           0         0         9.87 |      0                0.00   0.00
+  2 never  real-time quiet     1200 |             8.35   8.39   8.64  28.58 |           0         0         1.01 |      0               13.94  16.61
+  2 waits  ordinary  busy      1200 |            19.18  19.80  38.80  52.48 |        1200      1200      5484.47 |      0                0.00   0.00
+  2 never  ordinary  busy      1200 |            18.66  19.09  36.76  46.53 |           0         0         8.61 |     31               28.78  48.46
+  2 waits  real-time busy      1200 |            10.69  10.72  11.21  11.54 |           0         0        12.55 |      0                0.00   0.00
+  2 never  real-time busy      1200 |            18.68  19.17  34.94  46.22 |           0         0         1.01 |     38               29.12  48.14
+  3 waits  ordinary  quiet     1200 |             8.47   8.51   8.90  15.83 |           2         2        18.28 |      0                0.00   0.00
+  3 never  ordinary  quiet     1200 |             8.34   8.36   8.78  13.33 |           0         0         4.89 |      0               13.99  16.66
+  3 waits  real-time quiet     1200 |             8.39   8.40   8.55   9.09 |           0         0        10.10 |      0                0.00   0.00
+  3 never  real-time quiet     1200 |             8.36   8.38   8.67  13.52 |           0         0         1.01 |      0               12.88  16.67
+  3 waits  ordinary  busy      1200 |            19.28  20.14  38.30  98.75 |        1200      1200      5955.86 |      0                0.00   0.00
+  3 never  ordinary  busy      1200 |            18.70  19.09  37.13  60.34 |           2         2        36.92 |     44               28.74  48.94
+  3 waits  real-time busy      1200 |            10.66  10.68  11.79  12.55 |           0         0        13.56 |      0                0.00   0.00
+  3 never  real-time busy      1200 |            18.70  19.70  37.80  76.43 |           0         0         1.01 |     53               28.64  48.82

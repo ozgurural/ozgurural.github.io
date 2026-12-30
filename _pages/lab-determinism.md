@@ -55,6 +55,9 @@ header:
     <p>A zero miss count here follows from the chosen execution costs and isolation assumptions. It is not a worst-case timing proof. All traces are deterministic and use the same model as the animation. Inspect the <a href="https://github.com/ozgurural/ozgurural.github.io/blob/master/assets/js/lab-deadline-model.js">model source</a> and its <a href="https://github.com/ozgurural/ozgurural.github.io/blob/master/scripts/test-deadline-model.js">executable checks</a>.</p>
   </details>
 
+  <h2>The same two designs on a real machine</h2>
+  <p>The numbers above are chosen. I also wrote both designs as a program and timed them on a laptop, with a neural network that needs half a frame. Beside other work the loop that waits was late in every frame, and the loop that never waits in two of 3,600: <a href="/posts/2026/12/half-a-frame/">the measurement, and what priority changes</a>.</p>
+
   <h2>What recent AI work makes worth exploring</h2>
   <p><strong>Keep moving while inference runs.</strong> Physical Intelligence's <a href="https://www.pi.website/research/real_time_chunking">Real-Time Action Chunking</a> studies asynchronous generation of action sequences and continuity between them. It addresses the harder question of compatible actions during motion. The simple freshness checks in this lab do not implement that algorithm.</p>
   <p><strong>Move inference closer to execution.</strong> <a href="https://deepmind.google/blog/gemini-robotics-on-device-brings-ai-to-local-robotic-devices/">Gemini Robotics On-Device</a> explores local execution to address latency and connectivity, and describes integration with low-level safety controllers. Local inference can remove a network dependency; it still needs timing and resource analysis.</p>

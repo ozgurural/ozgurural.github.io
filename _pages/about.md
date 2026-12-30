@@ -55,9 +55,8 @@ redirect_from:
     </ul>
   </div>
   <div class="ep-scene__bar">
-    <p class="ep-scene__note" aria-hidden="true"></p>
+    <p class="ep-scene__note">Trustworthy AI, on a map: the AI proposes a route, a fixed rule checks it, and a backup takes over when the rule says no.<span class="sr-only"> The map is an illustration on made-up ground.</span></p>
     <p class="ep-scene__more"><a href="/lab/determinism/">The idea as a short film</a> <button type="button" class="ep-scene__again">Try another route</button></p>
-    <p class="sr-only">Illustration on made-up ground: an AI proposes a route, a fixed rule checks every point of it before it is used, and a route that breaks the rule is dropped for a backup that needs no AI.</p>
   </div>
 </section>
 
@@ -117,7 +116,7 @@ redirect_from:
     <span class="ep-agenda__status">Open direction · Not yet published</span>
     <h3>AI inside real-time, safety-critical loops</h3>
     <p>A Level D flight simulator has to respond to the pilot within 150 milliseconds, a limit its qualification tests check, and to finish sixty frames a second for hours. A learned model could make it more realistic, but how long that model takes can depend on the input and on whatever shares the processor.</p>
-    <p class="ep-agenda__done">I have written real-time software for UAV mission control at STM and for Level D simulators at Avion. My position: a model belongs in the loop only if every frame still arrives on time. <a href="/lab/level-d-60hz/">The argument, as a film</a> · <a href="/lab/determinism/">an experiment you can run</a>: a controller that waits for the model against one that never does.</p>
+    <p class="ep-agenda__done">I have written real-time software for UAV mission control at STM and for Level D simulators at Avion. My position: a model belongs in the loop only if every frame still arrives on time. <a href="/lab/level-d-60hz/">The argument, as a film</a> · <a href="/lab/determinism/">an experiment you can run</a>: a controller that waits for the model against one that never does · <a href="/posts/2026/12/half-a-frame/">both timed on a real machine</a>.</p>
   </li>
   <li>
     <span class="ep-agenda__status">In industry · Avion, 2026</span>

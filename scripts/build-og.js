@@ -6,6 +6,7 @@
  *   npm run build:og                      every card, and the drawings
  *   npm run build:og -- lab blog          only these cards
  *   npm run build:og -- covers            only the drawings in covers.html
+ *   npm run build:og -- note-frames       only this drawing
  *
  * Needs the dev server (FILM_BASE, default http://localhost:4000), because the
  * art is the work itself: a frame of a film with its type hidden, taken by
@@ -58,6 +59,7 @@ const CARDS = [
   { key: 'half-a-passage', eyebrow: 'Field note', title: 'The embedding| model read| *less than half*', sub: 'How I found it, and a check to run on your own.', art: { draw: 'passage' } },
   { key: 'two-weights', eyebrow: 'Field note', title: 'Two weights| carried the| *signature*', sub: 'Twenty broke the model.', art: { film: 'watermark', t: 48, x: 40, y: 60, s: 1.2 } },
   { key: 'twenty-ratings', eyebrow: 'Field note', title: 'Of the first| twenty ratings,| *four said why*', sub: 'What feedback on a RAG assistant was worth.', art: { draw: 'ratings' } },
+  { key: 'half-a-frame', eyebrow: 'Field note', title: 'Half a frame| when quiet,| *late when busy*', sub: 'An AI in a loop that has to finish sixty times a second, timed.', art: { draw: 'frames' } },
   { key: 'ekg-measurement', eyebrow: 'Field note', title: 'Measuring an| *EKG* from| its image', sub: 'A small tool for a cardiologist.', art: { draw: 'ekg' } },
 ];
 
@@ -79,6 +81,10 @@ const DRAW = {
     const x = 720 + (i % 5) * 88, y = 92 + Math.floor(i / 5) * 112, on = [3, 7, 11, 17].includes(i);
     return `<rect x="${x}" y="${y}" width="70" height="86" rx="12" fill="${on ? '#0f2a3f' : '#0b1526'}" stroke="${on ? '#6fd3ff' : '#2b3c58'}" stroke-width="${on ? 3.5 : 2}" ${on ? glow : ''}/>` +
       (on ? `<path d="M${x + 16} ${y + 26}h38M${x + 16} ${y + 43}h38M${x + 16} ${y + 60}h22" stroke="#bfe8ff" stroke-width="6" stroke-linecap="round"/>` : `<circle cx="${x + 35}" cy="${y + 43}" r="7" fill="#3a5072"/>`);
+  }).join(''),
+  frames: () => Array.from({ length: 80 }, (_, i) => { // one design late in every frame, the other on time but for its backup
+    const top = i < 40, k = top ? i : i - 40, x = 700 + (k % 8) * 58, y = (top ? 62 : 328) + Math.floor(k / 8) * 46;
+    return `<rect x="${x}" y="${y}" width="46" height="34" rx="8" fill="${top ? '#1d0d17' : k === 13 ? '#fbbf24' : '#2aa7e0'}" stroke="${top ? '#fb7185' : k === 13 ? '#fde68a' : '#bae6fd'}" stroke-width="2.6"/>`;
   }).join(''),
   proxy: () => { const c = [[720, 170], [690, 285], [720, 400]];
     return c.map(([x, y]) => `<path d="M${x + 22} ${y}C${x + 90} ${y} 800 285 868 285" fill="none" stroke="#6fd3ff" stroke-opacity=".55" stroke-width="3"/><circle cx="${x}" cy="${y}" r="17" fill="#6fd3ff" ${glow}/>`).join('') +
@@ -110,10 +116,12 @@ const COVERS = {
   'fig-dlp': { card: 'work-dlp' }, 'fig-gateway': { card: 'work-gateway' },
   // /blog/
   'note-weights': { card: 'note-weights' }, 'note-three': { card: 'note-three', large: true }, 'note-ratings': { card: 'note-ratings', large: true },
+  'note-frames': { card: 'note-frames', large: true },
   'note-passage': { card: 'note-passage', large: true }, 'note-ekg': { card: 'note-ekg', large: true }, 'note-sailing': { card: 'note-sailing' },
 };
-async function covers(browser) {
+async function covers(browser, names) {
   for (const [key, out] of Object.entries(COVERS)) {
+    if (names.length && !names.includes(key)) continue;
     const p = await browser.newPage();
     for (const [file, type, scale, quality, y = 0, height = 630] of [[out.card && `images/cards/${out.card}.webp`, 'webp', 640 / 1200, 84], [out.og && `images/lab-og/${out.og}.jpg`, 'jpeg', 1, 86], [out.wide && `images/cards/${out.wide}.webp`, 'webp', 1.4, 82, 46, 504], [out.large && `images/cards/${out.card}-large.webp`, 'webp', 1.3, 82]]) {
       if (!file) continue;
@@ -158,10 +166,11 @@ function html(c, art) {
 (async () => {
   const only = process.argv.slice(2);
   const cards = CARDS.filter(c => !only.length || only.includes(c.key));
-  if (!cards.length && !only.includes('covers')) throw new Error('no such card: ' + only.join(', '));
+  const drawings = only.filter(k => COVERS[k]);
+  if (!cards.length && !only.includes('covers') && !drawings.length) throw new Error('no such card: ' + only.join(', '));
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await puppeteer.launch({ headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu'] });
-  if (!only.length || only.includes('covers')) await covers(browser);
+  if (!only.length || only.includes('covers') || drawings.length) await covers(browser, drawings);
   const films = {}, frames = {};
   const frame = async (film, t) => {
     if (frames[film + t]) return frames[film + t];

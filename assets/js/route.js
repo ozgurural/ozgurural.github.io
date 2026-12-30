@@ -1,7 +1,10 @@
 /* The home page opens on its own headline, running. An AI proposes a route over
    hilly ground. Before the route is used, a fixed rule checks every point of it:
    stay off the high ground, which is hatched. A route that breaks the rule is
-   dropped, and a backup that was worked out without the AI is used instead.
+   dropped, and a backup that was worked out without the AI is used instead. The
+   first route of a visit is one that breaks it, and the whole story is told within
+   five seconds of the page: nobody waits twenty for the part that matters. Three
+   labels on the picture say what is what, so that it can be read without its caption.
    The ground is made up; the routes, the check and the outcome are computed. What
    stands in for the AI plans on a map of its own, and now and then that map is
    missing a hill.
@@ -24,7 +27,7 @@
   var card = gl.getExtension('WEBGL_debug_renderer_info');
   if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(card ? card.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) slow = true;
   var stillWanted = matchMedia('(prefers-reduced-motion: reduce)');
-  var stage = host.closest('.ep-hero') || host, note = document.querySelector('.ep-scene__note'), again = document.querySelector('.ep-scene__again');
+  var stage = host.closest('.ep-hero') || host, again = document.querySelector('.ep-scene__again');
   var clamp = function (v, a, b) { a = a || 0; b = b === undefined ? 1 : b; return v < a ? a : v > b ? b : v; }, ease = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
 
   /* ------------------------------------------------------------- the ground */
@@ -112,13 +115,20 @@
   }
   // the first of several plans that keeps to the rule, each made a little nearer to it or further from it
   function clear(from, to, keeps) { var p; for (var i = 0; i < keeps.length; i++) { p = evenly(plan(from, to, -1, keeps[i]), N); if (!breach(p)) break; } return p; }
-  // a hill that lies across the way, so that a map without it leads over the top
+  // how much of a stretch of a route is in sight, and not behind a hill
+  function sight(p, a, b) { var n = 0, all = 0; for (var i = Math.max(0, Math.round(a * N)); i <= Math.min(N, b * N); i += 3) { all++; if (!behind(p[i][0], p[i][1], height(p[i][0], p[i][1]))) n++; } return all ? n / all : 0; }
+  // a hill that lies across the way, so that a map without it leads over the top. Of the hills near the way it is
+  // the one where the picture shows most: the crossing, the backup beside it, and both near the middle
   function overlook(from, to) {
-    var dx = to[0] - from[0], dz = to[1] - from[1], L = Math.hypot(dx, dz) || 1, list = [];
+    var dx = to[0] - from[0], dz = to[1] - from[1], L = Math.hypot(dx, dz) || 1, list = [], best = null, top = 0, safe = clear(from, to, [0.18, 0.13, 0.08]);
     HILLS.forEach(function (q, i) { var t = ((q[1] - from[0]) * dx + (q[2] - from[1]) * dz) / (L * L); if (q[0] > LIMIT && t > 0.12 && t < 0.9) list.push([Math.abs((q[1] - from[0]) * dz - (q[2] - from[1]) * dx) / L, i]); });
     list.sort(function (a, b) { return a[0] - b[0]; });
-    for (var i = 0; i < list.length && i < 3; i++) { var p = evenly(plan(from, to, list[i][1], 0.08), N), hit = breach(p); if (hit && hit[1] - hit[0] > 0.05) return p; }
-    return null;
+    list.slice(0, 4).forEach(function (q) {
+      var p = evenly(plan(from, to, q[1], 0.08), N), hit = breach(p); if (!hit || hit[1] - hit[0] < 0.05) return;
+      var worth = 0.05 + sight(p, hit[0], hit[1]) * sight(safe, hit[0] - 0.1, hit[1] + 0.1) * (1.2 - Math.abs(screen(face(q[1]))[0] / W - 0.5));
+      if (worth > top) { top = worth; best = p; p.hill = q[1]; p.safe = safe; }
+    });
+    return best;
   }
   // a goal on the high ground is moved down the slope until it keeps to the rule
   function settle(p) {
@@ -261,7 +271,51 @@
     gl.uniform3fv(pen.u.col, col); gl.uniform1f(pen.u.w, width * ratio); gl.uniform1f(pen.u.head, head); gl.uniform1f(pen.u.tail, tail); gl.uniform1f(pen.u.hard, hard); gl.uniform1f(pen.u.dart, dart ? 1 : 0);
     gl.uniform1f(pen.u.alpha, alpha); gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.p.length * 2);
   }
-  var RISE = 2.2, PROPOSE = 2.5, BEAT = 0.5, CHECK = 2.4, DROP = 1.7, BACKUP = 1.7, STAY = 2.2, OUT = 0.8;
+  var RISE = 1.2, PROPOSE = 1.2, BEAT = 0.1, CHECK = 1.4, DROP = 0.6, BACKUP = 0.9, STAY = 2.6, OUT = 0.8, RUNS = 3;
+
+  /* ------------------------------------------------------- the three labels */
+  // each stands on the thing it names: the AI's route, the hill that may not be crossed, the backup
+  var tags = ['ai', 'rule', 'backup'].map(function (k) { var e = host.appendChild(document.createElement('span')); e.className = 'ep-scene__tag ep-scene__tag--' + k; return { e: e, p: null, up: 0, said: '', seen: -1 }; });
+  function screen(p) { var q = project(p); return [(q[0] + 1) / 2 * W, (1 - q[1]) / 2 * H]; }
+  // where a label `up` of its point would lie, and whether that is on the picture and clear of what is there
+  function box(tag, p, up) { var q = screen(p); return { left: q[0] - tag.w / 2, right: q[0] + tag.w / 2, top: q[1] + up - tag.h / 2, bottom: q[1] + up + tag.h / 2 }; }
+  function free(b, taken) { return b.left > 10 && b.right < W - 10 && b.top > (view.wide ? view.top - 12 : 6) && b.bottom < H - 8 && !taken.some(function (c) { return b.left < c.right + 8 && b.right > c.left - 8 && b.top < c.bottom + 5 && b.bottom > c.top - 5; }); }
+  // the side of a hill that is seen, where a map would write its name
+  function face(i) { var q = HILLS[i], z = q[2], k = 0; while (height(q[1], z) > LIMIT && k++ < 60) z += 0.03; z = q[2] + (z - q[2]) * 0.62; return [q[1], height(q[1], z), z]; }
+  function arrange() {
+    aimAt(0, view.up, view.far, view.shift);                       // the camera at rest
+    var words = [['AI\u2019s route: dropped', 'AI\u2019s route: in use'][run.breach ? 0 : 1], 'Off limits', run.none ? 'No safe way: it waits' : 'Backup: in use'], taken = view.covered.slice(), ai = run.ai.p, i, k, best = 1e9;
+    tags.forEach(function (tag, n) { tag.e.textContent = tag.said = words[n]; tag.w = tag.e.offsetWidth; tag.h = tag.e.offsetHeight; tag.p = null; });
+    var settleOn = function (tag, p, up) { tag.p = p; tag.up = up; taken.push(box(tag, p, up)); };
+    // the hill in the way, or the one the route passes nearest to
+    var hill = run.breach ? ai.hill : -1;
+    if (!(hill >= 0)) HILLS.forEach(function (q, n) { if (q[0] <= LIMIT || !free(box(tags[1], face(n), 0), taken)) return; for (k = 0; k <= N; k += 8) { var d = Math.hypot(ai[k][0] - q[1], ai[k][1] - q[2]); if (d < best) { best = d; hill = n; } } });
+    if (hill >= 0 && free(box(tags[1], face(hill), 0), taken)) settleOn(tags[1], face(hill), 0);
+    // beside its own line, in the open, where it covers least of either line
+    var lines = [ai].concat(run.backup ? [run.backup.p] : []).map(function (p) { return p.filter(function (c, m) { return m % 3 === 0; }).map(function (c) { return screen([c[0], height(c[0], c[1]), c[1]]); }); });
+    var beside = function (tag, path, spans, ups) {
+      var least = 1e9, pick = null;
+      spans.forEach(function (span, s) { ups.forEach(function (up, u) {
+        for (var m = 0; m <= 20; m++) {
+          var c = path[Math.round(N * (span[0] + (span[1] - span[0]) * m / 20))], q = [c[0], height(c[0], c[1]), c[1]], b = box(tag, q, up), cost = 0.6 * s + 0.4 * u + 0.03 * m;
+          if (behind(c[0], c[1], q[1]) || !free(b, taken)) continue;
+          lines.forEach(function (line) { line.forEach(function (d) { if (d[0] > b.left - 3 && d[0] < b.right + 3 && d[1] > b.top - 2 && d[1] < b.bottom + 2) cost++; }); });
+          if (cost < least) { least = cost; pick = [q, up]; }
+        }
+      }); });
+      if (pick) settleOn(tag, pick[0], pick[1]);
+    };
+    var gap = tags[0].h / 2 + 11;
+    if (run.none) settleOn(tags[2], [run.from[0], height(run.from[0], run.from[1]), run.from[1]], gap); else if (run.backup) beside(tags[2], run.backup.p, [[0.5, 0.9], [0.45, 0.1]], [gap, -gap]);
+    beside(tags[0], ai, run.breach ? [[0.08, Math.max(0.1, run.breach[0] - 0.04)], [Math.min(0.9, run.breach[1] + 0.05), 0.95]] : [[0.1, 0.9]], [-gap, gap]);
+  }
+  function label(n, seen, text, hit) {
+    var tag = tags[n]; if (!tag.p) seen = 0;
+    if (text !== undefined && text !== tag.said) { tag.said = text; tag.e.textContent = text; }
+    if (hit !== undefined) tag.e.classList.toggle('is-hit', hit);
+    if (seen > 0) { var q = screen(tag.p); tag.e.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + (q[1] + tag.up).toFixed(1) + 'px) translate(-50%,-50%)'; }
+    if (seen !== tag.seen) { tag.seen = seen; tag.e.style.opacity = seen.toFixed(2); }
+  }
 
   function draw(now) {
     var t = run ? now - run.born : -1, dark = bg[0] + bg[1] + bg[2] < 1.5, rise = 0.04 + 0.96 * (1 - Math.pow(1 - clamp(now / RISE), 3)), T = run && run.T;
@@ -271,7 +325,11 @@
     use(land); gl.uniform1f(land.u.dens, view.dens); gl.uniform1f(land.u.rise, rise); gl.uniform1f(land.u.foot, view.foot); gl.uniform1f(land.u.wide, view.wide); gl.uniform1f(land.u.lim, LIMIT);
     gl.uniform1f(land.u.rule, run ? 0.62 + 0.38 * ease((t - PROPOSE) / 0.6) * life : 0.62); gl.uniform2f(land.u.goal, run ? run.to[0] : 0, run ? run.to[1] : 0); gl.uniform1f(land.u.lit, run && t > 0 ? life * ease(t / 0.8) : 0); gl.uniform2f(land.u.hover, touch.h, touch.on);
     gl.bindBuffer(gl.ARRAY_BUFFER, vb); attribute(land, 'p', 3, 12, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_INT, 0);
-    if (!run || t < 0) return;
+    if (!run) return;
+    label(1, life * ease(now / RISE - 0.4), undefined, !!run.breach && t > T.checked);
+    label(0, life * ease(t / PROPOSE * 2 - 0.4), t < T.checked + 0.1 ? 'AI\u2019s route' : run.breach ? 'AI\u2019s route: dropped' : 'AI\u2019s route: in use');
+    label(2, run.backup || run.none ? life * ease((t - T.checked - DROP) / BACKUP * 2 - 0.4) : 0);
+    if (t < 0) return;
     gl.depthMask(false); use(pen);
     var ai = run.ai, used = run.backup || ai, d = [], keep = 1 - 0.68 * dropped, flown = run.none ? 0 : ease2(clamp((t - T.fly) / T.flight)), i;
     // what the AI proposes
@@ -297,27 +355,22 @@
     var r = t < T.fly && !(run.backup && t > T.checked + DROP) ? ai : used, long = clamp(0.3 / r.len, 0.01, 0.2), nose = clamp(flown * (1 - long) + long, long, 1);
     use(pen); stroke(r, bg, 24, nose + long * 0.18, nose - long * 1.14, 1, 0.94, true); stroke(r, ink, 16, nose, nose - long, 1, 0.9, true);
     craft = r.p[Math.round((nose - long / 2) * N)];
-    say(t < PROPOSE ? 0 : t < T.checked + 0.1 ? 1 : !run.breach ? 2 : t < T.checked + DROP ? 3 : run.none ? 6 : 4);
   }
   function ease2(v) { return v < 0.12 ? v * v / 0.2112 : v > 0.88 ? 1 - (1 - v) * (1 - v) / 0.2112 : (v - 0.06) / 0.88; }   // away gently, steady, and to rest
-  var said = -1, hand = matchMedia('(hover: hover)').matches ? 'Click' : 'Tap';
-  function say(i) {
-    if (!note || i === said) return; said = i;
-    note.textContent = ['An AI proposes a route over the hills.', 'Before it is used, a fixed rule checks it: stay off the high ground.', 'It keeps to the rule, so it is used.', 'It breaks the rule, so it is dropped.', 'A backup that needs no AI is used instead.', hand + ' the map to ask for another route.', 'No other way keeps to the rule, so it stays where it is.'][i];
-  }
+  var hand = matchMedia('(hover: hover)').matches ? 'Click' : 'Tap';
 
   /* ------------------------------------------------------------- the runs */
-  var HOME = [0.07, 0.6], GOALS = [[0.9, 0.5], [0.3, 0.3], [0.45, 0.85], [0.93, 0.35], [0.07, 0.6]], turn = 0, runs = 0;
+  var HOME = [0.07, 0.6], GOALS = [[0.8, 0.45], [0.07, 0.6], [0.93, 0.35], [0.3, 0.3], [0.45, 0.85]], turn = 0, runs = 0;
   function start(from, to, wrong, now) {
     if (run) [run.ai, run.backup].forEach(function (r) { if (r) gl.deleteBuffer(r.buffer); });
     var p = wrong && overlook(from, to) || clear(from, to, [0.08, 0.13, 0.18]), hit = breach(p), len = p.length_;
     run = { from: from, to: to, ai: route(p), breach: hit, backup: null, born: now };
-    if (hit) { var safe = clear(from, to, [0.18, 0.13, 0.08]); if (breach(safe)) run.none = true; else run.backup = route(safe); }
+    if (hit) { var safe = p.safe || clear(from, to, [0.18, 0.13, 0.08]); if (breach(safe)) run.none = true; else run.backup = route(safe); }
     var T = run.T = { stop: hit ? hit[0] : 1 }; if (run.backup) len = run.backup.len;
-    T.check = CHECK * Math.max(0.3, T.stop); T.checked = PROPOSE + BEAT + T.check; T.fly = T.checked + (hit ? DROP + BACKUP + 0.3 : 0.5); T.flight = run.none ? 1e-3 : clamp(len * 0.42, 1.8, 4.6); T.end = T.fly + T.flight + STAY;
-    turn++; runs++; said = -1; if (now <= clock + 0.01) say(0);
+    T.check = CHECK * Math.max(0.3, T.stop); T.checked = PROPOSE + BEAT + T.check; T.fly = T.checked + (hit ? DROP + BACKUP + 0.3 : 0.5); T.flight = run.none ? 1e-3 : clamp(len * 0.42, 1.8, 4.6); T.end = T.fly + T.flight + STAY; T.told = RISE * 0.7 + (hit ? T.fly - 0.3 : T.checked + 0.1);
+    turn++; runs++; arrange();
   }
-  function next(now) { var from = craft || spot(HOME); start(from, spot(GOALS[turn % GOALS.length]), turn % 2 === 1, now); }
+  function next(now) { var from = craft || spot(HOME); start(from, spot(GOALS[turn % GOALS.length]), turn % 2 === 0, now); }
 
   var coarse = 1;
   function fit() {
@@ -327,7 +380,8 @@
     var box = host.getBoundingClientRect(), words = document.querySelector('.ep-hero__in'), wide = words && h > words.offsetHeight + 80, end = 0, covered = [];
     var at = function (e) { var b = e.getBoundingClientRect(); return { left: b.left - box.left, right: b.right - box.left, top: b.top - box.top, bottom: b.bottom - box.top }; };
     if (wide) [].forEach.call(words.children, function (e) { if (e.querySelector('img')) covered.push(at(e)); else end = Math.max(end, at(e).bottom); });
-    var bar = document.querySelector('.ep-scene__bar'), foot = bar ? bar.offsetHeight : 60; if (bar) covered.push(at(bar));
+    view.covered = covered;
+    var bar = document.querySelector(wide ? '.ep-scene__bar' : '.ep-scene__more'), foot = bar ? bar.offsetHeight : 60; if (bar) covered.push(at(bar));
     view.foot = foot / h; view.wide = wide ? 1 : 0; view.cx = Math.max(0, 0.75 - Math.max(0, w / h - 1.1)); place(wide ? Math.min(end + 24, h - 190) : h * 0.1, wide ? h - 74 : h - foot - 46);
     survey(covered); return true;
   }
@@ -340,45 +394,52 @@
     if (touch.want) { var g = under(touch.x, touch.y); if (g) touch.h += (height(g[0], g[1]) - touch.h) * Math.min(1, dt * 14); touch.want = g ? 1 : 0.001; }
     touch.on += ((touch.want > 0.5 ? 0.75 : 0) - touch.on) * Math.min(1, dt * 6);
     if (run && !resting && clock - run.born > run.T.end) {
-      if (runs >= 5) { resting = true; restAt = clock + 1; }
+      if (runs >= RUNS) { resting = true; restAt = clock + 1; }
       else if (clock - run.born > run.T.end + OUT) next(clock);
     }
     if (resting) run.born = clock - run.T.end;                       // at rest: the last picture stays
-    draw(clock); if (resting) say(5);
+    draw(clock);
     if (clock < restAt) wake();
   }
   function wake() { if (!frame && seenNow && !document.hidden && !slow) { last = performance.now(); frame = requestAnimationFrame(tick); } }
-  function still() { craft = null; turn = 1; start(spot(HOME), spot(GOALS[0]), true, 0); clock = run.T.end - 0.1; draw(clock); }
+  function still() { craft = null; turn = 0; start(spot(HOME), spot(GOALS[0]), true, 0); clock = run.T.end - 0.1; draw(clock); }
 
   colours(); host.appendChild(canvas); if (!fit()) return;
   var quiet = function () { return stillWanted.matches || slow; };
   var recolour = function () { colours(); if (quiet()) still(); else { restAt = Math.max(restAt, clock + 1); wake(); } };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour); addEventListener('groundchange', recolour);
   var known = W + 'x' + H + 'x' + view.top;
-  new ResizeObserver(function () {
+  var watch = new ResizeObserver(function () {
     if (!fit()) return; var now = W + 'x' + H + 'x' + view.top;
     if (now !== known) { known = now; craft = null; if (quiet()) return still(); turn = runs = 0; resting = false; next(Math.max(clock, RISE * 0.7)); }
     restAt = resting ? clock + 1 : 1e9; wake();
-  }).observe(host);
+  });
+  // the words too: they can grow, with a face that arrives late, while the picture keeps its size
+  [host, document.querySelector('.ep-hero__in')].forEach(function (e) { if (e) watch.observe(e); });
   // for the checks and for stills: the scene at a time of its own clock, on the first route or on one that goes wrong
   window.ROUTE = {
-    at: function (t, wrong) { cancelAnimationFrame(frame); frame = 1; craft = null; turn = wrong ? 1 : 0; start(spot(HOME), spot(GOALS[0]), !!wrong, 9); t = t < 0 ? run.T.end + t : t; clock = 9 + t; draw(clock); return note && note.textContent; },
+    at: function (t, wrong) { fit(); cancelAnimationFrame(frame); frame = 1; craft = null; turn = wrong ? 0 : 1; start(spot(HOME), spot(GOALS[0]), !!wrong, 9); t = t < 0 ? run.T.end + t : t; clock = 9 + t; draw(clock); return tags.filter(function (g) { return g.seen > 0.5; }).map(function (g) { return g.said; }).join(' | '); },
+    // when the story of this run has been told, in seconds from the opening of the page, and where its labels lie
+    told: function () { return run.T.told; },
+    labels: function () { aimAt(0, view.up, view.far, view.shift); return tags.filter(function (g) { return g.p; }).map(function (g) { var b = box(g, g.p, g.up); b.text = g.said; return b; }); },
     now: function () { return run && { dropped: !!run.breach, none: !!run.none, clear: !!run.none || !breach((run.backup || run.ai).p) }; },
     // every route of a visit, checked again from outside: is the one that is used clear all the way?
-    all: function () { var from = spot(HOME); return GOALS.map(function (q, i) { var to = spot(q); start(from, to, i % 2 === 1, 9); from = to; return { wrong: i % 2 === 1, dropped: !!run.breach, clear: !breach((run.backup || run.ai).p) }; }); }
+    all: function () { fit(); var from = spot(HOME); return GOALS.map(function (q, i) { var to = spot(q); start(from, to, i % 2 === 0, 9); from = to; return { wrong: i % 2 === 0, dropped: !!run.breach, clear: !breach((run.backup || run.ai).p), labels: window.ROUTE.labels() }; }); }
   };
   if (quiet()) { still(); host.classList.add('is-on'); if (again) again.hidden = true; return; }
-  next(RISE * 0.7); say(0); host.classList.add('is-on');
-  new IntersectionObserver(function (e) { seenNow = e[0].isIntersecting; wake(); }).observe(host);
+  next(RISE * 0.7); host.classList.add('is-on');
+  // it starts when half of it is in view: on a phone it lies below the words, and began before anybody saw it
+  var begun = false;
+  new IntersectionObserver(function (e) { e = e[e.length - 1]; begun = begun || e.intersectionRatio >= 0.5; seenNow = begun && e.isIntersecting; wake(); }, { threshold: [0, 0.5] }).observe(host);
   document.addEventListener('visibilitychange', wake);
   if (hand === 'Click') stage.addEventListener('pointermove', function (e) { aim = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; var q = canvas.getBoundingClientRect(); touch.x = (e.clientX - q.left) / q.width * 2 - 1; touch.y = 1 - (e.clientY - q.top) / q.height * 2; touch.want = 1; if (restAt < 1e9) restAt = clock + 4; wake(); }, { passive: true });
   stage.addEventListener('pointerleave', function () { touch.want = 0; });
   function ask(to, wrong) { runs = 0; resting = false; restAt = 1e9; start(craft || spot(HOME), to, wrong, clock); wake(); }
-  if (again) again.addEventListener('click', function () { ask(spot(GOALS[turn % GOALS.length]), turn % 2 === 1); });
+  if (again) again.addEventListener('click', function () { ask(spot(GOALS[turn % GOALS.length]), turn % 2 === 0); });
   // a click on the ground asks for a route to it; one on a word or a link is not for us
   stage.addEventListener('click', function (e) {
     if (e.target.closest('a, button, p, h1, h2, img, li')) return;
     var box = canvas.getBoundingClientRect(), to = under((e.clientX - box.left) / box.width * 2 - 1, 1 - (e.clientY - box.top) / box.height * 2);
-    if (to && open[cell(to[0], to[1])]) { to = settle(to); if (!craft || Math.hypot(to[0] - craft[0], to[1] - craft[1]) > 0.5) ask(to, turn % 2 === 1); }
+    if (to && open[cell(to[0], to[1])]) { to = settle(to); if (!craft || Math.hypot(to[0] - craft[0], to[1] - craft[1]) > 0.5) ask(to, turn % 2 === 0); }
   });
 })();

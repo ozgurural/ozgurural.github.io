@@ -130,7 +130,7 @@
   --scene-bad: var(--ds-bad);
   &.is-on { opacity: 1; }
   canvas { display: block; width: 100%; height: 100%; }
-  @media (max-width: 1023px) { inset: auto 0 0; height: 340px; }
+  @media (max-width: 1023px) { inset: auto 0 0; height: 318px; }
   @media (prefers-reduced-motion: reduce) { transition: none; }
   @media print { display: none; }
 }
@@ -138,14 +138,25 @@
   grid-row: 3;
   padding-bottom: 1.1rem;
 }
-@media (min-width: 1024px) { .ep-scene__bar { justify-self: end; text-align: right; } .ep-scene__more { justify-content: flex-end; } }   // the hollow, where every run ends, is on the left
 .page__content .ep-scene__bar p { margin: 0; font-size: 0.95rem; line-height: 1.45; }
-.page__content .ep-scene__note { min-height: 1.45em; @media (max-width: 480px) { min-height: 2.9em; }   // room for the longest line of it, or the page would move under the reader
-  color: var(--ds-ink); font-weight: 500; }
+.page__content .ep-scene__note { max-width: 37em; color: var(--ds-ink); font-weight: 500; text-wrap: balance; }
+.ep-scene:not(.is-on) ~ .ep-scene__bar .ep-scene__note { visibility: hidden; }          // no picture, nothing to explain
+// three labels on the picture (assets/js/route.js puts them there): what a map would write on itself
+.ep-scene__tag { position: absolute; left: 0; top: 0; padding: 0.1rem 0.42rem; border-radius: 4px; background: var(--ds-bg); color: var(--ds-ink); font: 600 0.82rem/1.35 var(--ds-font-sans); white-space: nowrap; opacity: 0; will-change: transform; }
+.ep-scene__tag--ai { color: var(--ds-accent); }
+.ep-scene__tag.is-hit { color: var(--ds-bad); }
+@media (min-width: 1024px) { .ep-scene__bar { justify-self: end; text-align: right; } .page__content .ep-scene__note { margin-left: auto; } .ep-scene__more { justify-content: flex-end; } }   // the hollow, where every run ends, is on the left
 .ep-scene__more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; }
 .ep-scene__again { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: var(--ds-accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; }
 .ep-scene__again:hover { color: var(--ds-accent); }
-@media (max-width: 1023px) { .ep-hero { grid-template-rows: auto 262px auto; } }
+// on a phone the sentence comes before the picture, where the first screen still shows it
+@media (max-width: 1023px) {
+  .ep-hero { grid-template-rows: auto auto 264px auto; }
+  .ep-scene__bar { display: contents; }
+  .page__content .ep-scene__bar > p { padding-inline: var(--gutter); }
+  .page__content .ep-scene__bar .ep-scene__note { grid-row: 2; margin-top: 0.7rem; }
+  .page__content .ep-scene__bar .ep-scene__more { grid-row: 4; padding-bottom: 1.1rem; }
+}
 @media (hover: hover) and (min-width: 1024px) { .ep-scene.is-on ~ .ep-scene__bar { pointer-events: none; > * { pointer-events: auto; } } }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 

@@ -25,7 +25,7 @@ header:
     <a class="media" href="/talks/who-trained-this-model/" tabindex="-1" aria-hidden="true"><img src="/images/talks/2026-11-who-trained-this-model.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="media__badge media__badge--right">Slides</span></a>
     <div class="meta">Speaking</div>
     <h3 class="title">Talks &amp; guest lectures</h3>
-    <p class="desc">Conference talks and guest lectures on who trained a model, model watermarking, and AI inside real-time systems. The latest one, with its slides, is on <a href="/talks/">Talks</a>.</p>
+    <p class="desc">Conference talks and guest lectures on who trained a model, model watermarking, and AI inside real-time systems. Two of them, with slides and a recording, are on <a href="/talks/">Talks</a>.</p>
   </li>
 </ul>
 
