@@ -1,0 +1,32 @@
+/* ==========================================================================
+   THE TYPE BEFORE THE TYPE ARRIVES
+   Until Inter and Schibsted Grotesk are here a page is set in Arial, or in what
+   a computer has in its place, cut to their widths and heights, so that no line
+   breaks anywhere else when they come. Without it the opening jumped on a slow
+   line, most of all on Linux, whose own stand-in is a wide one. The ratios were
+   measured on the site's own text (2026-12-30), and test-site-interactions
+   holds the type back to see that nothing moves.
+   ========================================================================== */
+
+$plain: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo"), local("Roboto"), local("Helvetica Neue");
+$bold: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("HelveticaNeue-Bold");
+
+@mixin stand-in($name, $weight, $from, $width, $up, $down) {
+  @font-face {
+    font-family: $name;
+    font-weight: $weight;
+    src: $from;
+    size-adjust: $width * 100%;
+    ascent-override: $up / $width * 1%;
+    descent-override: $down / $width * 1%;
+    line-gap-override: 0%;
+  }
+}
+
+@include stand-in("Inter stand-in", 400, $plain, 1.0654, 96.9, 24.1);
+@include stand-in("Inter stand-in", 500, $plain, 1.0647, 96.9, 24.1);
+@include stand-in("Inter stand-in", 600, $bold, 1.0056, 96.9, 24.1);
+@include stand-in("Inter stand-in", 700, $bold, 1.0198, 96.9, 24.1);
+@include stand-in("Schibsted stand-in", 500, $plain, 1.0563, 97.7, 25.8);
+@include stand-in("Schibsted stand-in", 600, $bold, 0.9973, 97.7, 25.8);
+@include stand-in("Schibsted stand-in", 700, $bold, 1.0133, 97.7, 25.8);

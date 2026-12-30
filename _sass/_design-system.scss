@@ -10,8 +10,8 @@
 :root {
   /* Type */
   /* Its capital I has serifs, so a heading says AI and not Al. */
-  --ds-font-display: "Schibsted Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --ds-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-display: "Schibsted Grotesk", "Schibsted stand-in", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ds-font-sans: "Inter", "Inter stand-in", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ds-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;   /* code, and nothing else */
   --ds-font-serif: "Georgia", "Charter", "Merriweather", "Source Serif Pro", serif;
 
@@ -76,7 +76,7 @@
 }
 /* The films, their players and code are drawn on black whatever the page is on. */
 @mixin ground-film {
-  --ds-font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;   /* the films are drawn, and measured, in this one */
+  --ds-font-display: "Space Grotesk", "Inter", "Inter stand-in", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;   /* the films are drawn, and measured, in this one */
   color-scheme: dark;
   --ds-bg: #0a0f1c;
   --ds-surface: #0f172a;
