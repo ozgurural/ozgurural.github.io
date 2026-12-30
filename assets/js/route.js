@@ -3,7 +3,7 @@
    stay off the high ground, which is hatched. A route that breaks the rule is
    dropped, and a backup that was worked out without the AI is used instead. The
    first route of a visit is one that breaks it, and the whole story is told within
-   five seconds of the page: nobody waits twenty for the part that matters. Three
+   four seconds of the page, so that it is understood in five. Three
    labels on the picture say what is what, so that it can be read without its caption.
    The ground is made up; the routes, the check and the outcome are computed. What
    stands in for the AI plans on a map of its own, and now and then that map is
@@ -271,7 +271,7 @@
     gl.uniform3fv(pen.u.col, col); gl.uniform1f(pen.u.w, width * ratio); gl.uniform1f(pen.u.head, head); gl.uniform1f(pen.u.tail, tail); gl.uniform1f(pen.u.hard, hard); gl.uniform1f(pen.u.dart, dart ? 1 : 0);
     gl.uniform1f(pen.u.alpha, alpha); gl.drawArrays(gl.TRIANGLE_STRIP, 0, r.p.length * 2);
   }
-  var RISE = 1.2, PROPOSE = 1.2, BEAT = 0.1, CHECK = 1.4, DROP = 0.6, BACKUP = 0.9, STAY = 2.6, OUT = 0.8, RUNS = 3;
+  var RISE = 0.9, PROPOSE = 0.9, BEAT = 0.05, CHECK = 1.1, DROP = 0.4, BACKUP = 0.7, STAY = 2.6, OUT = 0.8, RUNS = 3;
 
   /* ------------------------------------------------------- the three labels */
   // each stands on the thing it names: the AI's route, the hill that may not be crossed, the backup

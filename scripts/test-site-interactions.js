@@ -115,8 +115,8 @@ const ROOT = path.resolve(__dirname, '..');
         await page.setViewport({ width, height });
         await page.waitForFunction(w => Math.abs(document.querySelector('.ep-scene canvas').clientWidth - w) < 20, {}, width);
         await check(`every route that is used keeps to the rule at ${width} x ${height}`, () => { const all = window.ROUTE.all(); return all.length === 5 && all.every(r => r.clear) && all[0].dropped && !all[1].dropped; });
-        // a visitor looks at an opening for a few seconds, so its first route has to say everything by then
-        await check(`the story is told within five seconds, with its three labels, at ${width} x ${height}`, () => { window.ROUTE.at(0, true); return window.ROUTE.told() <= 5 && window.ROUTE.labels().length === 3; });
+        // a visitor gives an opening three to five seconds, and needs some of them to read it
+        await check(`the story is told within four seconds, with its three labels, at ${width} x ${height}`, () => { window.ROUTE.at(0, true); return window.ROUTE.told() <= 4 && window.ROUTE.labels().length === 3; });
         await check(`labels keep clear of each other, of the words and of the edge at ${width} x ${height}`, () => {
           const box = document.querySelector('.ep-scene').getBoundingClientRect(), apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
           const words = [...document.querySelectorAll('.ep-hero__in > *, .ep-scene__note, .ep-scene__more')].map(e => e.getBoundingClientRect()).map(r => ({ left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top }));
