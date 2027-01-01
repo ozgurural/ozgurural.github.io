@@ -25,5 +25,5 @@
   </p>
   </div>
   {% if page.film.image %}<a class="pub__media" href="{{ page.film.url | relative_url }}" tabindex="-1" aria-hidden="true" data-preview="true"><img src="{{ '/images/cards/' | append: page.film.image | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async">{% include film-preview.html film=page.film.image %}<span class="media__badge media__badge--play">Film · {{ page.film.length }}</span></a>
-  {% elsif page.picture %}<div class="pub__media"><img src="{{ '/images/cards/' | append: page.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async"></div>{% endif %}
+  {% elsif page.picture %}<div class="pub__media" data-preview="true"><img src="{{ '/images/cards/' | append: page.picture | append: '.webp' | relative_url }}" alt="" width="640" height="336" decoding="async">{% include film-preview.html film=page.picture %}</div>{% endif %}
 </div>

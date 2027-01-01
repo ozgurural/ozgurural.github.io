@@ -7,9 +7,10 @@
  * on its card (_includes/film-preview.html, _main.js). Nine are cut from the
  * cinema films, between the two film seconds given below; the three films that
  * have no cinema version are drawn from the scene of their card in covers.html,
- * which moves with the time it is given; the two cards of the home page that have
- * no film at all, and the three scenes of its research agenda, from theirs in
- * cards.html. The scenes are shown large, so their clips are 1200 wide.
+ * which moves with the time it is given, and so are the twenty plain drawings of
+ * field notes, publications and projects: each shows its own idea happening. The
+ * two cards of the home page that have no film at all, and the three scenes of its
+ * research agenda, are drawn from theirs in cards.html. The scenes are shown large, so their clips are 1200 wide.
  *
  * Needs the dev server (FILM_BASE for another port) and a Mac: the encoder is
  * the system's own (encode-preview.swift). Writes assets/video/<name>-preview.mp4
@@ -47,6 +48,15 @@ const CLIPS = {
   'agenda-frames':    { scene: 'frames',       page: 'cards.html', kbits: 1300, width: 1200 },
   'agenda-oversight': { scene: 'oversight',    page: 'cards.html', kbits: 1200, width: 1200 },
 };
+// the plain drawings of /blog/, /publications/ and /projects/, each by the name of its picture in images/cards/
+for (const [name, scene] of Object.entries({
+  'note-ekg': 'note-ekg', 'note-frames': 'note-frames', 'note-passage': 'note-passage', 'note-ratings': 'note-ratings',
+  'note-sailing': 'note-sailing', 'note-three': 'note-three', 'note-weights': 'note-weights',
+  'pub-2014-clover': 'fig-clover', 'pub-2016-proxy': 'fig-proxy', 'pub-2019-thesis': 'fig-stream',
+  'pub-2024-features': 'fig-features', 'pub-2025-dissertation': 'fig-three',
+  'work-oversight': 'fig-oversight', 'work-cloud-environment': 'fig-ace', 'work-real-time': 'fig-frames', 'work-debriefing': 'fig-debrief',
+  'work-navdb': 'fig-navdb', 'work-uav': 'fig-uav', 'work-dlp': 'fig-dlp', 'work-gateway': 'fig-gateway',
+})) CLIPS[name] = { scene, kbits: 420 };
 
 async function capture(page, name, clip, folder) {
   const count = SECONDS * FPS + (clip.scene ? 0 : OVERLAP);
@@ -98,4 +108,4 @@ async function capture(page, name, clip, folder) {
     fs.copyFileSync(made, path.join(ROOT, 'assets/video', path.basename(made)));
     process.stdout.write(encoded.stdout);
   }
-})().catch(error => { console.error(error.message); process.exit(1); });
+})().then(() => process.exit(0), error => { console.error(error.message); process.exit(1); });   // the browser can keep a finished run waiting

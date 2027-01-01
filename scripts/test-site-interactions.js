@@ -285,19 +285,24 @@ const ROOT = path.resolve(__dirname, '..');
     await check('and leaves nothing behind', () => localStorage.getItem('ground') === null);
     await page.emulateMediaFeatures([]);
 
-    // Every picture of a film plays its clip under a pointer. Three of twelve did
-    // once, and a visitor noticed; a clip that is missing is as quiet as none.
+    // Every picture on a card or a row plays its clip under a pointer: the films' and,
+    // since a visitor noticed that the field notes stood still, the drawings' as well.
+    // A clip that is missing is as quiet as none.
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     await page.setViewport({ width: 1280, height: 900 });
-    for (const [url, least] of [['/', 3], ['/lab/', 12], ['/projects/', 1], ['/publications/', 3], ['/publication/2025-secureproofoflearning', 1]]) {
+    for (const [url, least] of [['/', 5], ['/lab/', 12], ['/projects/', 14], ['/publications/', 8], ['/blog/', 6], ['/publication/2025-secureproofoflearning', 1], ['/publication/2019-metu-masters-thesis', 1], ['/posts/2026/12/two-weights/', 2]]) {
       await go(url);
-      await check(`every film picture on ${url} has its clip`, async least => {
-        const films = [...document.querySelectorAll('.media__badge--play')].map(badge => badge.closest('a'));
+      await check(`every picture on ${url} has its clip`, async least => {
+        const pictures = [...document.querySelectorAll(':is(.media, .pub__media, .next-reads__pic) > img[src*="/images/cards/"]')].map(img => img.parentElement);
         const clips = [...new Set([...document.querySelectorAll('[data-preview] source')].map(source => source.src))];
         const there = await Promise.all(clips.map(clip => fetch(clip, { method: 'HEAD' }).then(answer => answer.ok)));
-        return films.length >= least && films.every(link => link.matches('[data-preview]')) && there.every(Boolean);
+        return pictures.length >= least && pictures.every(place => place.matches('[data-preview]') && place.querySelector('video source')) && there.every(Boolean);
       }, least);
     }
+    await go('/blog/');
+    await page.hover('.pub .pub__desc');
+    await page.waitForFunction(() => document.querySelector('.pub .is-moving'), { timeout: 5000 }).catch(() => {});
+    await check('a field note moves wherever the pointer rests on its row', () => document.querySelectorAll('.pub .is-moving').length === 1 && document.querySelector('.pub').contains(document.querySelector('.is-moving')));
 
     // The scenes of the research agenda go round by themselves, the one in the middle of the window
     // and never two at a time, and a press on one holds it.

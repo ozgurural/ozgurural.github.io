@@ -435,10 +435,13 @@
   background: var(--ds-bg);
   border: 2px solid var(--ds-soft);
   box-shadow: 0 0 0 4px var(--ds-bg);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 /* the present is filled in, the past is an outline */
 .ep-timeline > li:first-child::before { background: var(--ds-accent); border-color: var(--ds-accent); }
 .ep-timeline > li:first-child .when { color: var(--ds-accent); }
+.ep-timeline > li:hover::before { background: var(--ds-accent); border-color: var(--ds-accent); transform: scale(1.25); }
+.ep-timeline > li:hover .when { color: var(--ds-accent); }
 .ep-timeline strong { color: var(--ds-ink); }
 /* aligned date column + hanging-indent content */
 .ep-timeline .when {
@@ -618,7 +621,7 @@ h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any l
   pointer-events: none;
   transition: opacity 0.18s ease;
 }
-:is(.media, .pub__media, .ep-agenda__scene).is-previewing .media__preview { opacity: 1; }
+:is(.media, .pub__media, .ep-agenda__scene, .next-reads__pic).is-previewing .media__preview { opacity: 1; }
 // Where the edges of a picture fade out, the still under its clip shone through them: a name that had left the
 // moving picture stayed there as a shadow. The still steps aside once the clip has covered it.
 :is(.ep-agenda__scene, .ep-cards__lead > .media).is-previewing > img { opacity: 0; transition: opacity 0s linear 0.2s; }
@@ -685,7 +688,11 @@ h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any l
   object-fit: cover;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.pub:hover .pub__media img { transform: scale(1.03); }
+.pub:hover .pub__media:not([data-preview]) img { transform: scale(1.03); }
+// the clip takes a moment to arrive; the row answers at once
+.pub__media { transition: border-color 0.18s ease; }
+.pub:hover .pub__media { border-color: var(--ds-accent); }
+.pub:hover .pub__title a { color: var(--ds-accent); }
 .pub__media .media__badge {
   position: absolute;
   left: 0.45rem;
@@ -708,7 +715,6 @@ h2.title:is(.ep-cards *) { border: 0; padding: 0; }   // a card's title at any l
   border-width: 0.27rem 0 0.27rem 0.45rem;
   border-color: transparent transparent transparent #ff9a5c;
 }
-a.pub__media--still { cursor: pointer; }
 .pub__media--tile {
   display: flex;
   flex-direction: column;
@@ -2156,6 +2162,7 @@ body { padding-top: var(--masthead-h); }
   border: 1px solid var(--ds-line);
   border-radius: var(--ds-radius-sm);
   cursor: pointer;
+  &:is(:hover, :focus-visible) { border-color: var(--ds-accent); color: var(--ds-accent); }
 }
 
 .ep-progress-bar {
@@ -2482,6 +2489,7 @@ body.labf-embed .labf__transport {
   font-weight: 500;
   color: var(--ds-accent-2);
 }
+.ep-proposals > summary:hover { color: var(--ds-accent); }
 .ep-proposals[open] > summary { margin-bottom: 0.9rem; }
 
 /* Sharing is an offer, not the loudest thing on the page: five brand colours
@@ -2538,7 +2546,7 @@ body.labf-embed .labf__transport {
 }
 .next-reads a:hover { border-color: var(--ds-accent); }
 .next-reads a { overflow: hidden; }
-.next-reads__pic { display: block; margin: -0.95rem -1.1rem 0.85rem; aspect-ratio: 1200 / 630; border-bottom: 1px solid var(--ds-line); background: #05080f; }
+.next-reads__pic { position: relative; overflow: hidden; display: block; margin: -0.95rem -1.1rem 0.85rem; aspect-ratio: 1200 / 630; border-bottom: 1px solid var(--ds-line); background: #05080f; }
 .next-reads__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .next-reads__title { display: block; font-family: var(--ds-font-display); font-weight: 600; font-size: 1rem; line-height: 1.35; color: var(--ds-ink); }
 .archive__listen { color: var(--ds-accent-2); white-space: nowrap; }
@@ -2624,7 +2632,7 @@ body.labf-embed .labf__transport {
 .foot__brand:hover { text-decoration: none; }
 .foot__who p { max-width: 24rem; margin: 0.8rem 0 0; font-size: 0.95rem; line-height: 1.6; }
 .page__footer .foot__who p a:not(.foot__mail) { color: var(--ds-body); text-decoration: underline; text-decoration-color: var(--ds-soft); text-underline-offset: 3px; }
-.page__footer .foot__who .foot__mail { display: inline-flex; align-items: center; min-height: 32px; color: var(--ds-accent); }
+.page__footer .foot__who .foot__mail { display: inline-flex; align-items: center; min-height: 32px; color: var(--ds-accent); &:is(:hover, :focus-visible) { color: var(--ds-ink); text-decoration: underline; text-decoration-color: var(--ds-accent); text-underline-offset: 3px; } }
 .foot__label { margin: 0 0 0.55rem; font-family: var(--ds-font-display); font-size: 1rem; font-weight: 600; color: var(--ds-ink); }
 .foot__links ul { margin: 0; padding: 0; list-style: none; }
 .foot__links--two ul { columns: 2; column-gap: 1rem; }
@@ -2656,7 +2664,9 @@ body.labf-embed .labf__transport {
 .work-hero { position: relative; display: block; margin: 0 0 1.75rem; border: 1px solid var(--ds-line); border-radius: var(--ds-radius); overflow: hidden; background: #05080f; transition: border-color 0.2s ease; }
 .page__content .work-hero::after { content: none; }
 .work-hero:hover, .work-hero:focus-visible { border-color: var(--ds-accent); }
-.work-hero img { display: block; width: 100%; height: auto; }
+.work-hero img { display: block; width: 100%; height: auto; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: no-preference) { .work-hero:hover img { transform: scale(1.02); } }
+.page__content > table tbody tr:hover { background: var(--ds-surface-hover); }
 .work-hero .media__badge { position: absolute; left: 0.8rem; bottom: 0.8rem; padding: 0.35rem 0.8rem; border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 999px; font-family: var(--ds-font-sans); font-size: 0.84rem; font-weight: 500; color: #f4f6f8; background: rgba(5, 8, 15, 0.82); }
 .work-hero--right .media__badge { left: auto; right: 0.8rem; }
 

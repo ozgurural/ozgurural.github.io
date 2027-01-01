@@ -89,9 +89,8 @@
 
   /* ----------------------------------------------------------- film previews
      A silent clip of four seconds that begins and ends on its picture, so it goes
-     round without a seam. A card plays it wherever the pointer rests on it, or while
-     the keyboard is on its link; in the list of papers only the picture does, so that
-     nothing moves beside a paragraph being read. A pointer passing over fetches
+     round without a seam. A card, and a row of a list, plays it wherever the pointer
+     rests on it, or while the keyboard is on its link. A pointer passing over fetches
      nothing: it has to stay for a moment.
      The scenes of the agenda and the leading card (data-preview="self"), and every card
      where there is no pointer to rest, move by themselves: the one nearest to the middle
@@ -150,7 +149,7 @@
     var wait;
     var start = function () { clearTimeout(wait); wait = setTimeout(function () { pointed = clip; choose(); }, 120); };
     var stop = function () { clearTimeout(wait); if (pointed === clip) { pointed = null; choose(); } };
-    var card = clip.media.closest('.ep-cards > li') || clip.media;
+    var card = clip.media.closest('.ep-cards > li, .pub, .next-reads > li') || clip.media;
     card.addEventListener('mouseenter', start);
     card.addEventListener('mouseleave', stop);
     if (scene) return;

@@ -13,7 +13,7 @@
 .deadline-lab .deadline-key{font-size:.8rem;line-height:1.6}
 .deadline-actions{display:flex;gap:.8rem;flex-wrap:wrap}
 .deadline-actions button{min-height:44px;padding:.7rem 1rem;border:1px solid var(--ds-accent,#58c4dd);border-radius:6px;background:var(--ds-bg,#0b1424);color:var(--ds-ink,#ecf3ff);font:inherit;font-size:.85rem;cursor:pointer}
-.deadline-actions button:hover{background:var(--ds-surface,#152a43)}
+.deadline-actions button:hover{background:var(--ds-surface-hover,#152a43)}
 .deadline-lab :focus-visible{outline:3px solid var(--ds-accent,#58c4dd);outline-offset:4px}
 .deadline-table{overflow-x:auto}
 .deadline-table table{font-size:.85rem;min-width:540px}
