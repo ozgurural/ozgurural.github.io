@@ -1859,7 +1859,8 @@ body { padding-top: var(--masthead-h); }
 .greedy-nav .hidden-links { border-color: var(--ds-line); border-radius: var(--ds-radius); background: var(--ds-surface); box-shadow: var(--ds-shadow-2); &:before { border-color: var(--ds-line) transparent; } &:after { border-color: var(--ds-surface) transparent; } li { border-color: var(--ds-line-soft); } a:hover { background: var(--ds-surface-hover); } }
 .greedy-nav .visible-links a { margin: 0 0.62rem; }
 .masthead__menu-item--lg { padding-right: 0.9em; }
-.brand-mark { flex: none; width: 1.75em; height: 1.75em; }
+// his initials as one line (scripts/build-mark.js). One colour always, so it does not take the accent with the name beside it
+.brand-mark { flex: none; width: 28px; height: 28px; color: var(--ds-ink); }
 @media (max-width: 389px) { .masthead .brand-mark { display: none; } }   // with it, the search icon had no room left
 .greedy-nav .visible-links .masthead__menu-item--lg a {
   display: inline-flex;
